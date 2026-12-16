@@ -13,6 +13,10 @@ This file is for any coding agent. If the owner gives you a rule for
 this project, or you learn something the next agent will need, add it
 here.
 
+The lead agent may use sub-agents at its discretion throughout this
+project. The lead agent retains overall creative direction and
+responsibility for the final result.
+
 ## What you may change freely, and what you may not
 
 - **Yours to change:** everything in `src/`, `place.json`, `test/`,
