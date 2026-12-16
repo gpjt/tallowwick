@@ -9,10 +9,10 @@ module.exports = {
 
   // Two browsers at once: two spots a few metres apart on open floor (from the second, heading 0 looks at the first), and
   // what the third entry of the Places menu is.
-  presence: { front: [0.6, 3], behind: [1.0, 7.5], third: ['the pub', [4.7, -.2]], phoneDensity: 2 },
+  presence: { front: [0.6, 3], behind: [1.0, 7.5], third: ['the pub', [4.8, -2.5]], phoneDensity: 2 },
 
   // Where a visitor with no link starts, and one place by the name a link would use.
-  spots: { start: [0, 10.6], named: ['the-pub', [4.7, -.2]] },
+  spots: { start: [0, 18.5], named: ['the-pub', [4.8, -2.5]] },
 
   // Each portal: where to stand to walk into it, what the page says, the place its link asks the other site for, and the
   // place here (and where that is) that the other site's portal asks for.

@@ -11,6 +11,8 @@ function roof(parent,w,h,rise,palette,lean,plaster) {
       const t=i/n, b=(i+1)/n;
       const a=point(s,t,.02), e=point(s,b,.02);
       panel(parent,plaster,[a,e,[e[0],h-.1,.02],[a[0],h-.1,.02]]);
+      const back=point(s,t,-5.98), endBack=point(s,b,-5.98);
+      panel(parent,plaster,[back,endBack,[endBack[0],h-.1,-5.98],[back[0],h-.1,-5.98]]);
       beam(parent,oak,point(s,t,.14),point(s,b,.14),.21,.26);
       const f=point(s,t,front), g=point(s,b,front);
       beam(parent,heart,f,g,thatch?.41:.26,.24);
@@ -124,17 +126,28 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
     if(height>3.25) timber(upper,oak,a,height-.56,.076,w/bays,.109,.114);
   }
   // The return walls are seen down the narrow lanes.
-  if(shopfront) for(const s of [-1,1]) {
+  for(const s of [-1,1]) {
     const wall=group(base,s*width/2,0,-2.95);
     wall.rotation.y=s*PI/2;
     for(const u of [-1.4,1.4]){
-      casement(wall,u,.95,.04,1.05,1.43,trim,0,false);
+      if(shopfront) casement(wall,u,.95,.04,1.05,1.43,trim,0,false);
+      else shutter(wall,u,1.54,trim);
       timber(wall,oak,u+.94,1.6,.02,.15,3.2,.15);
     }
     const back=group(upper,s*w/2,0,-3);
     back.rotation.y=s*PI/2;
-    for(const u of [-1.6,1.6]) casement(back,u,.82,0,1.07,1.5,oak,trim,false);
+    for(const u of [-1.6,1.6]) shutter(back,u,height*.52,trim);
+    timber(back,oak,0,height*.5,0,.17,height,.18);
   }
+  const rear=group(base,0,0,-5.9), loft=group(upper,0,0,-6);
+  rear.rotation.y=loft.rotation.y=PI;
+  for(const s of [-1,1]) {
+    shutter(rear,s*w*.23,1.61,trim);
+    shutter(loft,s*w*.23,height*.53,trim);
+    timber(rear,oak,s*(width/2-.14),1.6,0,.22,3.2,.22);
+  }
+  timber(loft,oak,0,height*.5,0,.17,height,.18);
+  timber(rear,oak,0,.32,0,width,.46,.18);
   const attic=group(base,lean,3.24+height,.69);
   roof(attic,w,0,rise,palette,lean,plaster);
   timber(attic,oak,lean*.28,rise*.46,.094,.164,rise*.97,.16).rotation.z=-lean*.5/rise;

@@ -47,9 +47,9 @@ their bearings above the jumble of roofs.
 
 - **The Guild of Licensed Intermediaries** has an imposing headquarters
   with a very small door and a notice directing applicants elsewhere.
-- **The Alchemist's Arms** is a pub that has gone to considerable lengths
-  to establish that it has no connection whatsoever with the neighbouring
-  business.
+- **The Alchemist's Arms** shares a wall with the Guild of Licensed
+  Intermediaries. The pub's “No affiliation with next door” notice refers
+  to the guild. Mildred's shop is across a passage from the pub.
 - **Mildred's Practical Alchemy** leans alarmingly. It has replacement
   windows, an assortment of luminous liquids and a reassuring sign
   reading “Under New Management (Again)”.
@@ -65,55 +65,68 @@ left in an inconvenient place can tell a small story. Reward a closer
 look with visual jokes, especially where civic pride meets practical
 reality.
 
-## Working proposals to test
+## The outdoor market quarter
 
-The scale and street plan are still open. The aim is to give visitors
-several routes worth exploring while keeping the place easy to learn
-and quick to load on a phone.
+[Open the illustrated town plan at full size](town-plan.svg)
 
-- Try a dense neighbourhood roughly 70 metres across, with a market
-  square around 22 by 26 metres. At the current walking speed of 2.7 m/s,
-  a straight crossing of the neighbourhood would take about 26 seconds.
-  Try the distances on foot before fixing the footprint or building count.
-- Let lanes loop back to familiar landmarks. Explore changes of level,
-  a raised guild court and a view over the rooftops. Suggest a larger
-  city with distant spires, layers of roofs and streets curving out of
-  sight. Which interiors visitors can enter is still open.
-- Start with one corner where the market meets the alchemist's alley.
-  Try three or four buildings, a stall, cobbles, a swinging sign, washing
-  and chimney smoke. Check the sunny street, shaded passage and view
-  back from the square on desktop and phone before extending the town.
-- Compose streets and individual buildings by hand using reusable
-  procedural parts. Measure download size, time until visitors can walk
-  and rendering performance on that first corner before choosing how
-  much detail to repeat.
+![Market Square, the adjoining pub and guild, and two walks around the quarter](town-plan.svg)
 
-The exact arrival view and portal locations remain open.
+This is the original sketch, with north at the top. The built quarter
+fits inside walls roughly 67 metres apart. The sketch shows the intended
+connections. Follow the enamel street signs for the actual turns.
 
-## First playable study — Market lane
+### The two notices
 
-This is a test of the street-level look and scale before extending the
-city. Market lane opens north into the square, with a flower cart on
-the left and a fruit stall on the right. Look up between the gables
-for the Municipal Clock. The little brass dial disagrees with the
-large one. The gears turn, but neither dial tells real time.
+Face north from the market. From left to right, the view takes in
+Mildred’s, the opening of Clock Wynd, the pub and the guild. The
+painted hand beside “No affiliation with next door” points to a tiny
+red door. The notice above it directs applicants to the Guild Steps.
+Follow the hands up to the public entrance three metres higher.
 
-Mildred's has a projecting round turret and a shelf full of potions.
-The neighbouring pub has amber leaded windows and a conspicuous
-disclaimer. Their doors are closed. Between them a narrow passage
-reaches the tower door. There are no interiors, guildhall, elevated
-walks or onward streets yet. The houses behind the arrival point close
-off the study until we decide where to extend the city.
+### Finding your way
+
+- **Arrival.** Start at the bend in Market Lane, with the flower cart
+  on the left. The two gables frame the Municipal Clock. The little
+  brass dial disagrees with the large one. Neither tells real time.
+  The six striped stalls sell fruit, fish, bread, cheese, candles and
+  roses. Their prices and guarantees merit a second look.
+- **The dyers’ walk.** Turn west along Crooked Lane and follow the
+  pointing hand down into Dye Yard, 1.5 m below street level. The
+  Bleeding Rainbow occupies the old mill. Pass the three steaming
+  vats, climb out to the east and return along Clock Wynd. Take
+  Pin Alley south from Crooked Lane for a shortcut to Market Lane.
+- **The guild circuit.** Pass the two notices and round the east end
+  of the hall. Climb to Guild Court. Cross the footbridge and descend
+  to the clock. At street level the Cut passes under the bridge,
+  around the north of the clock and through a timber arcade under the
+  gallery stairs. Lantern Row leads south to Market Lane.
+- **The gallery.** Climb the stairs west of the clock and double back
+  at the landing. The outdoor gallery is nine metres above the street.
+  Look between the roofs of the shops towards South Gate. Spires
+  beyond the walls suggest the rest of the city.
+
+### Buildings and portals
+
+All ordinary doors are closed in this outdoor version. We expect
+to open selected buildings later. Ideas include a low, crowded taproom,
+Mildred’s shop full of repaired glassware and the guild’s applications
+office on the court. Which buildings to open is still undecided.
+
+Keep the single outdoor Amagasa doorway behind the fruit stall on
+the east side of the square. With interiors we may move it indoors
+and introduce other portals. Preserve the “Amagasa door” arrival name
+so existing links keep working.
 
 | Place | View | In the menu |
 |---|---|---|
 | Market lane | North to the square, the starting view | Yes |
 | Mildred’s shop | North-west towards the bottles | Yes |
-| The pub | North-east towards the disclaimer | Yes |
+| The pub | North-east towards both notices | Yes |
+| Dye Yard | Across the vats to the mill | Yes |
+| Guild Court | West across the bridge | Yes |
+| Clock gallery | South over the market | Yes |
+| South Gate | North along Market Lane | Yes |
 | Amagasa door | West from the illustrated portal beside the stall | No |
-
-Keep the portal arrival off the menu so visitors can find the doorway
-by walking. The Amagasa door name remains the same as in the template.
 
 ### Construction
 
@@ -133,20 +146,24 @@ by walking. The Amagasa door name remains the same as in the template.
   the birds, pennants and signs, don't cast moving shadows. The hens
   have soft contact shadows and do not obstruct visitors. Reduced
   motion freezes the street animations.
-- Walking uses a single level floor and simple obstacle boxes. The
-  walkable area fits inside a 20 by 26 metre rectangle. The tower
-  and upper rooflines are scenery beyond the walking surfaces.
+- Steps have individual treads with a smooth walking slope. The
+  street paving and walking floor share the same rectangular cuts.
+  Multiple surfaces overlap at the bridge, the gallery and the arcade.
+  The upper railings leave room to walk beneath them.
+- No models or pictures need downloading. The HTML for this pass
+  measured about 214 kB before compression and 75 kB with gzip.
+  Three.js is a separate download. Generated textures, geometry and
+  the shadow map still cost time and memory on the device.
 
 ### Review and verification
 
-The original template passed its full test suite before the rebuild.
-The new routes in `test/walk.json` cover the square, lane, clock passage,
-portal, stall, cart, barrels and planters. Desktop and phone-sized
-Chromium renders show the tower above both shops and the lettering
-at the shopfronts. The portrait view crops the ends of the street
-at arrival. Walk or turn to see each shop in full.
+The shared published-page, walking, presence and portal tests passed
+in Chromium. The walking file includes both heights at the bridge,
+both ways through the arcade, the full climb to the gallery, the
+lower yard and the return lanes. It also checks that passing the
+back of the portal on Lantern Row leaves the visitor in Tallowwick.
 
-The published-page tests exercise touch and desktop input without a
-presence server. These use software rendering. We still need to check
-frame rate and loading on real phones and desktop GPUs before scaling
-up to a full neighbourhood.
+Desktop and phone-sized renders show the tower between the gables,
+the two notices together from the pub arrival and the view to South
+Gate from the gallery. The test browser renders in software. Loading
+and frame rate on physical phones and desktop GPUs still need checking.

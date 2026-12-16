@@ -1,9 +1,9 @@
 // Paint the setts, their bevels, the curving gutters and soft contact
-// shadows together. The canvas covers x=-12..12, z=-12..16.
+// shadows together. One texel covers about two centimetres.
 function paving() {
-  const map=paintedMap(2048,2048,(ctx,w,h)=>{
-    ctx.scale(w/24,h/28); ctx.translate(12,12);
-    ctx.fillStyle='#ab7867'; ctx.fillRect(-12,-12,24,28);
+  const map=paintedMap(3584,3584,(ctx,w,h)=>{
+    ctx.scale(w/70,h/70); ctx.translate(35,35);
+    ctx.fillStyle='#ab7867'; ctx.fillRect(-35,-35,70,70);
     function stone(x,z,w,d,palette) {
       ctx.beginPath();
       ctx.roundRect(x,z,w,d,[.035+dice()*.05,.039,.043,.072]);
@@ -14,9 +14,9 @@ function paving() {
       ctx.strokeStyle='#ffedb278'; ctx.stroke();
     }
     const colors=['#dab087','#d4a47d','#cf9874','#dfb18a','#deae87','#d8a47f','#cf9d83'];
-    for(let j=0;j<90;j++){
-      const d=.32,z=-12+j*d;
-      for(let x=-13+dice();x<12;){
+    for(let j=0;j<220;j++){
+      const d=.32,z=-35+j*d;
+      for(let x=-36+dice();x<35;){
         const width=.31+dice()*.42;
         ctx.save(); ctx.translate(x,z); ctx.rotate((dice()-.5)*.045);
         stone(0,0,width-.006,d-.009,colors);
@@ -26,7 +26,7 @@ function paving() {
     }
     for(const s of [-1,1]) {
       const curve=z=>s*(1.55+1.39*Math.exp(-((z-2)**2)/24))+.48*Math.sin(z*.43);
-      for(let z=-12;z<16;z+=.55) {
+      for(let z=-23;z<34;z+=.55) {
         const a=curve(z), b=curve(z+.55);
         ctx.save(); ctx.translate(a,z); ctx.rotate(-Math.atan2(b-a,.55));
         ctx.fillStyle='#916259'; ctx.fillRect(-.14,-.013,.28,.59);
@@ -34,11 +34,12 @@ function paving() {
         ctx.restore();
       }
     }
-    for(let i=0;i<68000;i++){
+    for(let i=0;i<225000;i++){
       ctx.fillStyle=i%2?'#86423b1e':'#ffedd827';
-      ctx.fillRect(dice()*24-12,dice()*28-12,.012+dice()*.082,.01+dice()*.035);
+      ctx.fillRect(dice()*70-35,dice()*70-35,.012+dice()*.082,.01+dice()*.035);
     }
-    for(const {x0,x1,z0,z1} of colliders) {
+    for(const {x0,x1,z0,z1,y0} of colliders) {
+      if(y0>0) continue;
       for(let j=0;j<24;j++){
         const d=.018+j*j*(x1-x0<1?.00058:.002);
         ctx.fillStyle='#3910300b';
@@ -47,8 +48,23 @@ function paving() {
       }
     }
   });
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,28),new THREE.MeshLambertMaterial({map}));
-  floor.rotation.x=-PI/2; floor.position.z=2;
+  // Cut holes exactly where lower paving, landings or steps take over.
+  const breaks=(a,b)=>[...new Set([-35,35,...cutouts.flatMap(c=>[c[a],c[b]])])].sort((a,b)=>a-b);
+  const xs=breaks('x0','x1'), zs=breaks('z0','z1'), vertices=[], uv=[], indices=[];
+  for(const z of zs) for(const x of xs) {
+    vertices.push(x,0,z);
+    uv.push(.5+x/70,.5-z/70);
+  }
+  for(let i=1;i<xs.length;i++) for(let j=1;j<zs.length;j++) {
+    if(!streetAt((xs[i]+xs[i-1])/2,(zs[j]+zs[j-1])/2)) continue;
+    const k=j*xs.length+i, l=k-xs.length;
+    indices.push(l-1,k-1,k,l-1,k,l);
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geo.setIndex(indices); geo.computeVertexNormals();
+  const floor=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map}));
   floor.receiveShadow=true;
   scene.add(floor);
 }

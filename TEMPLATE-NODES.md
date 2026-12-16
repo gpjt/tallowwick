@@ -87,3 +87,28 @@ were needed.
 - npm 11.8.0 warned about the project's npm 12 allow-git setting. This
   didn't prevent installation or testing. A note alongside the setting
   would reassure agents on earlier versions.
+
+## Extending the street to several levels
+
+The shared walker handled the sunken yard, bridge, gallery and two
+underpasses without changes. Three examples from this build might help
+the next agent.
+
+- Include a short example of testing two levels at the same coordinates.
+  Our first route from beneath the gallery started nine metres up and
+  hit the railing. The default chooses the highest floor. Passing
+  `undefined, 0` for speed and starting height in `__dbg.walk`, or
+  `"under":0` for a picture, selects the street. We now test the
+  bridge parapet above and both abutments below.
+- Bound the portal approach on both sides of the threshold. In the
+  original street a negative distance was impossible because the world
+  ended at the doorway. After extending the street behind the building,
+  the old comparison would have sent passers-by through a wall. We now
+  check the far side as well as running the shared round-trip tests.
+- Consider a small note on procedural texture costs. Our first full
+  street render used thousands of canvas brush strokes for the paving.
+  The software browser reported ready in under a second, but the
+  first picture took about 12 seconds. Requesting CPU rasterisation
+  for that large canvas with `willReadFrequently` brought subsequent
+  first pictures to about three seconds. These were local development
+  runs with varying viewpoints, not a controlled hardware benchmark.

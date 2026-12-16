@@ -6,13 +6,14 @@ build a world of your own. Each world is an ordinary web page that draws its
 own 3D place. A shared protocol lets visitors see each other and chat,
 and a portal from one world to another is a plain link.
 
-The first playable corner of Tallowwick is Market lane. Walk past
-the flower cart to Mildred's Practical Alchemy and The Alchemist's Arms.
-The municipal clock is visible above the shops. The portal to
+Market Lane opens onto a square full of striped awnings. Walk west
+to the dyers, climb the Guild Steps east of the pub or follow Clock
+Wynd to the outdoor gallery above the shops. The portal to
 [Amagasa Street](https://amagasa.gpjt.dev/) is behind the fruit stall.
 
-See [the design notes](docs/DESIGN.md) for the visual direction and
-scope of this first study. The project began with the
+See [the design notes](docs/DESIGN.md) for the visual direction,
+[the sketch map](docs/town-plan.svg) for the two walks, and the Places
+menu for shortcuts. The project began with the
 [World-wide WAD site template](https://github.com/gpjt/wwwad-site-template).
 [AGENTS.md](AGENTS.md) describes the source files and the checks to run
 when changing the scene.

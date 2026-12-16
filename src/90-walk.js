@@ -10,10 +10,14 @@
 // Each is: name, x, z, heading in degrees (0 = north, 90 = west, 180 = south, 270 = east), and how far they look up.
 // place.json must list the same spots under the same names: the server lets a visitor jump only to those.
 const PLACES = [
-  ['Market lane', 0, 10.6, 0, 10],
-  ['Mildred’s shop', -3.4, 1.7, 17, 9],
-  ['The pub', 4.7, -.2, 350, 10],
-  ['Amagasa door', 8, 0, 90, 0],                           // just inside the portal, with their back to it, as if having stepped out of it
+  ['Market lane', 0, 18.5, 0, 11],
+  ['Mildred’s shop', -2.05, -3.1, 27, 7],
+  ['The pub', 4.8, -2.5, 333, 7],
+  ['Dye Yard', -25, -11.25, 12, 8],
+  ['Guild Court', 22, -23, 84, 6],
+  ['Clock gallery', 0, -19.35, 180, -9],
+  ['South Gate', 0, 30, 0, 8],
+  ['Amagasa door', 8, 0, 90, 0],
 ];
 // A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
 // the other end asks for it by name.

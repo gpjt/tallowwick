@@ -230,10 +230,11 @@ function portalFrame() {
   if (portalWays.leaving) return;
   const { x, z, w } = PORTAL_AT, out = x - P.x;            // out: how far in front of the doorway they are
   const facingIt = -Math.sin(P.yaw) > 0.2;                 // looking east, more or less. Someone who has just arrived through it has their back to it, and is not told about it.
-  const onTheGround = P.gy < 0.5;
+  // Lantern Row now runs behind the portal. Only enter from the square.
+  const approach = P.gy < 0.5 && out >= 0;
   let near = null, through = null;
-  if (onTheGround && out < 7 && Math.abs(P.z - z) < 1.5 + out * 0.5 && facingIt) near = PORTALS[0];
-  if (onTheGround && out < 0.75 && Math.abs(P.z - z) < w / 2) through = PORTALS[0];
+  if (approach && out < 7 && Math.abs(P.z - z) < 1.5 + out * 0.5 && facingIt) near = PORTALS[0];
+  if (approach && out < 0.75 && Math.abs(P.z - z) < w / 2) through = PORTALS[0];
   portalWays.frame(near, through);
 }
 

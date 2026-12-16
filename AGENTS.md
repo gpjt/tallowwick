@@ -21,6 +21,16 @@ The owner approved Market lane's balance of timber grain and lightly
 stippled plaster. Use Mildred's shop as the reference when extending
 the town. Check new textures both close up and from across the square.
 
+The Alchemist's Arms shares a wall with the Guild of Licensed
+Intermediaries in the full town. The pub's “No affiliation with next
+door” notice refers to the guild. Keep Mildred's across the passage.
+See the layout in `docs/town-plan.svg` and `docs/DESIGN.md`.
+
+Buildings are closed for this outdoor pass. The owner anticipates
+opening selected buildings later. At that point the Amagasa doorway
+may move inside and other portals may be added. For now keep the single
+outdoor doorway and preserve the “Amagasa door” arrival name.
+
 ## What you may change freely, and what you may not
 
 - **Yours to change:** everything in `src/`, `place.json`, `test/`,
@@ -154,8 +164,14 @@ uses what an earlier one defines.
   and call `finish` once to batch the static pieces.
 - `src/25-facades.js` and `src/28-roofs.js` the houses, with fronts
   facing their local +Z.
+- `src/29-lanes.js` the side streets, trees and enamel signs.
+  `src/30-guild.js` and `src/31-dyers.js` build the hall and mill.
 - `src/32-market.js` through `src/37-pavement.js` the market, tower,
   birds, paving, flags and street props.
+- `src/38-levels.js` the steps, court, gallery and bridge. A terrace
+  cuts a rectangle from both the base floor and the cobbles. Keep
+  the base floor under a bridge and start its rail colliders high
+  enough to pass underneath. `src/39-gate.js` builds the city walls.
 - `src/40-scene.js` **the place itself. Start here.** The layout and
   most obstacle boxes are here. The casks and tubs add theirs in
   `src/37-pavement.js`.
@@ -200,6 +216,11 @@ their own). Read the whole of the one they choose before starting.
   `standOn` and `stepsNorth` add floors.
 - A visitor cannot go where there is no floor under them. Leaving the
   floor out is how the template keeps people from under the steps.
+- On overlapping floors the camera starts on the highest surface.
+  For a view beneath the bridge use `"walk":[13.5,-24],"under":0`.
+  The equivalent route starts with `__dbg.walk([13.5,-24],[13.5,-20],undefined,0)`.
+- Lantern Row runs behind the Amagasa doorway. Bound both ends of a
+  portal trigger even when the approach used to end at the town wall.
 - Two boxes of different colours that meet edge to edge can show a
   hairline of sky between them. Let one lap a little into the other.
 - three.js is loaded from a CDN at the version in `src/page.html`'s

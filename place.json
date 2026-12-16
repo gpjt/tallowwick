@@ -1,11 +1,15 @@
 {
   "name": "Tallowwick",
-  "bounds": {"min": [-14, -5, -16], "max": [14, 20, 16]},
+  "bounds": {"min": [-36, -5, -36], "max": [36, 32, 36]},
   "max_speed": 5.6,
   "arrivals": [
-    {"name": "Market lane", "p": [0, 0, 10.6], "yaw": 0},
-    {"name": "Mildred’s shop", "p": [-3.4, 0, 1.7], "yaw": 17},
-    {"name": "The pub", "p": [4.7, 0, -0.2], "yaw": 350},
+    {"name": "Market lane", "p": [0, 0, 18.5], "yaw": 0},
+    {"name": "Mildred’s shop", "p": [-2.05, 0, -3.1], "yaw": 27},
+    {"name": "The pub", "p": [4.8, 0, -2.5], "yaw": 333},
+    {"name": "Dye Yard", "p": [-25, -1.5, -11.25], "yaw": 12},
+    {"name": "Guild Court", "p": [22, 3, -23], "yaw": 84},
+    {"name": "Clock gallery", "p": [0, 9, -19.35], "yaw": 180},
+    {"name": "South Gate", "p": [0, 0, 30], "yaw": 0},
     {"name": "Amagasa door", "p": [8, 0, 0], "yaw": 90}
   ]
 }

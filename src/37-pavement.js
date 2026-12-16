@@ -45,8 +45,10 @@ function lantern(parent,x,y) {
   ball(g,brass,0,-.33,.49,.064,.089,.064);
 }
 
-function washing() {
-  const rail=group(scene,0,0,11.67);
+function washing(x,z,turn,span) {
+  const rail=group(scene,x,0,z);
+  rail.rotation.y=turn;
+  rail.scale.x=span/10;
   const peg=x=>[x,4.35+.042*x*x,.06*x];
   for(let i=-5;i<5;i++) beam(rail,heart,peg(i),peg(i+1),.027);
   for(let i=-4;i<=4;i++) {
@@ -73,14 +75,15 @@ function washing() {
 function pavement() {
   const props=group(scene);
   for(const [x,z,r,h,herbs] of [
-    [-7.68,-3.95,.36,.53,true],[-7.91,-3.21,.26,.36,true],[-2.15,-3.87,.36,.55,true],
-    [8.36,-4.53,.39,1,false],[8.89,-3.73,.32,.88,false],[8.07,-3.81,.31,.71,false],
-    [-7.99,3.8,.4,.76,true],[3.92,5.62,.39,.66,true],[4.15,6.35,.312,.52,true],
-    [-.59,12.86,.36,.64,true],[.25,12.88,.42,1,false]
+    [-7.68,-8.95,.36,.53,true],[-7.91,-8.21,.26,.36,true],[-2.15,-8.87,.36,.55,true],
+    [2.67,-8.93,.39,1,false],[2.19,-8.13,.32,.88,false],[2.98,-8.21,.31,.71,false],
+    [-11.92,4.8,.4,.76,true],[3.92,11.62,.39,.66,true],[4.15,12.35,.312,.52,true],
+    [-3.88,25.86,.36,.64,true],[4.1,26.88,.42,1,false]
   ]) {
     tub(group(props,x,0,z),h,r,herbs);
     obstacle(x-r,x+r,z-r,z+r,h);
   }
   finish(props);
-  washing();
+  washing(-24.6,15,0,4.35);
+  washing(-19,2,PI/2,8);
 }

@@ -1,15 +1,27 @@
 // Market props face +Z. Their footprints and placement belong to 40-scene.js.
-// Both are built from the same few tones of worn oak with bright cut edges.
-function marketStall(parent) {
+// Alternate striped roofs, front hems and chalkboards round the square.
+function marketStall(parent, kind='fruit') {
+  const [stock, colour, stripes, hemStyle, title, offer, terms] = {
+    fruit:   [fruitStall,  0xe13738, 9, 'round', 'APPLES', '2d each', '3 for 7d'],
+    baker:   [breadStall,  0xd35423, 7, 'point', 'BREAD', 'Yesterday’s', 'baked today'],
+    fish:    [fishStall,   0x1675ae, 9, 'round', 'FISH', 'Fresh this', 'very week'],
+    flowers: [flowerStall, 0xb73987, 7, 'round', 'ROSES', 'Apologies', 'arranged'],
+    candles: [waxStall,    0x6543a9, 7, 'point', 'CANDLES', 'Guaranteed', 'until lit'],
+    cheese:  [cheeseStall, 0x148b7b, 9, 'point', 'CHEESE', 'Please stop', 'feeding it'],
+  }[kind];
+  const original = kind === 'fruit';
   const oak = 0x84432a, edge = 0xd98943, dark = 0x50283a, rope = 0xe9b567;
   for (const side of [-1, 1]) {
     const x = side * 1.53;
     for (const [z, height] of [[-0.58, 3.08], [0.61, 2.46]]) {
-      pole(parent, oak, x, height/2, z, .065, .087, height);
-      pole(parent, dark, x, .14, z, .103, .11, .26);
-      pole(parent, edge, x, .28, z, .107, .107, .045);
-      for (let i = 0; i < 3; i++)
-        pole(parent, rope, x, height - .14 - i*.037, z, .082, .082, .032);
+      const facets = original ? 10 : 6;
+      pole(parent, oak, x, height/2, z, .065, .087, height, facets);
+      pole(parent, dark, x, .14, z, .103, .11, .26, facets);
+      pole(parent, edge, x, .28, z, .107, .107, .045, facets);
+      if (original) {
+        for (let i = 0; i < 3; i++)
+          pole(parent, rope, x, height - .14 - i*.037, z, .082, .082, .032);
+      } else pole(parent, rope, x, height-.17, z, .082, .082, .104, facets);
       beam(parent, oak, [x, height-.62, z], [x-.47*side, height-.08, z], .076);
     }
     beam(parent, oak, [x, 2.28, .61], [x, 2.38, 1.26], .074);
@@ -24,9 +36,9 @@ function marketStall(parent) {
   // before curling into scallops, each with a separate strip of gold binding.
   const profile = [[-.82, 2.9], [-.65, 3.07], [-.56, 3.12], [-.44, 3.07],
     [-.18, 2.84], [.22, 2.6], [.61, 2.48], [.94, 2.425], [1.18, 2.435], [1.28, 2.45]];
-  const span = 3.4 / 9;
-  for (let stripe = 0; stripe < 9; stripe++) {
-    const cloth = stripe % 2 ? 0xffe6ad : 0xe13738;
+  const span = 3.4 / stripes;
+  for (let stripe = 0; stripe < stripes; stripe++) {
+    const cloth = stripe % 2 ? 0xffe6ad : colour;
     function stitch(t, row) {
       const [z, y] = profile[row], fold = 1 - Math.abs(2*t-1);
       return [-1.7 + span*(stripe+t), y + fold*.024, z + fold*.013];
@@ -38,10 +50,12 @@ function marketStall(parent) {
     }
     function hem(t, offset) {
       const [x,y,z] = stitch(t,last);
-      return [x, y-.145-.175*Math.sqrt(4*t*(1-t)) + offset, z+.032];
+      const drop = hemStyle === 'point' ? .235*(1-Math.abs(2*t-1)) : .175*Math.sqrt(4*t*(1-t));
+      return [x, y-.145-drop + offset, z+.032];
     }
-    for (let i = 0; i < 8; i++) {
-      const a = i/8, b = (i+1)/8;
+    const segments = hemStyle === 'point' ? 2 : original ? 8 : 4;
+    for (let i = 0; i < segments; i++) {
+      const a = i/segments, b = (i+1)/segments;
       panel(parent, cloth, [stitch(a,last), stitch(b,last), hem(b,.019), hem(a,.019)]);
       panel(parent, 0xffbc41, [hem(a,.019), hem(b,.019), hem(b,0), hem(a,0)]);
     }
@@ -50,14 +64,28 @@ function marketStall(parent) {
   // Counter, with a second tier at the back and a board bracing the planks.
   box(parent, dark, 0, .42, 0, 2.98, .73, 1.33);
   for (const side of [-1,1]) {
-    for (let i = -7; i <= 7; i++)
-      box(parent, [oak, 0xa6552d, 0x944325][(i+8)%3], i*.192, .42, side*.68, .185, .67, .043);
+    const n = original ? 7 : 4, spacing = 2.88/(2*n+1);
+    for (let i = -n; i <= n; i++)
+      box(parent, [oak, 0xa6552d, 0x944325][(i+8)%3], i*spacing, .42, side*.68, spacing-.007, .67, .043);
     for (const y of [.11,.72]) box(parent, dark, 0, y, side*.713, 3.04, .117, .064);
     for (let i = 0; i < 4; i++) timber(parent,oak, side*1.5, .15+i*.155, 0, .07, .148, 1.31);
     beam(parent, oak, [-1.45,.12,side*.748], [1.45,.71,side*.748], .073, .045);
   }
   box(parent, edge, 0, .81, 0, 3.3, .084, 1.6);
   timber(parent,oak, 0, .98, -.4, 2.91, .27, .61);
+  stock(parent, oak, dark, rope);
+
+  const board = group(parent, 1.075, 1.84, .71);
+  board.rotation.z = -.072;
+  box(board, edge, 0,0,0, .985,.657,.06);
+  box(board, 0x163133, 0,0,.033, .907,.578,.014);
+  for (const x of [-.32,.32]) beam(board, rope, [x,.315,0], [x,.62,-.09], .021);
+  label(board, title, 0,.165,.044, original ? .661 : .81,.127, 0xffe06f);
+  label(board, offer, 0,-.015,.044, original ? .567 : .80,.131, 0xfff6df);
+  label(board, terms, 0,-.18,.044, original ? .541 : .80,.136, 0xfff6df);
+}
+
+function fruitStall(parent, oak, dark, rope) {
   const apples = [0xe61d2d,0xc11432,0xfb4429], pears = [0xb2cf36,0x89b324,0xd4e548];
   const oranges = [0xff7520,0xff9832,0xf75a10];
   function crate(x, z, fruit, high) {
@@ -103,14 +131,137 @@ function marketStall(parent) {
       pole(pepper, 0x3b621f, 0,.015,.042, .013,.04,.034,6);
     }
   }
-  const board = group(parent, 1.075, 1.84, .71);
-  board.rotation.z = -.072;
-  box(board, edge, 0,0,0, .985,.657,.06);
-  box(board, 0x163133, 0,0,.033, .907,.578,.014);
-  for (const x of [-.32,.32]) beam(board, rope, [x,.315,0], [x,.62,-.09], .021);
-  label(board, 'APPLES', 0,.165,.044, .661,.127, 0xffe06f);
-  label(board, '2d each', 0,-.015,.044, .567,.131, 0xfff6df);
-  label(board, '3 for 7d', 0,-.18,.044, .541,.136, 0xfff6df);
+}
+
+function breadStall(parent, oak, dark, rope) {
+  // A fan of long loaves in a hooped basket. Fade the crust into pale
+  // scores where the dough has split open.
+  pole(parent, oak, -.99,1.35,-.38, .36,.29,.49,9);
+  for (const [y,r] of [[1.21,.32],[1.55,.37]])
+    pole(parent, rope, -.99,y,-.38, r,r,.05,9);
+  for (let i=-2; i<=2; i++) {
+    const loaf = group(parent, -.99+.124*i,1.81+.067*Math.cos(i*3),-.37+.07*Math.sin(i*2));
+    loaf.rotation.z = -.16*i;
+    ball(loaf, 0xee942e, 0,0,0, .13,.59,.131);
+    for (let j=-1; j<=2; j++)
+      box(loaf, 0xffdb88, 0,j*.15,.115-.007*j*j, .13,.041,.036).rotation.z = .41;
+  }
+  box(parent, 0x7d3445, 0,.86,.37, 2.85,.024,.84);
+  for (const [n,x,y,z] of [[4,.43,1.27,-.37],[3,.43,1.51,-.37],[6,0,1.03,.37],[4,0,1.27,.35]]) {
+    for (let i=0; i<n; i++) {
+      const bun = group(parent, x+(i-(n-1)/2)*.465,y,z+.035*Math.cos(i*8));
+      bun.rotation.y = Math.sin(i+y)*.45;
+      ball(bun, [0xcb6423,0xf0912a,0xe3751e][i%3], 0,0,0, .27,.19,.3);
+      for (const side of [-1,1])
+        box(bun, 0xffd987, side*.07,.137,.063, .036,.035,.25).rotation.x=.23;
+    }
+  }
+}
+
+function fishStall(parent, oak, dark, rope) {
+  function fish(x,y,z,angle,index) {
+    const f = group(parent,x,y,z);
+    f.rotation.z = angle;
+    const scales = [0x4796ad,0xe65a38,0x68babb][index%3];
+    ball(f, scales, 0,0,0, .362,.15,.106);
+    ball(f, 0xffe6c6, -.045,-.047,.015, .279,.11,.099);
+    panel(f, scales, [[.23,0,0],[.462,.155,0],[.431,0,0]]);
+    panel(f, scales, [[.23,0,0],[.431,0,0],[.462,-.155,0]]);
+    panel(f, scales, [[-.14,.091,0],[.106,.227,0],[.16,.08,0]]);
+    panel(f, scales, [[-.071,.016,.119],[.089,-.096,.113],[.059,.024,.108]]);
+    ball(f, 0xfffddc, -.173,.036,.08, .062,.062,.047);
+    ball(f, 0x241d37, -.19,.043,.117, .03,.032,.019);
+  }
+  for (let i=0; i<3; i++) {
+    const x=-1.24+.438*i, y=1.86-.175*(i%2);
+    box(parent, rope, x,(y+2.42)/2,.59, .018,2.42-y,.018);
+    fish(x,y,.59, PI/2+.1*Math.cos(i*4),i);
+  }
+  for (let tier=0; tier<2; tier++) {
+    const z=.35-.749*tier, y=.93+.26*tier;
+    box(parent,0xbce6ed, 0,y,z, 2.77,.16,.68);
+    for (const side of [-1,1]) box(parent,oak, 0,y,z+.33*side, 2.86,.148,.038);
+    for (let i=0; i<3; i++) {
+      fish((i-1)*.9,y+.2,z-.09,.06,i+tier);
+      fish((i-1)*.9-.04,y+.184,z+.16,-.115,i+tier+1);
+    }
+  }
+}
+
+function flowerStall(parent, oak, dark, rope) {
+  function bouquet(x,y,z,k) {
+    pole(parent, k%2 ? 0xb94f2f : 0x32749b, x,y+.15,z, .22,.138,.3,7);
+    pole(parent, rope, x,y+.28,z, .231,.23,.043,7);
+    ball(parent, 0x39712c, x,y+.41,z, .345,.27,.325);
+    for (let j=0; j<11; j++) {
+      const t=j*2.4, dx=Math.sin(t), dz=Math.cos(t);
+      panel(parent, j%2 ? 0x529136 : 0x98b533, [[x,y+.32,z],
+        [x+.26*dx-.09*dz,y+.52,z+.26*dz+.09*dx],
+        [x+.396*dx,y+.47+.24*Math.cos(3*t),z+.396*dz],
+        [x+.26*dx+.09*dz,y+.52,z+.26*dz-.09*dx]]);
+    }
+    for (let j=-1; j<=1; j++) {
+      const head = group(parent,x+j*.19,y+.765-.17*Math.abs(j),z+.238-.153*Math.cos(j));
+      head.rotation.set(-.52, .6*j, k+.34*j);
+      for (let i=0; i<7; i++) {
+        const petal = group(head);
+        petal.rotation.z = i*TAU/7;
+        panel(petal, [0xfc4761,0xffefd7,0xf9aa0a,0xdd70ff][k%4],
+          [[0,0,0],[-.056,.095,.043],[0,.149,.062],[.056,.095,.043]]);
+      }
+      ball(head, 0x823822, 0,0,.03, .065,.063,.051);
+    }
+  }
+  for (let i=0; i<4; i++) bouquet((i-1.5)*.705,.85,.348,i);
+  for (let i=-1; i<=1; i++) bouquet(.77*i,1.115,-.417,2-i);
+}
+
+function waxStall(parent, oak, dark, rope) {
+  // A single crooked candle burns among the bundles of new stock.
+  function candle(x,y,z,h,colour,burning) {
+    pole(parent,colour, x,y+h/2,z, .094,.105,h,7);
+    box(parent,dark, x,y+h+.031,z, .017,.074,.017);
+    ball(parent,0xffebb2, x+.024,y+h-.066,z+.088, .027,.095,.021);
+    if (burning) {
+      ball(parent,0xff9b13, x,y+h+.15,z, .071,.15,.063).rotation.z = -.26;
+      ball(parent,0xffffa4, x,y+h+.107,z+.042, .046,.086,.036);
+    }
+  }
+  for (let i=-2; i<=2; i++) {
+    const colour = [0xdd4255,0xfaba3a,0xffdfa7,0x53bfb2,0xbc75df][i+2];
+    for (let j=-1; j<=1; j++)
+      candle(.555*i+.195*j,.854,.348-.169*Math.abs(j),.346+.096*Math.cos(i*2+j),colour);
+    pole(parent,rope, .555*i,1.015,.227, .304,.304,.049,8);
+  }
+  for (let i=-2; i<=2; i++) {
+    const x=i*.523;
+    pole(parent,0xbd6121, x,1.189,-.391, .13,.195,.15,8);
+    candle(x,1.264,-.391,.455+.257*Math.cos(i*1.6),0xffbd53,i===0);
+  }
+}
+
+function cheeseStall(parent, oak, dark, rope) {
+  // Red wax rounds flank a wedge of the house special.
+  for (const [x,y,z,n] of [[-1,1.115,-.39,4],[-.29,1.115,-.39,2],[.44,1.115,-.39,3],
+      [1.12,1.115,-.39,2],[-1,.854,.352,2],[1,.854,.352,2]]) {
+    for (let i=0; i<n; i++) {
+      const dx=x+.047*Math.sin(i*4+x);
+      pole(parent, i%2 ? 0xf5a920 : 0xd8392d, dx,y+.109+i*.22,z, .325,.329,.218,10);
+      if (i===n-1) pole(parent,0xffdc92, dx,y+.22+i*.22,z, .213,.213,.008,8);
+    }
+  }
+  const cheese=group(parent,0,.854,.31);
+  const cut = [[-.587,0,.368],[.584,0,.368],[.241,0,-.339]];
+  const top = cut.map(([x,y,z])=>[x,.56,z]);
+  panel(cheese, 0xffe583, top);
+  for (let i=0; i<3; i++) {
+    const j=(i+1)%3;
+    panel(cheese,i===1 ? 0xd47e17 : 0xffcb43,[cut[i],cut[j],top[j],top[i]]);
+  }
+  for (let i=-3; i<=3; i++) {
+    const r=.084+.029*Math.sin(5*i);
+    pole(cheese,0xc5781c, i*.145,.29+.115*Math.cos(3*i),.369, r,r,.009,7).rotation.x=PI/2;
+  }
 }
 
 function flowerCart(parent) {

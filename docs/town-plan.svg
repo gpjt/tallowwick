@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1110 900" width="1110" height="900" role="img" aria-labelledby="heading description">
+<title id="heading">Tallowwick — proposed neighbourhood plan</title>
+<desc id="description">North is up. Market Lane leads from South Gate into Market Square. Clock Wynd separates Mildred's shop on the west from the pub on the east. The pub and guild share a wall. Two walks visit the dye yard and raised guild court, and a figure shows the two signs at the shared boundary.</desc>
+<defs>
+  <style>
+    text {font-family:Georgia,"Liberation Serif",serif; fill:#362437}
+    .caps,.key,.small,.tag {font-family:"DejaVu Sans",sans-serif}
+    .caps {font-weight:bold;font-size:12px;letter-spacing:2px;fill:#88402f}
+    .key {font-size:14px}
+    .small {font-size:12px}
+    .tag {font-size:13px;font-weight:bold;fill:#fff6d8;text-anchor:middle}
+    .tag text {fill:#fff6d8}
+    .road {font-size:17px;font-style:italic;font-weight:bold;text-anchor:middle;paint-order:stroke;stroke:#ffedc8;stroke-width:5;stroke-linejoin:round}
+    .lane {fill:none;stroke-linejoin:round;stroke-linecap:round;stroke:#ffedc8}
+    .roof {stroke:#5f3740;stroke-width:1.55;stroke-linejoin:round;fill:currentColor}
+    .walk {fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .oak {fill:none;stroke:#562b39;stroke-width:4;stroke-linejoin:round}
+  </style>
+  <pattern id="cobbles" width="28" height="18" patternUnits="userSpaceOnUse">
+    <path d="M0 0H28M0 9H28M7 0V9M21 9V18" fill="none" stroke="#975e45" stroke-width=".8" opacity=".17"/>
+  </pattern>
+  <pattern id="tiles" width="10" height="8" patternUnits="userSpaceOnUse">
+    <path d="M0 0H10M0 4H10M2 0V4M7 4V8" fill="none" stroke="#502739" stroke-width=".9" opacity=".32"/>
+  </pattern>
+  <g id="house">
+    <path fill="#603537" opacity=".22" d="M-33 -16H44V33H-33Z"/>
+    <path class="roof" d="M-39 -24L38 -23L39 24H-39Z"/>
+    <path fill="#ffdb75" opacity=".37" d="M-38 -23L37 -22L23 0H-23Z"/>
+    <path fill="#442744" opacity=".27" d="M-38 23L-23 0H23L38 23Z"/>
+    <path fill="url(#tiles)" d="M-38 -23H37V23H-38Z"/>
+    <path fill="none" stroke="#683440" stroke-width="1.5" d="M-39 -24L-23 0H23L38 -23M-39 24L-23 0M23 0L39 24"/>
+    <path stroke="#ffe0a2" stroke-width="2.4" d="M-24 -1H24"/>
+    <path fill="#422e40" stroke="#efae78" stroke-width="2" d="M12 -15H20V-7H12Z"/>
+  </g>
+  <g id="tree" stroke="#385142" stroke-width="1.3">
+    <circle cx="4" cy="5" r="13" fill="#584034" opacity=".21"/>
+    <path fill="#718849" d="M-12 5Q-20 -4 -10 -9Q-6 -19 3 -13Q14 -16 13 -5Q21 5 10 9Q6 18 -2 12Q-12 16 -12 5Z"/>
+    <path fill="#a5b84a" stroke="none" d="M-12 2Q-16 -5 -8 -7Q-5 -16 2 -10Q10 -12 10 -5Q3 -7 0 0Q-7 -4 -12 2Z"/>
+    <path stroke="#e1cf6e" stroke-linecap="round" stroke-width="3" d="M-7 -6l2 -1M1 -8h1"/>
+  </g>
+  <g id="stall">
+    <rect x="-16" y="-8" width="36" height="24" rx="2" fill="#845143" opacity=".4"/>
+    <rect x="-18" y="-11" width="36" height="22" rx="2" fill="currentColor" stroke="#6b3540" stroke-width="1.5"/>
+    <path d="M-11 -10V10M0 -10V10M11 -10V10" stroke="#ffedc0" stroke-width="5"/>
+    <path d="M-18 0H18V11H-18Z" fill="#662441" opacity=".22"/>
+  </g>
+  <g id="steps" stroke="#875947" stroke-width="1.25">
+    <path fill="#eac092" d="M-17 -32H17V32H-17Z"/>
+    <path d="M-17 -28H17M-17 -24H17M-17 -20H17M-17 -16H17M-17 -12H17M-17 -8H17M-17 -4H17M-17 0H17M-17 4H17M-17 8H17M-17 12H17M-17 16H17M-17 20H17M-17 24H17M-17 28H17"/>
+  </g>
+  <g id="clock">
+    <path d="M-34 -33H34V34H-34Z" fill="#145e63" stroke="#3b2b3f" stroke-width="2"/>
+    <path d="M-34 -33L0 0 34 -33M-34 34L0 0 34 34" fill="#45aa92" stroke="#fdd57d" stroke-width="2"/>
+    <circle r="25" fill="#293150" stroke="#fbbf51" stroke-width="4"/>
+    <circle r="20" fill="none" stroke="#ffd584" stroke-width="3" stroke-dasharray="2 8.47"/>
+    <path stroke="#fff1b1" stroke-width="3" d="M-12 -7L0 0 14 -9"/>
+    <circle r="4" fill="#e95b37"/>
+    <circle cx="24" cy="20" r="10" fill="#214457" stroke="#f9b53c" stroke-width="2"/>
+    <path d="M18 17L24 20 24 26" fill="none" stroke="#fff1b1" stroke-width="2"/>
+  </g>
+  <g id="walks">
+    <path id="west" d="M317 354Q266 399 225 379T122 367Q80 365 86 320L100 234Q112 193 159 181L237 152Q268 136 304 142L335 158L341 277L340 331L317 354Z"/>
+    <path id="east" d="M381 338Q388 337 394 285Q397 273 452 274L554 274Q576 274 576 240L576 147L552 113L400 113L365 157L364 270L368 312Q369 338 381 338Z"/>
+  </g>
+  <clipPath id="district"><rect width="700" height="700" rx="16"/></clipPath>
+</defs>
+<rect width="1110" height="900" fill="#fff5da"/>
+<path d="M30 90H1080M30 822H1080" stroke="#ae7550" stroke-width="1.4"/>
+<text x="30" y="65" font-size="54" font-weight="bold">Tallowwick</text>
+<text x="350" y="62" font-size="26" font-style="italic">The market quarter</text>
+<text x="1078" y="40" text-anchor="end" class="caps">TOWN PLAN  ·  DRAFT 01</text>
+<text x="1078" y="65" text-anchor="end" class="key">Proposed extent   70 × 70 m</text>
+<g transform="translate(30 105)">
+<g clip-path="url(#district)">
+  <rect width="700" height="700" fill="#c6bc80"/>
+  <path class="lane" stroke-width="50" d="M349 679C306 584 361 563 349 463M88 349L60 283L125 211L250 152L339 145L352 290M181 363L101 483L182 554L323 566M474 370L576 344L635 392L584 518L483 559L328 566M570 281L631 284L635 392"/>
+  <path class="lane" stroke-width="41" d="M348 156L427 178L485 162L485 57L351 45L292 83L290 145"/>
+  <path class="lane" stroke-width="55" d="M224 375L88 338M349 252V146M375 282L571 273V133L534 114H388"/>
+  <path fill="#ffedc8" d="M219 252L480 248L482 468L213 476Z"/>
+  <rect x="219" y="250" width="261" height="220" fill="url(#cobbles)"/>
+  <path fill="#efce9b" stroke="#a27051" stroke-width="2" d="M511 73H613L610 164L562 174L516 147Z"/>
+  <path fill="#e3c9a8" stroke="#a77c67" stroke-width="2" d="M56 178L175 153L180 217L128 274L54 252Z"/>
+  <path fill="#74a798" stroke="#4b7167" stroke-width="2" d="M-7 125L38 158L42 233L26 288L-7 312Z"/>
+  <path fill="none" stroke="#c3e1b4" stroke-width="2" d="M2 175h26m-16 13h8m-19 38h30m-25 16h15m-14 16h5"/>
+  <g color="#ad5241">
+    <use xlink:href="#house" transform="translate(70 56) rotate(18) scale(1.05 1.15)"/>
+    <use xlink:href="#house" transform="translate(162 67) rotate(-8) scale(1.09 1.43)" color="#476781"/>
+    <use xlink:href="#house" transform="translate(242 67) rotate(-26) scale(.74 1.45)"/>
+    <use xlink:href="#house" transform="translate(83 129) rotate(-6) scale(.89 1.1)" color="#d58a26"/>
+    <use xlink:href="#house" transform="translate(195 118) rotate(-15) scale(1.13 .8)"/>
+    <use xlink:href="#house" transform="translate(565 34) scale(1.15 .96)" color="#247676"/>
+    <use xlink:href="#house" transform="translate(649 123) rotate(90) scale(1.17 1.1)" color="#bc5240"/>
+    <use xlink:href="#house" transform="translate(656 199) rotate(-14) scale(.69 1.15)" color="#ce8b40"/>
+    <use xlink:href="#house" transform="translate(409 78) scale(.61 .48)" color="#794566"/>
+    <use xlink:href="#house" transform="translate(437 143) scale(.52 .43)" color="#c88534"/>
+    <use xlink:href="#house" transform="translate(219 234) rotate(-19) scale(.69 1.04)" color="#90608b"/>
+    <use xlink:href="#house" transform="translate(277 175) rotate(-5) scale(.84 .4)" color="#bb563b"/>
+    <use xlink:href="#house" transform="translate(154 294) rotate(14) scale(.91 1.12)" color="#346975"/>
+    <use xlink:href="#house" transform="translate(46 399) rotate(-72) scale(.79 1.03)" color="#ad6436"/>
+    <use xlink:href="#house" transform="translate(292 221) scale(.98 1.19)" color="#e8a731"/>
+    <use xlink:href="#house" transform="translate(407.5 222) scale(.965 1.15)" color="#cc3c38"/>
+    <use xlink:href="#house" transform="translate(495 220) scale(1.29 1.28)" color="#287172"/>
+    <use xlink:href="#house" transform="translate(649 330) rotate(83) scale(.71 .8)" color="#7f506e"/>
+    <use xlink:href="#house" transform="translate(536 316) rotate(-9) scale(.91 .77)" color="#cb6931"/>
+    <use xlink:href="#house" transform="translate(511 423) rotate(89) scale(.92 .92)" color="#584979"/>
+    <use xlink:href="#house" transform="translate(571 426) rotate(9) scale(.72 1.48)"/>
+    <use xlink:href="#house" transform="translate(666 460) rotate(-72) scale(1.12 1.05)" color="#368483"/>
+    <use xlink:href="#house" transform="translate(660 565) rotate(12) scale(.75 1.36)"/>
+    <use xlink:href="#house" transform="translate(563 602) rotate(-25) scale(1.07 1.28)" color="#b17143"/>
+    <use xlink:href="#house" transform="translate(627 647) rotate(11) scale(1.13 1.21)" color="#287172"/>
+    <use xlink:href="#house" transform="translate(464 631) rotate(5) scale(1.23 1.38)" color="#c95634"/>
+    <use xlink:href="#house" transform="translate(408 504) rotate(6) scale(.92 1.17)" color="#cd683a"/>
+    <use xlink:href="#house" transform="translate(490 503) rotate(-12) scale(.91 .99)" color="#604679"/>
+    <use xlink:href="#house" transform="translate(279 505) rotate(-7) scale(.98 1.07)" color="#c58d26"/>
+    <use xlink:href="#house" transform="translate(184 467) rotate(-36) scale(.97 1.09)" color="#387876"/>
+    <use xlink:href="#house" transform="translate(65 541) rotate(19) scale(.76 1.62)" color="#97465b"/>
+    <use xlink:href="#house" transform="translate(149 623) rotate(16) scale(1.18 1.15)" color="#ce7b29"/>
+    <use xlink:href="#house" transform="translate(254 633) rotate(-13) scale(.87 1.32)" color="#456884"/>
+  </g>
+  <g fill="#5c3036">
+    <path d="M0 679H284V662H0ZM397 679H700V662H397Z"/>
+    <path d="M0 679H284M397 679H700" stroke="#dfaa70" stroke-width="8" stroke-dasharray="12 7"/>
+    <circle cx="297" cy="662" r="26" stroke="#542f40" stroke-width="7" fill="#4a8280"/>
+    <circle cx="382" cy="662" r="26" stroke="#542f40" stroke-width="7" fill="#4a8280"/>
+  </g>
+  <g>
+    <use xlink:href="#tree" x="30" y="100"/><use xlink:href="#tree" x="130" y="115"/>
+    <use xlink:href="#tree" x="163" y="248"/><use xlink:href="#tree" x="66" y="195"/>
+    <use xlink:href="#tree" x="33" y="337"/><use xlink:href="#tree" x="203" y="303"/>
+    <use xlink:href="#tree" x="262" y="121"/><use xlink:href="#tree" x="548" y="165"/>
+    <use xlink:href="#tree" x="624" y="246"/><use xlink:href="#tree" x="680" y="267"/>
+    <use xlink:href="#tree" x="597" y="310"/><use xlink:href="#tree" x="537" y="489"/>
+    <use xlink:href="#tree" x="617" y="553"/><use xlink:href="#tree" x="547" y="646"/>
+    <use xlink:href="#tree" x="76" y="624"/><use xlink:href="#tree" x="44" y="599"/>
+    <use xlink:href="#tree" x="206" y="572"/><use xlink:href="#tree" x="291" y="530"/>
+    <use xlink:href="#tree" x="196" y="413"/><use xlink:href="#tree" x="451" y="466"/>
+  </g>
+
+  <g stroke="#633945" stroke-width="2">
+    <circle cx="71" cy="219" r="10" fill="#6271ac"/>
+    <circle cx="85" cy="237" r="9" fill="#bd4964"/>
+    <circle cx="63" cy="240" r="10" fill="#edad35"/>
+  </g>
+  <g stroke="#ffedbc" stroke-width="1.5" fill="none">
+    <path d="M66 218q4 -6 9 -3M80 236q4 -6 9 -3M58 239q4 -6 9 -3"/>
+  </g>
+  <use xlink:href="#clock" x="350" y="95"/>
+  <use xlink:href="#steps" transform="translate(576 212)"/>
+  <use xlink:href="#steps" transform="translate(426 113) rotate(90)"/>
+  <use xlink:href="#steps" transform="translate(94 269) rotate(16) scale(.8 .55)"/>
+  <use xlink:href="#steps" transform="translate(189 169) rotate(70) scale(.74 .53)"/>
+  <path d="M462 100H516V126H462Z" fill="#b77343" stroke="#573448" stroke-width="2"/>
+  <path d="M463 104H516M463 123H516" stroke="#ffe0a2" stroke-width="2"/>
+  <path d="M467 105V122M474 105V122M481 105V122M488 105V122M495 105V122M502 105V122M509 105V122" stroke="#673341"/>
+  <g color="#cd4041">
+    <use xlink:href="#stall" transform="translate(253 301) rotate(-17)"/>
+    <use xlink:href="#stall" transform="translate(283 327) rotate(17)" color="#196967"/>
+    <use xlink:href="#stall" transform="translate(263 361) rotate(9)" color="#91538c"/>
+    <use xlink:href="#stall" transform="translate(256 441) rotate(11)" color="#ca7828"/>
+    <use xlink:href="#stall" transform="translate(295 449) rotate(-8)" color="#196967"/>
+    <use xlink:href="#stall" transform="translate(419 319) rotate(-5)" color="#b16125"/>
+    <use xlink:href="#stall" transform="translate(453 352) rotate(-80)"/>
+    <use xlink:href="#stall" transform="translate(452 423) rotate(7)" color="#215d78"/>
+    <use xlink:href="#stall" transform="translate(402 437) rotate(6)"/>
+  </g>
+  <!-- Special entrances on the market frontage, including a very small guild door. -->
+  <path fill="#44263b" d="M302 242h15v11h-15zM381 242h16v11h-16zM461 244h10v10h-10z"/>
+  <path d="M445 191V251" stroke="#48213a" stroke-width="4"/>
+  <path d="M427 256H460M454 251L460 256 454 261" fill="none" stroke="#962335" stroke-width="3"/>
+  <path d="M506 340H536V387H506Z" fill="#885057" stroke="#49283d" stroke-width="2"/>
+  <path d="M510 342V384M516 342V384M522 342V384M528 342V384" stroke="#c77c61" stroke-width="2"/>
+  <path d="M505 361V389" stroke="#382141" stroke-width="12"/>
+  <path d="M505 361V389" stroke="#eb6592" stroke-width="6"/>
+  <path d="M341 635L370 134L329 134Z" fill="#ffcf55" opacity=".27"/>
+  <path d="M340 632L350 132" fill="none" stroke="#a4671e" stroke-width="2" stroke-dasharray="2 5"/>
+  <path d="M350 132L343 147H357Z" fill="#a4671e"/>
+  <use xlink:href="#walks" fill="none" stroke="#ffedc8" stroke-width="7"/>
+  <use xlink:href="#west" class="walk" stroke="#08616b" stroke-dasharray="7 7"/>
+  <use xlink:href="#east" class="walk" stroke="#af214f"/>
+  <path d="M147 359L135 363L143 372M106 219L116 205L118 222M328 150L336 160L324 162" fill="none" stroke="#08616b" stroke-width="3"/>
+  <path d="M528 267L536 274L528 281M569 193L576 184L583 193M485 106L476 113L485 120M357 183L364 192L371 183" fill="none" stroke="#af214f" stroke-width="3"/>
+  <g text-anchor="middle" class="road">
+    <text x="350" y="26">Municipal Clock</text>
+    <text x="567" y="94">Guild Court</text>
+    <text x="562" y="140">+3 m</text>
+    <text x="464" y="48">The Cut</text>
+    <text x="148" y="213">Dye Yard</text>
+    <text x="147" y="232">−1.5 m</text>
+    <text x="165" y="344">Crooked Lane</text>
+    <text x="358" y="406" font-size="24">Market Square</text>
+    <text x="553" y="380">Amagasa</text>
+    <text x="565" y="506" transform="rotate(-48 565 506)">Lantern Row</text>
+    <text x="145" y="518" transform="rotate(42 145 518)">Pin Alley</text>
+    <text x="336" y="574">Market Lane</text>
+    <text x="344" y="690">South Gate</text>
+    <text x="615" y="205" transform="rotate(-90 615 205)">Guild Steps</text>
+    <text x="330" y="294" transform="rotate(-90 330 294)">Clock Wynd</text>
+  </g>
+  <g class="tag">
+    <rect x="251" y="210" width="82" height="23" rx="4" fill="#3b263c"/>
+    <text x="292" y="226">Mildred’s</text>
+    <rect x="383" y="210" width="48" height="23" rx="4" fill="#3b263c"/>
+    <text x="407" y="226">Pub</text>
+    <rect x="466" y="210" width="59" height="23" rx="4" fill="#3b263c"/>
+    <text x="495" y="226">Guild</text>
+  </g>
+  <g transform="translate(654 42)" text-anchor="middle">
+    <circle r="28" fill="#fff5da" stroke="#633248" stroke-width="1.5"/>
+    <path d="M0 -13L11 17L0 10L-11 17Z" fill="#a0373a"/>
+    <path d="M0 -13L11 17L0 10Z" fill="#402336"/>
+    <text y="-15" font-size="12" font-weight="bold">N</text>
+  </g>
+</g>
+<rect width="700" height="700" rx="16" fill="none" stroke="#744135" stroke-width="2"/>
+</g>
+
+<g transform="translate(761 105)">
+  <text class="caps" y="20">NORTH SIDE OF THE MARKET</text>
+  <text font-style="italic" font-size="28" y="56">A shared wall</text>
+  <!-- A street elevation showing the pub window and the applicants' door. -->
+  <g transform="translate(2 66)">
+    <path fill="#e7ac73" d="M13 185V85L81 27L155 84V185Z"/>
+    <path fill="#ffda92" d="M12 134V82L81 29L155 86V134Z"/>
+    <path class="oak" d="M12 187V85L81 32L155 86V185M81 32V123M12 90H156M11 125H153M20 92L51 122L80 92L112 120L150 92"/>
+    <path d="M1 89Q41 73 77 19Q116 59 159 84L153 96L80 43L6 102Z" fill="#c13e3c" stroke="#54293c" stroke-width="3"/>
+    <path fill="#692636" d="M6 119H155V141H6Z"/>
+    <text x="81" y="134" text-anchor="middle" font-weight="bold" font-size="13" fill="#ffedb2" style="fill:#ffedb2">The Alchemist’s Arms</text>
+    <path fill="#753438" stroke="#502333" stroke-width="3" d="M21 184V158A14 14 0 0 1 49 158V184Z"/>
+    <path d="M61 145H140V172H61Z" fill="#ffb63f" stroke="#582c3b" stroke-width="3"/>
+    <path fill="none" stroke="#744132" stroke-width="1.4" d="M61 147L85 172L109 145L134 172M61 169L85 145L109 172L134 145"/>
+    <path fill="#b06a4e" d="M198 72L191 12H210L211 71Z"/>
+    <path d="M154 80H302V186H154Z" fill="#dca46f" stroke="#583046" stroke-width="3"/>
+    <path d="M142 77L162 41H287L311 77Z" fill="#21706a" stroke="#492939" stroke-width="3"/>
+    <path d="M182 78L229 25L273 78Z" fill="#f3c477" stroke="#532f41" stroke-width="4"/>
+    <path d="M229 24V0L264 7L229 16" fill="#b3274b" stroke="#6b3540" stroke-width="2"/>
+    <circle cx="229" cy="58" r="10" stroke="#5d2f3e" stroke-width="2" fill="#28665e"/>
+    <path d="M229 50V65M221 58H237" stroke="#ffda96" stroke-width="2"/>
+    <path d="M152 80H304V112H152Z" fill="#174e50"/>
+    <g text-anchor="middle" font-weight="bold" font-size="12">
+      <text x="228" y="93" style="fill:#fff1b7">Guild of Licensed</text>
+      <text x="228" y="106" style="fill:#fff1b7">Intermediaries</text>
+    </g>
+    <path d="M163 114V185M291 114V185M220 114V185M252 114V185" stroke="#8c4f44" stroke-width="8"/>
+    <path fill="#285863" stroke="#643646" stroke-width="2" d="M230 125H242V156H230ZM272 125H282V156H272Z"/>
+    <path fill="#44223c" d="M181 186V163A10 10 0 0 1 201 163V186Z"/>
+    <path d="M4 187H310" stroke="#793943" stroke-width="3"/>
+    <rect x="80" y="165" width="65" height="17" rx="2" fill="#fff5da" stroke="#633248" stroke-width="2"/>
+    <path d="M88 173H136M130 168L136 173L130 178" stroke="#942842" fill="none" stroke-width="2"/>
+    <path d="M112 182L85 200" stroke="#914132" stroke-width="1.4"/>
+    <rect x="172" y="127" width="38" height="17" fill="#fff5da" stroke="#633248"/>
+    <path d="M178 135H205M199 130L205 135L199 140" stroke="#942842" fill="none" stroke-width="2"/>
+  </g>
+  <text x="1" y="286" font-style="italic" font-size="21">“No affiliation with next door →”</text>
+  <text class="key" y="315">The guild’s tiny door is just beyond</text>
+  <text class="key" y="335">the arrow. Its notice sends applicants</text>
+  <text class="key" y="355">round the back, up the Guild Steps.</text>
+  <path d="M0 376H318" stroke="#bf9065"/>
+  <text class="caps" y="402">TWO WALKS FROM THE SQUARE</text>
+  <path d="M2 437H44" class="walk" stroke="#08616b" stroke-dasharray="7 7"/>
+  <text x="60" y="444" font-size="22" font-weight="bold">The dyers’ walk</text>
+  <text class="key" x="315" y="443" text-anchor="end">~84 m</text>
+  <text y="470" class="key">Follow Crooked Lane down to the vats.</text>
+  <text y="490" class="key">Climb back to the clock and return</text>
+  <text y="510" class="key">through Clock Wynd.</text>
+  <path d="M2 546H44" class="walk" stroke="#af214f"/>
+  <text x="60" y="553" font-size="22" font-weight="bold">The guild circuit</text>
+  <text class="key" x="315" y="552" text-anchor="end">~79 m</text>
+  <text y="579" class="key">Pass the pub, climb to Guild Court</text>
+  <text y="599" class="key">and cross the footbridge over the Cut.</text>
+  <text y="619" class="key">Descend beside the clock.</text>
+  <path d="M0 644H318" stroke="#bf9065"/>
+  <path d="M5 693L21 657L37 693Z" fill="#ffd974"/><path d="M21 689V661" stroke="#946339" stroke-width="2" stroke-dasharray="3 3"/>
+  <text class="key" x="54" y="674">Keep the clock in view from</text>
+  <text class="key" x="54" y="694">the bend in Market Lane.</text>
+</g>
+<path d="M30 849H130V855H30Z" fill="#492438"/>
+<path d="M80 850H128V854H80Z" fill="#fff5da"/>
+<text x="30" y="875" class="small">0</text><text x="80" y="875" text-anchor="middle" class="small">5</text><text x="130" y="875" text-anchor="middle" class="small">10 m</text>
+<text x="180" y="861" class="key">Market Square  ·  26 × 22 m</text>
+<text x="1078" y="861" text-anchor="end" class="key">Proposed interiors  ·  Mildred’s shop, The Alchemist’s Arms and the guildhall</text>
+</svg>

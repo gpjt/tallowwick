@@ -1,75 +1,142 @@
-// First walkable district. The lane runs north from the flower cart into
-// a square, then narrows between the two shops on the way to the clock.
+// Tallowwick's market quarter. North is -Z. The historical YARD
+// measurement locates the Amagasa doorway on the east of the square.
 const YARD=10;
 const COLOUR={frame:0x502436};
 
-function obstacle(x0,x1,z0,z1,y1=3) {
-  colliders.push({x0,x1,z0,z1,y0:0,y1});
+function obstacle(x0,x1,z0,z1,y1=3,y0=-2) {
+  colliders.push({x0,x1,z0,z1,y0,y1});
 }
 
-function buildScene() {
-  standOn(-10,10,-12,14,0);
-  house(-5.2,-5,0,7,0xffbb4e,straw,3.8,.34,'mildred');
-  house(5.6,-5.6,0,7.2,0xffe2ae,tile,3.45,-.27,'pub');
-  obstacle(-10,-1.7,-12,-4.58);
-  obstacle(2,10,-12,-5.18);
-
-  const tower=group(scene,.1,1.88,-13.6);
+function clockWynd() {
+  const tower=group(scene,0,1.88,-25);
   clockTower(tower);
-  box(tower,0xcb8d5d,0,.06,0,6.52,4.15,3.83);
-  door(group(tower,0,-1.88,1.84),0,0x24656a);
-  casement(tower,0,1.15,1.94,1.16,1.78,oak,0x29656d,true);
-  box(tower,oak,0,.89,1.9,5.3,.19,.3);
-  for(const s of [-1,1]) box(tower,0xb0755d,3.78*s,2.33,-.74,4,9.23,4.9);
+  box(tower,0xcb8d5d,0,.06,0,3.83,4.15,3.83);
+  for(let i=0;i<4;i++) {
+    const wall=group(tower);
+    wall.rotation.y=i*PI/2;
+    if(!i) door(group(wall,0,-1.88,1.84),0,0x24656a);
+    else shutter(group(wall,0,0,1.93),0,-.34,0x24656a);
+    casement(wall,0,1.15,1.94,1.16,1.78,oak,0x29656d,true);
+    for(const s of [-1,1]) timber(wall,oak,s*1.78,-.46,1.91,.24,2.88,.18);
+    timber(wall,oak,0,.89,1.9,4,.19,.3);
+  }
   finish(tower);
-  obstacle(-2,2,-12,-11.22);
+  obstacle(-2,2,-27,-22.78);
 
-  house(-8.99,-2.14,PI/2,6.48,0xe68c64,slate,3.1,-.38,'window');
-  house(-9,3,PI/2,4.25,0xf5c969,tile,3.61,.39);
-  obstacle(-10,-8.65,-5,5);
+  house(-5.2,-10,0,7,0xffbb4e,straw,3.8,.34,'mildred');
+  house(5.6,-10,0,7.2,0xffe2ae,tile,3.45,-.27,'pub');
+  obstacle(-8.88,-1.7,-16.13,-9.58);
+  obstacle(2,9.2,-16.13,-9.58);
+  guildHall();
+  obstacle(9.2,19.5,-18.4,-9.58,8);
+}
+
+function market() {
   house(10,-3.58,-PI/2,5.36,0xe98954,sea,3,.44);
   house(10,3.05,-PI/2,4.3,0xffdca2,slate,3.58,-.34);
-  obstacle(9.64,10,-5.6,-.9);
-  obstacle(9.64,10,.9,5);
+  obstacle(9.64,16.12,-6.45,-.9);
+  obstacle(9.64,16.12,.9,5.39);
+  const passage=group(scene,15.9,0,0);
+  passage.rotation.y=PI/2;
+  box(passage,0xb86a4b,0,2.47,-2.79,1.86,5,5.56);
+  shutter(passage,0,1.66,0x235562);
+  timber(passage,oak,0,3.13,0,1.95,.32,.28);
+  finish(passage);
+  obstacle(10.4,16.12,-.9,.9);
 
-  // Return facades where the street widens.
-  house(-7.33,5,PI,4.4,0xffb779,tile,2.85,.29,'return');
-  house(7.73,5,PI,4.8,0xffdc83,straw,3.14,-.18,'return');
-  house(-5.1,7.3,PI/2,4.6,0x80bfa8,straw,3.38,-.24);
-  house(-5.12,11.9,PI/2,4.7,0xffb981,sea,2.91,.54);
-  house(5.3,7.4,-PI/2,4.8,0xff985b,tile,3.61,.35);
-  house(5.32,12,-PI/2,4.5,0xffd981,slate,3.25,-.53,'window');
-  obstacle(-10,-4.74,4.64,14);
-  obstacle(4.94,10,4.64,14);
-  house(-2.6,14,PI,5.32,0xfa8661,slate,3.85,-.54);
-  house(2.65,14.01,PI,5.32,0xffdb91,tile,3.32,.46);
-  obstacle(-5.1,5.3,13.64,14);
-
-  const stall=group(scene,6.45,0,2.54);
-  stall.rotation.y=-PI/2;
-  marketStall(stall);
-  finish(stall);
-  obstacle(5.63,7.27,.84,4.24);
-  const cart=group(scene,-3.62,0,6.1);
+  for(const [kind,x,z,turn] of [
+    ['fruit',6.45,2.54,-1],['fish',7.4,7.3,2],['baker',-7.5,7.8,2],
+    ['cheese',-7.25,4,1],['candles',-8.42,-2.68,1],['flowers',-4.9,-3.4,0]
+  ]) {
+    const stall=group(scene,x,0,z);
+    stall.rotation.y=turn*PI/2;
+    marketStall(stall,kind);
+    finish(stall);
+    const a=turn%2?.82:1.7, b=turn%2?1.7:.82;
+    obstacle(x-a,x+a,z-b,z+b);
+  }
+  const cart=group(scene,-3.62,0,10.4);
   cart.rotation.y=.48;
   flowerCart(cart);
   finish(cart);
-  obstacle(-4.62,-2.62,5.3,6.87);
-  // Party walls close the seams behind the leaning houses.
-  const infill=group(scene);
-  for(const side of [-1,1]) {
-    box(infill,0xb57464,side*9.44,3.48,-7.65,3.47,7.12,3);
-    box(infill,0xd19364,side*8.15,3.25,8.52,5.41,6.6,6.55);
-    box(infill,0xaf7160,side*6.66,3.25,15.1,4.23,6.6,1.77);
-  }
-  finish(infill);
+  obstacle(-4.62,-2.62,9.6,11.17);
   pavement();
-  paving();
   hens();
-  garland([-5.4,6.37,7.53],[5.3,7.22,5.32],1.26,16);
-  garland([-9,6.67,1.36],[-1.88,5.33,-4.85],1.16,13);
-  garland([2.84,5.53,-5.08],[10,5.1,3.04],1.15,15);
-  garland([-1.83,4.01,-7],[2.1,4.7,-8.6],.6,8);
+}
+
+function neighbourhood() {
+  // Gabled returns either side of Market Lane and Crooked Lane.
+  for(const s of [-1,1]) {
+    const east=s===1, x=east?4.95:-4.65;
+    house(x,14,-s*PI/2,5.6,east?0xff985b:0x72bfbb,east?tile:straw,3.71,s*.32);
+    house(x-s*.56,19.14,-s*PI/2,4.74,east?0xffd981:0xffb981,east?slate:sea,3.06,-s*.44,'window');
+    obstacle(east?x-.36:x-6.1,east?x+6.1:x+.36,11,17);
+    obstacle(east?x-.92:x-5.57,east?x+5.57:x+.92,16.65,21.68);
+  }
+  house(-12,-5.38,PI/2,6.6,0xe68c64,slate,3.1,-.38,'window');
+  house(-12,6.2,PI/2,6.68,0xf5c969,tile,3.61,.39);
+  obstacle(-18.1,-11.65,-8.89,-1.9);
+  obstacle(-18.1,-11.65,2.66,9.72);
+
+  // The perimeter winds in and out, hiding the next turn.
+  const west=PI/2, east=-west, north=PI;
+  for(const plan of [
+    [-13.48,-12.52,8.94,5,north,0xf69055,sea,5.63],
+    [-21.12,-5.74,6.3,3.85,west,0xfed884,straw,6.53],
+    [-30.7,-4.88,9.3,5.8,west,0x78b799,tile,6.84],
+    [-30,5.1,8.9,6.67,west,0xe7774d,slate,5.77],
+    [-30.2,15.79,9,6.4,west,0xffb650,sea,7.35],
+    [-29.78,26.78,10.93,6.65,west,0x76bdba,straw,6.12],
+    [-17.2,14.05,10.93,6.3,north,0xffb855,slate,7.59],
+    [-14.45,19.61,8.38,4.8,north,0xf58a60,tile,5.93],
+    [-21.2,28.85,9.79,7.1,0,0xff8862,tile,6.92],
+    [-11.1,29.24,10.5,6.93,0,0xffca70,sea,6.17],
+    [-5.58,27.7,4.27,3.5,west,0xffaf68,straw,6.66],
+    [6.9,27.65,4.33,4.87,east,0xef8753,slate,7.23],
+    [13.58,29,8.21,7.2,0,0x68b4ad,tile,6.44],
+    [22.39,28.3,9.28,8.35,0,0xffc66c,straw,5.94],
+    [30.07,27.14,10.5,6.1,east,0xf47d50,slate,7.74],
+    [30.09,15.65,10.68,6.29,east,0x85beb1,sea,6.78],
+    [29.7,5.7,9.27,6.68,east,0xffba70,tile,5.81],
+    [30,-5.22,10.69,6.24,east,0xf39471,straw,6.66],
+    [16,17.54,10.96,5.89,north,0xe89262,sea,6.64],
+    [15.1,10.74,8.13,7.16,west,0xffd079,straw,6.06],
+    [19.54,3.81,6.96,6.8,west,0xff947f,slate,7.12],
+    [28.58,-14.79,8.08,8.65,east,0xf3be65,slate,7.3],
+    [30,-25.03,11.98,5.74,east,0xd46659,tile,8.22],
+    [21.64,-30.59,10.93,5.19,0,0xffc470,sea,8.31],
+    [8.14,-31.49,14.73,3.44,0,0x89bba0,slate,6.14],
+    [-13.33,-25.53,8.67,9.36,0,0xffbd6f,tile,6.32],
+    [-24,-29.52,12.41,6.89,0,0x7ab8b6,sea,7.55]
+  ]) cottage(...plan);
+
+  for(const args of [[-10.61,-6.5,1.14],[-21.81,6.3,1.26],[-21.74,19.86,1.16],
+    [-8,22.94,.83],[10.1,9.1,.98],[23.36,14.29,1.08],[24,-3.27,1.31],
+    [12,-28.7,.85],[-10.89,-19.58,.96],[-11,-31.74,.9]]) tree(...args);
+}
+
+function buildScene() {
+  upperWalks();
+  clockWynd();
+  dyeYard();
+  market();
+  neighbourhood();
+  ramparts();
+  streetNames();
+  paving();
+  garland([-4.4,6.37,12.53],[5.3,7.22,11.32],1.26,16);
+  garland([-12,6.67,4.36],[-1.88,5.33,-9.85],1.16,22);
+  garland([2.84,5.53,-10.08],[10,5.1,3.04],1.15,21);
+  garland([-4.3,6.12,20.13],[4.5,5.8,18.3],1.35,14);
+  garland([-16,5.6,3.5],[-13,4.78,-3],.93,12);
+  garland([-27.7,5.5,-4.5],[-23.1,5.99,-5.4],1,8);
+  garland([-26.7,6,14],[-22,6.3,11],.87,10);
+  lanternString(16,-4,27,-6);
+  lanternString(22.8,3,26.5,4);
+  lanternString(18,10,27,8);
+  lanternString(20.3,17,27,20);
+  lanternString(16,19,15,26);
+  lanternString(9,20,7,26);
 }
 
 function groundAt(x,z,y) {

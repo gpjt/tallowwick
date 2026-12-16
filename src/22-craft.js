@@ -50,7 +50,9 @@ function panel(parent,c,points) {
 function paintedMap(w,h,draw) {
   const canvas = document.createElement('canvas');
   canvas.width=w; canvas.height=h;
-  draw(canvas.getContext('2d'),w,h);
+  // The paving contains thousands of tiny brush strokes. Rasterise
+  // those on the CPU instead of queueing a GPU command for each one.
+  draw(canvas.getContext('2d',{willReadFrequently:w>3000}),w,h);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;

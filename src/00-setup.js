@@ -41,12 +41,12 @@ scene.add(sky);
 scene.add(new THREE.HemisphereLight(0xd3eaff, 0xedb093, 1.36));
 scene.add(new THREE.AmbientLight(0xabbeff, .91));
 const sun = new THREE.DirectionalLight(0xffde98, 3.4);
-sun.position.set(13, 22, 23);
+sun.position.set(32.5, 55, 57.5);
 sun.castShadow = true;
-Object.assign(sun.shadow.camera, {left:-19,right:19,bottom:-19,top:19,near:1,far:68});
-sun.shadow.mapSize.set(2048,2048);
-sun.shadow.normalBias = .026;
-sun.shadow.bias = -.00022;
+Object.assign(sun.shadow.camera, {left:-48,right:48,bottom:-42,top:46,near:1,far:145});
+sun.shadow.mapSize.set(3072,3072);
+sun.shadow.normalBias = .038;
+sun.shadow.bias = -.00013;
 sun.shadow.radius = 2.4;
 renderer.shadowMap.enabled = true;
 // Only the buildings and stationary props cast shadows. Draw their map once.
