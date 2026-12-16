@@ -64,7 +64,7 @@ function chimney(parent,x,y,z,smoking) {
   for(let i=0;i<9;i++){
     box(flue,i%2?0xe58155:0x903947,dice()*.35-.17,i*.24-1.08,.32,.26,.12,.034);
   }
-  for(const y of [1,1.33]) box(flue,oak,0,y,0,.81,.145,.83);
+  for(const y of [1,1.33]) timber(flue,oak,0,y,0,.81,.145,.83);
   pole(flue,0xd66a48,0,1.58,0,.22,.29,.43);
   pole(flue,heart,0,1.8,0,.265,.265,.1);
   if(smoking) smoke(flue);
@@ -83,8 +83,8 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
     box(base,pick([0x9b6664,0xba7c65,0xac775e]),(i+.5-n/2)*width/n,.125+j*.246,.041,width/n-.013,.234,.177+dice()*.05);
   }
   for(const s of [-1,1]) {
-    box(base,oak,s*(width/2-.117),1.64,.07,.29,3.28,.25);
-    for(const y of [.42,2.82]) box(base,copper,s*(width/2-.117),y,.08,.37,.156,.35);
+    timber(base,oak,s*(width/2-.117),1.64,.07,.29,3.28,.25);
+    for(const y of [.42,2.82]) timber(base,copper,s*(width/2-.117),y,.08,.37,.156,.35);
   }
   if(shopfront) shop(base,width,kind==='mildred');
   else {
@@ -102,16 +102,16 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
   const w=width+.28;
   box(upper,plaster,0,height*.5,-3,w,height,6);
   for(const y of [0,height]) {
-    box(upper,heart,0,y,-2.86,w+.32,.284,6.3);
-    box(upper,copper,0,y+.105,.286,w+.32,.077,.054);
+    timber(upper,heart,0,y,-2.86,w+.32,.284,6.3);
+    timber(upper,copper,0,y+.105,.286,w+.32,.077,.054);
     box(upper,honey,0,y+.145,.308,w+.33,.022,.035);
   }
   const bays=kind==='mildred'?2:w>5.6?3:2;
   for(let j=0;j<=bays;j++) {
     const a=(w-.19)*(j/bays-.5);
-    box(upper,oak,a,height*.5,.046,.179,height,.199);
+    timber(upper,oak,a,height*.5,.046,.179,height,.199);
     if(!shopfront) beam(base,oak,[a*.91,2.51,.03],[a,3.14,.704],.199);
-    box(base,copper,a,3.11,.65,.26,.162,.26);
+    timber(base,copper,a,3.11,.65,.26,.162,.26);
   }
   for(let j=0;j<bays;j++) {
     const a=(w-.19)*((j+.5)/bays-.5);
@@ -121,7 +121,7 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
     for(const s of [-1,1]) {
       beam(upper,oak,[a,.16,.073],[a+s*(w/bays-.27)/2,bottom,.073],.104,.13);
     }
-    if(height>3.25) box(upper,oak,a,height-.56,.076,w/bays,.109,.114);
+    if(height>3.25) timber(upper,oak,a,height-.56,.076,w/bays,.109,.114);
   }
   // The return walls are seen down the narrow lanes.
   if(shopfront) for(const s of [-1,1]) {
@@ -129,7 +129,7 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
     wall.rotation.y=s*PI/2;
     for(const u of [-1.4,1.4]){
       casement(wall,u,.95,.04,1.05,1.43,trim,0,false);
-      box(wall,oak,u+.94,1.6,.02,.15,3.2,.15);
+      timber(wall,oak,u+.94,1.6,.02,.15,3.2,.15);
     }
     const back=group(upper,s*w/2,0,-3);
     back.rotation.y=s*PI/2;
@@ -137,7 +137,7 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
   }
   const attic=group(base,lean,3.24+height,.69);
   roof(attic,w,0,rise,palette,lean,plaster);
-  box(attic,oak,lean*.28,rise*.46,.094,.164,rise*.97,.16).rotation.z=-lean*.5/rise;
+  timber(attic,oak,lean*.28,rise*.46,.094,.164,rise*.97,.16).rotation.z=-lean*.5/rise;
   for(const s of [-1,1]) beam(attic,oak,[s*w*.342,.12,.085],[lean*.63,rise*.61,.085],.14,.14);
   if(kind==='mildred') atticEye(attic);
   else if(rise>2.65) casement(attic,lean*.43,.33,.174,.82,1.31,trim,0,false);

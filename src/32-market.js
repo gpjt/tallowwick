@@ -15,10 +15,10 @@ function marketStall(parent) {
     beam(parent, oak, [x, 2.28, .61], [x, 2.38, 1.26], .074);
     beam(parent, dark, [x, 1.94, .61], [x, 2.34, 1.09], .063);
     beam(parent, oak, [x, 1.85, .61], [x, 2.55, -.58], .069);
-    box(parent, oak, x, .73, 0, .13, .14, 1.57);
+    timber(parent,oak, x, .73, 0, .13, .14, 1.57);
   }
-  box(parent, oak, 0, 3.04, -.58, 3.37, .1, .105);
-  box(parent, oak, 0, 2.41, .61, 3.3, .11, .095);
+  timber(parent,oak, 0, 3.04, -.58, 3.37, .1, .105);
+  timber(parent,oak, 0, 2.41, .61, 3.3, .11, .095);
 
   // The fabric is stretched over two spars. The front lip kicks back up
   // before curling into scallops, each with a separate strip of gold binding.
@@ -53,15 +53,15 @@ function marketStall(parent) {
     for (let i = -7; i <= 7; i++)
       box(parent, [oak, 0xa6552d, 0x944325][(i+8)%3], i*.192, .42, side*.68, .185, .67, .043);
     for (const y of [.11,.72]) box(parent, dark, 0, y, side*.713, 3.04, .117, .064);
-    for (let i = 0; i < 4; i++) box(parent, oak, side*1.5, .15+i*.155, 0, .07, .148, 1.31);
+    for (let i = 0; i < 4; i++) timber(parent,oak, side*1.5, .15+i*.155, 0, .07, .148, 1.31);
     beam(parent, oak, [-1.45,.12,side*.748], [1.45,.71,side*.748], .073, .045);
   }
   box(parent, edge, 0, .81, 0, 3.3, .084, 1.6);
-  box(parent, oak, 0, .98, -.4, 2.91, .27, .61);
+  timber(parent,oak, 0, .98, -.4, 2.91, .27, .61);
   const apples = [0xe61d2d,0xc11432,0xfb4429], pears = [0xb2cf36,0x89b324,0xd4e548];
   const oranges = [0xff7520,0xff9832,0xf75a10];
   function crate(x, z, fruit, high) {
-    box(parent, oak, x, high ? 1.15 : .93, z-.247, .842, high ? .115 : .164, .095);
+    timber(parent,oak, x, high ? 1.15 : .93, z-.247, .842, high ? .115 : .164, .095);
     const tray = group(parent, x, high ? 1.17 : .94, z);
     tray.rotation.x = high ? .16 : .25;
     box(tray, dark, 0, .043, 0, .91, .095, .65);
@@ -69,7 +69,7 @@ function marketStall(parent) {
       box(tray, 0xaa5b2b, side*.431, .115, 0, .047, .23, .643);
       for (const y of [.056,.172]) box(tray, 0xc97838, 0, y, side*.308, .91, .094, .039);
       box(tray, 0xf3ae5a, 0, .219, side*.308, .91, .013, .04);
-      for (const end of [-1,1]) box(tray, oak, side*.397, .13, end*.31, .067, .263, .068);
+      for (const end of [-1,1]) timber(tray,oak, side*.397, .13, end*.31, .067, .263, .068);
     }
     // Offset alternate layers so the apples sit in the gaps below.
     for (let layer = 0; layer < 2; layer++) {
@@ -120,7 +120,7 @@ function flowerCart(parent) {
   for (const s of [-1,1]) {
     for (let i = 0; i < 3; i++) {
       box(bed, i === 1 ? 0xb66534 : oak, 0,.45+.117*i,s*.367, 1.395,.11,.053);
-      box(bed, oak, s*.664,.45+.117*i,0, .064,.11,.683);
+      timber(bed,oak, s*.664,.45+.117*i,0, .064,.11,.683);
     }
     box(bed, rim, 0,.745,s*.367, 1.4,.039,.061);
     beam(bed, oak, [-.598,.016,s*.278], [-.565,.401,s*.278], .087);
@@ -131,8 +131,8 @@ function flowerCart(parent) {
     wheel.rotation.x = s*PI/2;
     pole(wheel, dark, 0,0,0, .31,.31,.115,16);
     pole(wheel, rim, 0,.052,0, .283,.285,.04,16);
-    for (const x of [-.16,0,.16]) box(wheel, oak, x,.074,0, .012,.008,x ? .453 : .56);
-    for (const z of [-.128,.128]) box(wheel, oak, 0,.094,z, .461,.042,.058);
+    for (const x of [-.16,0,.16]) timber(wheel,oak, x,.074,0, .012,.008,x ? .453 : .56);
+    for (const z of [-.128,.128]) timber(wheel,oak, 0,.094,z, .461,.042,.058);
     pole(wheel, dark, 0,.093,0, .082,.083,.061);
     pole(wheel, 0xffbf4f, 0,.14,0, .043,.061,.049,8);
     wheel.rotation.y = s*.34;

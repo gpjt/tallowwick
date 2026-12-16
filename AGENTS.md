@@ -17,6 +17,10 @@ The lead agent may use sub-agents at its discretion throughout this
 project. The lead agent retains overall creative direction and
 responsibility for the final result.
 
+The owner approved Market lane's balance of timber grain and lightly
+stippled plaster. Use Mildred's shop as the reference when extending
+the town. Check new textures both close up and from across the square.
+
 ## What you may change freely, and what you may not
 
 - **Yours to change:** everything in `src/`, `place.json`, `test/`,

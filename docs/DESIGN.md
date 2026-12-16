@@ -118,12 +118,17 @@ by walking. The Amagasa door name remains the same as in the template.
 ### Construction
 
 - Everything in the street is made in the browser, including the
-  paving, painted wood and plaster finish, lettering and the moonlit
-  view through the portal. The temporary mood board is only a reference.
+  paving, painted wood and plaster finish, lettering and the rainy
+  neon alley through the portal. The temporary mood board is only a
+  reference. The vending machines, Japanese signs and wet reflections
+  are painted once. The longer streaks of rain move over them.
 - Buildings face local +Z. Their upper floors shear independently of
   their foundations. The same parts make up the surrounding houses.
   Grouping the static geometry of each building into a single mesh
-  keeps the number of draw calls down.
+  keeps the number of draw calls down. Timber has its own material
+  group within that mesh. Align the grain with each beam before
+  tilting the building, and keep the stippled plaster quieter than the
+  woodwork.
 - The sun casts a single cached shadow map. Moving parts, including
   the birds, pennants and signs, don't cast moving shadows. The hens
   have soft contact shadows and do not obstruct visitors. Reduced

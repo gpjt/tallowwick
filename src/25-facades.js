@@ -8,8 +8,8 @@ const sea=[0x126774,0x188582,0x205274,0x379f91];
 const pick=a=>a[Math.floor(dice()*a.length)];
 
 function flowerBox(parent,x,y,z,w) {
-  box(parent,heart,x,y,z,w,.26,.34);
-  box(parent,copper,x,y+.09,z,w+.09,.08,.39);
+  timber(parent,heart,x,y,z,w,.26,.34);
+  timber(parent,copper,x,y+.09,z,w+.09,.08,.39);
   for(const s of [-1,1]) box(parent,brass,x+s*w*.38,y,z+.18,.05,.22,.03);
   for(let i=0;i<10;i++) {
     const u=x+w*(i/10-.45), v=y+.16+dice()*.15;
@@ -22,7 +22,7 @@ function flowerBox(parent,x,y,z,w) {
 function casement(parent,x,y,z,w,h,trim,shutters,flowers) {
   const g=group(parent,x,y,z), r=w/2, level=h-r*.76;
   const glass=pick([0x245066,0x214662,0x30395e,0x387078]);
-  box(g,heart,0,level/2,0,w+.19,level,.12);
+  timber(g,heart,0,level/2,0,w+.19,level,.12);
   box(g,glass,0,level/2,.067,w,level,.04);
   const arc=(i,d)=>[r*Math.cos(i*PI/8), level+.76*r*Math.sin(i*PI/8),d];
   for(let j=0;j<8;j++){
@@ -31,38 +31,38 @@ function casement(parent,x,y,z,w,h,trim,shutters,flowers) {
     if(j%2===0 && j>0) beam(g,0xffd18a,[0,level,.101],arc(j,.101),.037);
   }
   for(const side of [-1,1]){
-    box(g,trim,side*r,level/2,.1,.11,level+.09,.15);
+    timber(g,trim,side*r,level/2,.1,.11,level+.09,.15);
     if(shutters) {
       const leaf=group(g,side*(r+.09),level/2,.1);
       leaf.rotation.y=-side*(.2+dice()*.45);
-      box(leaf,shutters,side*r*.42,0,0,r*.84,level,.1);
-      for(const s of [-1,1]) box(leaf,heart,side*r*.42,s*level*.36,.061,r*.91,.06,.055);
+      timber(leaf,shutters,side*r*.42,0,0,r*.84,level,.1);
+      for(const s of [-1,1]) timber(leaf,heart,side*r*.42,s*level*.36,.061,r*.91,.06,.055);
       box(leaf,brass,side*r*.42,0,.052,.125,.125,.027).rotation.z=PI/4;
     }
   }
   box(g,0xffcd86,0,level/2,.108,.054,level,.05);
   for(const v of [.52,1]) box(g,0xffcd86,0,level*v,.107,w,.05,.05);
-  box(g,trim,0,0,.11,w+.37,.12,.32);
+  timber(g,trim,0,0,.11,w+.37,.12,.32);
   if(flowers) flowerBox(g,0,.055,.32,w+.16);
 }
 
 function door(parent,x,color) {
   const g=group(parent,x,0,.129);
   const arc=i=>[.73*Math.cos(i*PI/10),1.64+.73*Math.sin(i*PI/10),.12];
-  box(g,heart,0,.84,0,1.56,1.72,.1);
+  timber(g,heart,0,.84,0,1.56,1.72,.1);
   pole(g,heart,0,1.63,.02,.78,.78,.1,24).rotation.x=PI/2;
   for(let i=-4;i<=4;i++) {
     const h=1.62+Math.sqrt(.69**2-(i*.15)**2);
-    box(g,color,i*.15,h/2,.07,.143,h,.084);
+    timber(g,color,i*.15,h/2,.07,.143,h,.084);
   }
   for(let i=0;i<10;i++) beam(g,i===4?copper:oak,arc(i),arc(i+1),.21,.23);
   for(const s of [-1,1]) {
-    box(g,oak,s*.73,.82,.13,.21,1.69,.22);
-    box(g,copper,s*.73,1.6,.14,.27,.12,.26);
-    box(g,heart,0,.53+s*.29,.14,1.31,.09,.07);
+    timber(g,oak,s*.73,.82,.13,.21,1.69,.22);
+    timber(g,copper,s*.73,1.6,.14,.27,.12,.26);
+    timber(g,heart,0,.53+s*.29,.14,1.31,.09,.07);
   }
   box(g,brass,0,1.58,.14,.52,.52,.07).rotation.z=PI/4;
-  box(g,heart,0,1.58,.19,.43,.43,.06).rotation.z=PI/4;
+  timber(g,heart,0,1.58,.19,.43,.43,.06).rotation.z=PI/4;
   for(const a of [-1,1]) box(g,honey,0,1.58,.23,.55,.033,.03).rotation.z=PI*a/4;
   ball(g,brass,.46,1.06,.22,.09,.09,.1);
   box(g,0xd69b72,0,.065,.185,1.9,.13,.37);
@@ -82,11 +82,11 @@ function bottle(parent,x,y,z,s,c) {
 function shopWindow(parent,x) {
   const g=group(parent,x,.54,.04);
   const trim=0x146269;
-  box(g,heart,0,.83,0,3.04,1.82,.14);
-  for(const s of [-1,1]) box(g,trim,s*1.52,.83,.09,.17,1.91,.24);
+  timber(g,heart,0,.83,0,3.04,1.82,.14);
+  for(const s of [-1,1]) timber(g,trim,s*1.52,.83,.09,.17,1.91,.24);
   for(let j=0;j<3;j++){
     const y=.53*j;
-    box(g,trim,0,y,.19,3.16,.104,.39);
+    timber(g,trim,0,y,.19,3.16,.104,.39);
     box(g,honey,0,y+.031,.392,3.14,.026,.015);
     for(let i=-4;i<=4;i++) {
       if(dice()<.13) continue;
@@ -94,16 +94,16 @@ function shopWindow(parent,x) {
       bottle(g,i*.32,y+.04,.246,.61+.39*dice(),color);
     }
   }
-  for(const s of [-1,1]) box(g,oak,s*.81,.82,.387,.08,1.67,.071);
-  box(g,copper,0,1.68,.17,3.43,.14,.54);
-  box(g,oak,0,-.17,.16,3.17,.25,.35);
+  for(const s of [-1,1]) timber(g,oak,s*.81,.82,.387,.08,1.67,.071);
+  timber(g,copper,0,1.68,.17,3.43,.14,.54);
+  timber(g,oak,0,-.17,.16,3.17,.25,.35);
   for(let i=-4;i<=4;i++) box(g,honey,i*.337,-.164,.34,.083,.083,.025).rotation.z=PI/4;
 }
 
 function shop(parent,w,alchemy) {
   const bg=alchemy?0x104859:0x742137;
   const sign=group(parent,0,2.77,.22);
-  box(sign,heart,0,0,0,w-.39,.76,.28);
+  timber(sign,heart,0,0,0,w-.39,.76,.28);
   box(sign,bg,0,0,.146,w-.62,.63,.035);
   for(const s of [-1,1]) {
     box(sign,honey,0,s*.318,.181,w-.59,.038,.045);
@@ -116,7 +116,7 @@ function shop(parent,w,alchemy) {
   else pubWindow(parent);
   const note=group(parent,-side*.8,.49,.5);
   note.rotation.z=alchemy?-.06:.025;
-  box(note,heart,0,0,0,2.26,.43,.06);
+  timber(note,heart,0,0,0,2.26,.43,.06);
   box(note,0xffe6a1,0,0,.034,2.18,.36,.025);
   label(note,alchemy?'Under New Management (Again)':'No affiliation with next door',0,.01,.054,2.1,.19,0x491629);
   hangingSign(parent,side*3.06,alchemy);
@@ -155,7 +155,7 @@ function hangingSign(parent,x,alchemy) {
 // luminous yellow contents of the bottles next door.
 function pubWindow(parent) {
   const g=group(parent,1.05,.48,.12);
-  box(g,oak,0,.81,.035,3.21,1.86,.24);
+  timber(g,oak,0,.81,.035,3.21,1.86,.24);
   for(let i=-1;i<=1;i++) {
     const pane=group(g,i*.99,.88,.167);
     box(pane,0xff9832,0,0,0,.852,1.47,.05);
@@ -166,11 +166,11 @@ function pubWindow(parent) {
         for(const t of [-1,1]) beam(pane,oak,[t*.42,y,.045],[0,y+s*.18,.045],.027);
       }
     }
-    for(const s of [-1,1]) box(pane,copper,s*.46,0,.012,.06,1.58,.11);
+    for(const s of [-1,1]) timber(pane,copper,s*.46,0,.012,.06,1.58,.11);
   }
-  box(g,heart,0,0,.135,3.45,.19,.42);
+  timber(g,heart,0,0,.135,3.45,.19,.42);
   box(g,honey,0,.076,.335,3.45,.039,.037);
-  box(g,copper,0,1.72,.13,3.52,.144,.45);
+  timber(g,copper,0,1.72,.13,3.52,.144,.45);
   for(let i=0;i<9;i++){
     const x=(i-4)*.374;
     const c=i%2?0xffdda1:0xb8213e;

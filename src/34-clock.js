@@ -47,7 +47,7 @@ function clockTower(parent) {
     function hand(a, length, z) {
       const shaft = group(face, 0, 0, z);
       shaft.rotation.z = -a;
-      box(shaft, bark, 0, length * 0.39, 0, 0.19, length + 0.46, 0.09);
+      timber(shaft,bark, 0, length * 0.39, 0, 0.19, length + 0.46, 0.09);
       box(shaft, lemon, 0, length * 0.39, 0.05, 0.11, length + 0.39, 0.05);
       box(shaft, lemon, 0, length, 0.055, 0.235, 0.235, 0.065).rotation.z = PI / 4;
       return shaft;
@@ -84,14 +84,14 @@ function clockTower(parent) {
   for (let side = 0; side < 4; side++) {
     const wall = group(parent);
     wall.rotation.y = side * PI / 2;
-    box(wall, wood, 1.78, 4.51, 1.78, 0.32, 9.02, 0.32);
-    box(wall, wood, 2.2, 11.42, 2.2, 0.33, 4.3, 0.33);
+    timber(wall,wood, 1.78, 4.51, 1.78, 0.32, 9.02, 0.32);
+    timber(wall,wood, 2.2, 11.42, 2.2, 0.33, 4.3, 0.33);
     for (const s of [-1, 1]) {
       beam(wall, wood, [1.73 * s, 4.22, 1.83], [0, 7.59, 1.83], 0.18);
       beam(wall, wood, [1.74 * s, 7.68, 1.74], [2.28 * s, 8.92, 2.28], 0.32);
       for (const x of [0.6, 1.42]) {
         beam(wall, wood, [s * x, 7.77, 1.81], [s * x, 8.98, 2.29], 0.23);
-        box(wall, oak, s * x, 8.78, 2.2, 0.3, 0.31, 0.37);
+        timber(wall,oak, s * x, 8.78, 2.2, 0.3, 0.31, 0.37);
       }
       beam(wall, oak, [s * 2.18, 12.38, 2.22], [s * 1.04, 13.5, 2.22], 0.23);
       box(wall, gold, s * 2.21, 12.88, 2.24, 0.19, 0.19, 0.29).rotation.z = PI / 4;
