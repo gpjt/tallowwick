@@ -61,3 +61,29 @@ Point to the relevant wwwad-walk documentation or tests from the scene
 guide. A small example of walking both over and under a bridge would be
 especially useful if supported. We haven't established any limitation
 in the library itself.
+
+## First build in Tallowwick
+
+The unmodified template passed the full suite here with Node 25.6.0,
+npm 11.8.0 and an existing Playwright Chromium installation. The screenshot
+tool worked before and after the change from a few courtyard shapes to
+a street made from thousands of parts. No edits to either shared package
+were needed.
+
+- The screenshot and route tools read the last built HTML. Add a build
+  step to the example in AGENTS.md so a first-time agent editing a
+  scene doesn't accidentally review stale geometry.
+- The published-page test checks the hosts requested. The screenshot
+  tool serves the built HTML for every request to the site's origin.
+  Mention this in any future external asset recipe. Our first scene
+  uses generated geometry and canvas textures, so it needed no extra
+  requests.
+- Distinguish the page's ready message from the first rendered view.
+  The page sets ready before starting the frame loop. In one local
+  software-rendered run the screenshot harness reported ready at 0.2 s
+  and the first screenshot at 3.1 s. The second figure includes shader
+  compilation, shadow rendering and screenshot overhead. Neither
+  measures a phone's time to first view.
+- npm 11.8.0 warned about the project's npm 12 allow-git setting. This
+  didn't prevent installation or testing. A note alongside the setting
+  would reassure agents on earlier versions.

@@ -1,5 +1,5 @@
 // ===========================================================================
-// Builders: the few shapes the courtyard is made of. Each draws something and,
+// Builders: the few shapes the town is made of. Each draws something and,
 // where it should, tells the walking library about it. That library
 // (wwwad-walk) knows nothing of what is drawn: it is given two lists.
 //
@@ -16,7 +16,7 @@
 const colliders = [];          // boxes { x0, x1, z0, z1, y0, y1 } and posts { cx, cz, r, y0, y1 }
 const floors = [];             // { x0, x1, z0, z1, y } where y is a height, or a function (x, z) => height for a slope
 
-// One material a colour, shared by everything of that colour. No textures: a surface is its colour and the light on it.
+// Cache the solid pigments while assembling the town.
 const materials = new Map();
 function paint(colour) {
   if (!materials.has(colour)) materials.set(colour, new THREE.MeshLambertMaterial({ color: colour }));

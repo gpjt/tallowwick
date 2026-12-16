@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>The Courtyard</title>
+<title>Tallowwick</title>
 <!-- Where this site's presence and chat server listens, relative to this page. Remove it and the place is walked alone. -->
 <meta name="wwwad-server" content="ws">
 <style>
 :root {
   /* The page's few colours. The 3D scene's colours are in src/40-scene.js. */
   --ink: #1c2530;
-  --glass: rgba(28, 37, 48, 0.66);
+  --glass: rgba(50, 23, 44, 0.66);
   --paper: #f4f4f0;
   --dim: rgba(244, 244, 240, 0.76);
   --line: rgba(244, 244, 240, 0.26);
@@ -29,7 +29,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="Walkable 3D view of a courtyard"></canvas>
+<canvas id="view" tabindex="0" aria-label="Walkable 3D view of Tallowwick"></canvas>
 
 <style>
 #who { display: grid; gap: 8px; justify-items: start; }
@@ -51,10 +51,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <style>
 /* The colours of everything the shared code draws (chat box, names, Places menu, hint, joystick). */
 body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var(--dim); --wwwad-edge: var(--line); --wwwad-accent: var(--accent);
-  --wwwad-hover: rgba(244, 244, 240, 0.12); --wwwad-fade: var(--ink); --wwwad-joy: rgba(28, 37, 48, 0.28); --wwwad-knob: rgba(244, 244, 240, 0.7); }
+  --wwwad-hover: rgba(244, 244, 240, 0.12); --wwwad-fade: var(--ink); --wwwad-joy: rgba(50, 23, 44, 0.28); --wwwad-knob: rgba(244, 244, 240, 0.7); }
 .hud { position: fixed; display: none; }
 body[data-mode="walk"] .hud { display: flex; }
-#mark { top: 14px; left: 16px; font-weight: 700; font-size: 1.15rem; line-height: 1; text-shadow: 0 1px 8px rgba(28, 37, 48, 0.5); pointer-events: none; }
+#mark { top: 14px; left: 16px; font: bold 1.6rem/1 Georgia, serif; color: #ffedae; text-shadow: 0 2px 3px #371028, 0 1px 12px #371028; pointer-events: none; }
 #tools { top: 10px; right: 12px; gap: 8px; align-items: flex-start; }
 @media (max-width: 460px) { #mark { top: 56px; } }      /* on a narrow screen the title drops below the buttons */
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); font-weight: 600; font-size: 14px; }
@@ -73,7 +73,7 @@ body:not([data-mode="walk"]) #door { display: none; }
 /* The readout of where you stand (wwwad-core; ask for it with #position=on) goes below the portal's sign, so the two never overlap. */
 .wwwad-where { top: 104px; }
 </style>
-<div id="mark" class="hud ui">The Courtyard</div>
+<div id="mark" class="hud ui">Tallowwick</div>
 <div id="tools" class="hud ui">
   <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
   <button id="fsBtn" class="chip" type="button">Full screen</button>
@@ -109,7 +109,7 @@ body[data-ready] #boot { opacity: 0; visibility: hidden; pointer-events: none; }
     window.__boot('ERROR: this device could not start the 3D view (' + String(why).replace(/^Uncaught (Error: )?/, '') + ').'); el.dataset.failed = '1';
   };
   addEventListener('error', function (e) { window.__fail(e && e.message ? e.message : 'script error'); });
-  window.__boot('the courtyard'); window.__boot('fetching three.js 0.185.1 ...');
+  window.__boot('Tallowwick'); window.__boot('fetching three.js 0.185.1 ...');
 })();
 </script>
 <script type="module" onerror="window.__fail('the 3D library did not load')">

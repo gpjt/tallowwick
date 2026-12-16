@@ -90,60 +90,58 @@ and quick to load on a phone.
 
 The exact arrival view and portal locations remain open.
 
-## Current implementation — The Courtyard
+## First playable study — Market lane
 
-The checkout still contains the original template. The notes below
-describe that baseline. Replace them as Tallowwick takes shape.
+This is a test of the street-level look and scale before extending the
+city. Market lane opens north into the square, with a flower cart on
+the left and a fruit stall on the right. Look up between the gables
+for the Municipal Clock. The little brass dial disagrees with the
+large one. The gears turn, but neither dial tells real time.
 
-A walled courtyard, twenty metres square, open to a plain sky. At the
-north end a terrace a metre and a half up, reached by a flight of
-steps. A yellow wall and a blue pillar to walk round. In the east wall,
-a doorway of moving colour: a portal to Amagasa Street.
+Mildred's has a projecting round turret and a shelf full of potions.
+The neighbouring pub has amber leaded windows and a conspicuous
+disclaimer. Their doors are closed. Between them a narrow passage
+reaches the tower door. There are no interiors, guildhall, elevated
+walks or onward streets yet. The houses behind the arrival point close
+off the study until we decide where to extend the city.
 
-Everything is a flat colour. There are no textures, by decision: this
-is a template, and anything with a look of its own would have to be
-torn out before the place could become something else. Each of the four
-walls is a different colour so that a visitor always knows which way
-they are facing.
-
-### Places
-
-| Name | Where | In the menu |
+| Place | View | In the menu |
 |---|---|---|
-| Courtyard | the middle of the yard, facing the steps | yes; where visitors start |
-| Terrace | on the terrace, looking back down | yes |
-| Far corner | the south-west corner, looking across | yes |
-| Amagasa door | just inside the portal | no: it is where a portal from the street would put people |
+| Market lane | North to the square, the starting view | Yes |
+| Mildred’s shop | North-west towards the bottles | Yes |
+| The pub | North-east towards the disclaimer | Yes |
+| Amagasa door | West from the illustrated portal beside the stall | No |
 
-### How it is built
+Keep the portal arrival off the menu so visitors can find the doorway
+by walking. The Amagasa door name remains the same as in the template.
 
-- The page draws the scene with three.js, from boxes and one cylinder
-  (`src/20-build.js`, `src/40-scene.js`).
-- Walking is the shared library `wwwad-walk`. It is given a list of
-  colliders and a list of floors and knows nothing else about the
-  scene.
-- Seeing other people, their names, sign-in and chat are the shared
-  code in `wwwad-core`, and so is the server. This site supplies how a
-  visitor is drawn: a plain figure in their own colour.
-- The steps are drawn as ten steps and walked as one slope.
-- Under the steps and the terrace there is no floor, which is what
-  keeps people out from under them.
+### Construction
 
-### What has and has not been checked
+- Everything in the street is made in the browser, including the
+  paving, painted wood and plaster finish, lettering and the moonlit
+  view through the portal. The temporary mood board is only a reference.
+- Buildings face local +Z. Their upper floors shear independently of
+  their foundations. The same parts make up the surrounding houses.
+  Grouping the static geometry of each building into a single mesh
+  keeps the number of draw calls down.
+- The sun casts a single cached shadow map. Moving parts, including
+  the birds, pennants and signs, don't cast moving shadows. The hens
+  have soft contact shadows and do not obstruct visitors. Reduced
+  motion freezes the street animations.
+- Walking uses a single level floor and simple obstacle boxes. The
+  walkable area fits inside a 20 by 26 metre rectangle. The tower
+  and upper rooflines are scenery beyond the walking surfaces.
 
-Fill this in as you go: what the tests cover, what you looked at in
-pictures, what has been tried on a real phone, and what nobody has
-checked.
+### Review and verification
 
-- The template's tests passed when it was made (December 2026), in
-  headless Chromium at a desktop and a phone size.
-- Nothing here has been tried on a real phone or a real graphics card
-  by the template's authors beyond one test deployment.
+The original template passed its full test suite before the rebuild.
+The new routes in `test/walk.json` cover the square, lane, clock passage,
+portal, stall, cart, barrels and planters. Desktop and phone-sized
+Chromium renders show the tower above both shops and the lettering
+at the shopfronts. The portrait view crops the ends of the street
+at arrival. Walk or turn to see each shop in full.
 
-### Template decisions
-
-Write down choices that someone might otherwise undo by accident: why a
-wall is where it is, why a place is left out of the menu.
-
-- The portal's place is left out of the Places menu so that portals are
-  found by walking.
+The published-page tests exercise touch and desktop input without a
+presence server. These use software rendering. We still need to check
+frame rate and loading on real phones and desktop GPUs before scaling
+up to a full neighbourhood.

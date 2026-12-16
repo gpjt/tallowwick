@@ -109,6 +109,13 @@ npm run test:portal      # this site's side of its portals
 Run browser tests one at a time. Several at once, drawing without a
 graphics card, make each other time out.
 
+The shot and route tools read the last build in `dist/`. Rebuild after
+edits before using them.
+
+```
+npm run check
+```
+
 Pictures, written to `shots/` (which is not committed):
 
 ```
@@ -138,7 +145,16 @@ uses what an earlier one defines.
 - `src/20-build.js` the shapes: `block`, `post`, `stepsNorth`,
   `standOn`. Read its top: it says what makes a thing solid and what
   makes it a floor.
-- `src/40-scene.js` **the place itself. Start here.**
+- `src/22-craft.js` the local modelling helpers. Their shapes are visual
+  only. Build under a group, flag moving pivots with `userData.moving`
+  and call `finish` once to batch the static pieces.
+- `src/25-facades.js` and `src/28-roofs.js` the houses, with fronts
+  facing their local +Z.
+- `src/32-market.js` through `src/37-pavement.js` the market, tower,
+  birds, paving, flags and street props.
+- `src/40-scene.js` **the place itself. Start here.** The layout and
+  most obstacle boxes are here. The casks and tubs add theirs in
+  `src/37-pavement.js`.
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
 - `src/80-visitors.js` how other people are drawn, and the join to the

@@ -1,7 +1,7 @@
 // ===========================================================================
 // Walking, and the frame loop. The body, the keys, mouse and touch, and the
 // controls round the view (Places, Full screen, the hint, the joystick) are
-// the shared library wwwad-walk. This file tells it about the courtyard,
+// the shared library wwwad-walk. This file tells it about Tallowwick,
 // draws each frame, and starts everything.
 // ===========================================================================
 
@@ -10,9 +10,9 @@
 // Each is: name, x, z, heading in degrees (0 = north, 90 = west, 180 = south, 270 = east), and how far they look up.
 // place.json must list the same spots under the same names: the server lets a visitor jump only to those.
 const PLACES = [
-  ['Courtyard', 0, 6, 0, 0],
-  ['Terrace', 0, -7.5, 180, -8],
-  ['Far corner', -7, 7, 315, 0],
+  ['Market lane', 0, 10.6, 0, 10],
+  ['Mildred’s shop', -3.4, 1.7, 17, 9],
+  ['The pub', 4.7, -.2, 350, 10],
   ['Amagasa door', 8, 0, 90, 0],                           // just inside the portal, with their back to it, as if having stepped out of it
 ];
 // A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
@@ -22,7 +22,7 @@ const OFF_MENU = ['Amagasa door'];
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 },       // run must not be more than max_speed in place.json
-  start: { x: 0, z: 6, yaw: 0 },
+  start: { x: PLACES[0][1], z: PLACES[0][2], yaw: PLACES[0][3] },
   ground: (x, z, y) => groundAt(x, z, y),
   places: PLACES, offMenu: OFF_MENU,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
