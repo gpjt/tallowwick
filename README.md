@@ -39,10 +39,20 @@ Then open `http://localhost:8780/`. You start in Market lane.
 W A S D or the arrow keys walk, dragging looks around. On a phone, the
 left thumb walks and the right looks.
 
-Without sign-in set up you are a watcher: you can walk, but nobody sees
-you and there is no chat. That is enough to build the place. To see
-yourself from a second browser and talk, set up sign-in for
-development: `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`, Part 1.
+Without sign-in set up, **there is no sign-in button**. Everyone can
+walk as a watcher, but nobody can join in or chat. The presence test
+uses its own server with a stand-in for Google, so it can pass even
+when the preview has no sign-in.
+
+For development, follow Part 1 of
+`node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`, then skip to “What to
+do with the keys”, “The list of allowed emails” and “Checking it works”.
+Use port 8780 here. For `http://localhost:8780/`, register the callback
+`http://localhost:8780/auth/google/callback`. If the server runs on
+another machine, forward port 8780 over SSH and open the localhost URL
+in your browser. Google won't accept the machine's LAN IP as a callback.
+Restart the server after configuring `~/.config/wwwad/dev.env` and check
+that a fresh browser session offers “Sign in with Google”.
 
 Check that all is well before you change anything:
 

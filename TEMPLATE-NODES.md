@@ -129,3 +129,32 @@ can pass even when barrels or furniture make an angled approach awkward.
 A walk through a jamb should stop, and a return walk should end outside
 on the right level. Both are especially useful for an entrance from
 a raised terrace.
+
+## Can visitors actually join in?
+
+Please put this beside the **first URL in the quick start**. The owner
+confirmed that Google sign-in worked when running Tallowwick on his own
+machine at `http://127.0.0.1:8780/` with his existing WWWAD setup.
+
+> To try Google sign-in locally, run the server on the machine with your
+> WWWAD development settings. If the server has no sign-in settings,
+> you won't see a sign-in button. Open the site using the exact host and
+> port registered with Google. For example, if the callback is
+> `http://127.0.0.1:8780/auth/google/callback`, open `http://127.0.0.1:8780/`.
+> Using `localhost` needs its own registered callback. A LAN address is
+> fine for walking around, but Google sign-in won't work there even if
+> the button appears.
+
+Our presence tests passed, yet the owner couldn't find a sign-in button
+on the VM preview. Its WebSocket greeting said `sign_in: false`. The
+shared client deliberately hides the button in that case. I described
+sign-in as working without making clear that nobody could use it there.
+
+- In AGENTS.md, prompt the agent to check the actual preview
+  in a fresh browser and report whether it offers sign-in. The presence
+  test starts a separate server with a stand-in for Google.
+- The pointer to Part 1 of SIGN-IN-SETUP.md stops at creating the Google
+  client. Point past Part 2 to the sections on keys, allowed emails and
+  checking the result. Give the callback URL for the template's own port.
+- For a configured VM, mention SSH port forwarding as a way to use the
+  registered loopback address in the browser.

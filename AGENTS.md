@@ -61,6 +61,11 @@ the owner asks to move it inside or add more portals.
   decide otherwise). With no server answering, it still loads and can
   be walked, just without other people. `npm run test:page` checks
   this, so if the owner drops it, change that test with them.
+- **Check sign-in on the actual preview** before reporting multiplayer
+  ready. The presence test uses a stand-in for Google. When the server's
+  `watching` message says `sign_in: false`, the shared client hides the
+  button and everyone is a watcher. See README.md for development setup
+  and how to reach a VM from a browser on another machine.
 - **Names and chat are untrusted text.** They come from strangers, and
   perhaps from a hostile server. Never put them into `innerHTML`, a
   shader, a URL or a style without cleaning. Use `wwwadCleanName`,
