@@ -43,9 +43,19 @@ denser and more disreputable towards the centre.
 
 The market square is the social centre, crowded with stalls under
 striped awnings. The municipal clock tower should help people find
-their bearings above the jumble of roofs. Give the neighbourhood a
-visibly disreputable alchemist's shop, a guild of questionable purpose
-and a pub.
+their bearings above the jumble of roofs.
+
+- **The Guild of Licensed Intermediaries** has an imposing headquarters
+  with a very small door and a notice directing applicants elsewhere.
+- **The Alchemist's Arms** is a pub that has gone to considerable lengths
+  to establish that it has no connection whatsoever with the neighbouring
+  business.
+- **Mildred's Practical Alchemy** leans alarmingly. It has replacement
+  windows, an assortment of luminous liquids and a reassuring sign
+  reading “Under New Management (Again)”.
+- **The Municipal Clock** has several subsidiary dials, a rotating
+  celestial sphere, exposed gears and two prominent faces that disagree
+  about the time.
 
 Make the city feel inhabited even when only one visitor is connected.
 Hanging shop signs swing in the wind, pennants flutter, smoke drifts
@@ -78,8 +88,7 @@ and quick to load on a phone.
   and rendering performance on that first corner before choosing how
   much detail to repeat.
 
-The exact arrival view, portal locations, shop names and individual
-jokes remain open.
+The exact arrival view and portal locations remain open.
 
 ## Current implementation — The Courtyard
 
