@@ -26,10 +26,11 @@ Intermediaries in the full town. The pub's “No affiliation with next
 door” notice refers to the guild. Keep Mildred's across the passage.
 See the layout in `docs/town-plan.svg` and `docs/DESIGN.md`.
 
-Buildings are closed for this outdoor pass. The owner anticipates
-opening selected buildings later. At that point the Amagasa doorway
-may move inside and other portals may be added. For now keep the single
-outdoor doorway and preserve the “Amagasa door” arrival name.
+The pub, Mildred's, the guild office and the clock workshop are open.
+Keep the tiny applicants' door on the market side of the guild closed.
+Visitors enter from Guild Court on the floor three metres up. Keep the
+single outdoor Amagasa portal and its “Amagasa door” arrival name until
+the owner asks to move it inside or add more portals.
 
 ## What you may change freely, and what you may not
 
@@ -175,6 +176,14 @@ uses what an earlier one defines.
 - `src/40-scene.js` **the place itself. Start here.** The layout and
   most obstacle boxes are here. The casks and tubs add theirs in
   `src/37-pavement.js`.
+- `src/41-rooms.js` the hollow buildings, open arches, lights and
+  walking surfaces. In each room the origin is at the centre of its
+  street-facing wall at floor height. Local +Z points out, including
+  at the guild where it points north. The door offset is local X.
+- `src/42-taproom.js` through `src/45-workshop.js` the furniture and
+  animated details. Build under the supplied group. Call the local
+  `solid(x0,x1,z0,z1)` for each piece that blocks walking. It also
+  adds a contact shadow. The room builder calls `finish` once.
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
 - `src/80-visitors.js` how other people are drawn, and the join to the

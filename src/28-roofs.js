@@ -78,11 +78,14 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
   const shopfront=kind==='mildred'||kind==='pub';
   const trim=kind==='mildred'?0x0c606a:pick([0x71304a,0x236267,0x8e3932]);
   const height=kind==='pub'?3.58:kind==='mildred'?2.43:2.32+dice()*1.42;
-  box(base,kind==='mildred'?0x54b8aa:plaster,0,1.61,-2.95,width,3.26,5.9);
+  if(!shopfront) box(base,plaster,0,1.61,-2.95,width,3.26,5.9);
   // Footings, cut in irregular blocks.
   const n=Math.ceil(width/.69);
   for(let i=0;i<n;i++) for(let j=0;j<2;j++) {
-    box(base,pick([0x9b6664,0xba7c65,0xac775e]),(i+.5-n/2)*width/n,.125+j*.246,.041,width/n-.013,.234,.177+dice()*.05);
+    const c=pick([0x9b6664,0xba7c65,0xac775e]), depth=.177+dice()*.05;
+    const u=(i+.5-n/2)*width/n;
+    if(shopfront && Math.abs(u-(kind==='pub'?-1.87:1.87))<.8+width/n/2) continue;
+    box(base,c,u,.125+j*.246,.041,width/n-.013,.234,depth);
   }
   for(const s of [-1,1]) {
     timber(base,oak,s*(width/2-.117),1.64,.07,.29,3.28,.25);

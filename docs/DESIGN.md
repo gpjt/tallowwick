@@ -65,7 +65,7 @@ left in an inconvenient place can tell a small story. Reward a closer
 look with visual jokes, especially where civic pride meets practical
 reality.
 
-## The outdoor market quarter
+## The market quarter
 
 [Open the illustrated town plan at full size](town-plan.svg)
 
@@ -105,17 +105,34 @@ Follow the hands up to the public entrance three metres higher.
   Look between the roofs of the shops towards South Gate. Spires
   beyond the walls suggest the rest of the city.
 
-### Buildings and portals
+### Four open doors
 
-All ordinary doors are closed in this outdoor version. We expect
-to open selected buildings later. Ideas include a low, crowded taproom,
-Mildred’s shop full of repaired glassware and the guild’s applications
-office on the court. Which buildings to open is still undecided.
+An open arch means you can walk in. The rooms fit inside the street
+buildings, so you can see across the threshold in both directions.
+The Places menu still lands visitors outdoors.
 
-Keep the single outdoor Amagasa doorway behind the fruit stall on
-the east side of the square. With interiors we may move it indoors
-and introduce other portals. Preserve the “Amagasa door” arrival name
-so existing links keep working.
+- **The Alchemist’s Arms.** The hearth faces the square. A portrait
+  of the founder hangs above it. At the bar the antidote costs more
+  than either beer. Someone has left a card game, two tankards and
+  a pie on the window table.
+- **Mildred’s Practical Alchemy.** A pair of patched glass boilers
+  prepares a single cup of tea. Check the counter for the previous
+  management and the replacement windows for the safety record.
+- **Guild of Licensed Intermediaries.** The little door stays closed.
+  Enter from Guild Court, where the carpet leads to Applications.
+  The three counters, the mechanical stamp and the queue numbers
+  tell you how much progress to expect.
+- **Municipal Clock.** Follow Clock Wynd to the workshop under the
+  tower. The repair bench and cuckoo clock face one another. Look
+  past the swinging sun to the gear train and moon overhead.
+  The gallery remains accessible by the outside stairs.
+
+### Portals and arrivals
+
+The single outdoor Amagasa doorway remains behind the fruit stall on
+the east side of the square. We may move it inside and introduce other
+portals later. Preserve the “Amagasa door” arrival name so existing
+links keep working.
 
 | Place | View | In the menu |
 |---|---|---|
@@ -150,8 +167,11 @@ so existing links keep working.
   street paving and walking floor share the same rectangular cuts.
   Multiple surfaces overlap at the bridge, the gallery and the arcade.
   The upper railings leave room to walk beneath them.
-- No models or pictures need downloading. The HTML for this pass
-  measured about 214 kB before compression and 75 kB with gzip.
+- Each interior has a timber floor, furniture shadows and four local
+  light sources. The hearth light flickers with the flames. The rooms
+  share a shader and the exterior wood and plaster textures.
+- No models or pictures need downloading. The HTML with interiors
+  measured about 270 kB before compression and 95 kB with gzip.
   Three.js is a separate download. Generated textures, geometry and
   the shadow map still cost time and memory on the device.
 
@@ -160,10 +180,14 @@ so existing links keep working.
 The shared published-page, walking, presence and portal tests passed
 in Chromium. The walking file includes both heights at the bridge,
 both ways through the arcade, the full climb to the gallery, the
-lower yard and the return lanes. It also checks that passing the
+lower yard and the return lanes. Interior routes enter and leave all
+four rooms and check the walls, workbenches, counter, stools, table,
+fireplace and clock cases. Another check verifies that passing the
 back of the portal on Lantern Row leaves the visitor in Tallowwick.
 
 Desktop and phone-sized renders show the tower between the gables,
 the two notices together from the pub arrival and the view to South
-Gate from the gallery. The test browser renders in software. Loading
-and frame rate on physical phones and desktop GPUs still need checking.
+Gate from the gallery. Interior reviews include the fire from the
+street, the guild's public entrance and the overhead gears. The test
+browser renders in software. Loading and frame rate on physical phones
+and desktop GPUs still need checking.

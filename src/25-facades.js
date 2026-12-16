@@ -111,7 +111,7 @@ function shop(parent,w,alchemy) {
   }
   label(sign,alchemy?'Mildred’s Practical Alchemy':'The Alchemist’s Arms',0,0,.18,w-1.65,.53,0xffeb9a);
   const side=alchemy?1:-1;
-  door(parent,side*1.87,bg);
+
   if(alchemy) shopWindow(parent,-1.01);
   else pubWindow(parent);
   const note=group(parent,alchemy?-.8:2.08,.49,.5);

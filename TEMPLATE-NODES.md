@@ -112,3 +112,20 @@ the next agent.
   for that large canvas with `willReadFrequently` brought subsequent
   first pictures to about three seconds. These were local development
   runs with varying viewpoints, not a controlled hardware benchmark.
+
+## Opening up buildings
+
+The existing route harness worked well for interiors. Hollowing out the
+pub, shop, clock tower and guild changed exactly four old expectations.
+They had all stopped at doors. We inspected both sides of the thresholds,
+kept the checks on the closed applicants' door and adjoining walls, and
+added walks back out as well as in.
+
+One small example worth adding to the template would be an entrance in a
+wall. Show the difference between the width of the opening and the space
+available to the centre of a visitor. With a 0.38 m body radius, our
+1.60 m openings give 0.84 m of lateral travel. A test down the centre
+can pass even when barrels or furniture make an angled approach awkward.
+A walk through a jamb should stop, and a return walk should end outside
+on the right level. Both are especially useful for an entrance from
+a raised terrace.

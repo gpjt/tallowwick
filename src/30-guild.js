@@ -21,7 +21,7 @@ function guildHall() {
   const front=hall, rear=group(hall,0,0,-8), steps=group(hall,5,0,-4);
   rear.rotation.y=PI;
   steps.rotation.y=PI/2;
-  box(hall,stone,0,3.54,-4,10,7.1,8);
+  box(hall,stone,0,1.49,-4,10,3.01,8);
   box(hall,peach,0,.24,-4,10.05,.5,8.07);
   box(hall,heart,0,7.07,-4,10.7,.32,8.7);
   box(hall,honey,0,7.22,-4,10.86,.098,8.78);
@@ -65,9 +65,6 @@ function guildHall() {
     box(steps,ink,x,y,.154,.73,.73,.046).rotation.z=PI/4;
     pointingHand(steps,x,y,.19,.8,brass).rotation.z=.34;
   }
-  const publicDoor=group(rear,-3.8,3,-.016);
-  publicDoor.scale.z=.87;
-  door(publicDoor,0,teal);
   timber(rear,ink,-3.8,5.81,.235,2.26,.55,.24);
   label(rear,'Public Entrance',-3.8,5.81,.363,2.07,.29,0xffe4a8);
 

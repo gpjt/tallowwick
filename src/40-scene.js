@@ -10,25 +10,19 @@ function obstacle(x0,x1,z0,z1,y1=3,y0=-2) {
 function clockWynd() {
   const tower=group(scene,0,1.88,-25);
   clockTower(tower);
-  box(tower,0xcb8d5d,0,.06,0,3.83,4.15,3.83);
   for(let i=0;i<4;i++) {
     const wall=group(tower);
     wall.rotation.y=i*PI/2;
-    if(!i) door(group(wall,0,-1.88,1.84),0,0x24656a);
-    else shutter(group(wall,0,0,1.93),0,-.34,0x24656a);
+    if(i) shutter(group(wall,0,0,1.93),0,-.34,0x24656a);
     casement(wall,0,1.15,1.94,1.16,1.78,oak,0x29656d,true);
     for(const s of [-1,1]) timber(wall,oak,s*1.78,-.46,1.91,.24,2.88,.18);
     timber(wall,oak,0,.89,1.9,4,.19,.3);
   }
   finish(tower);
-  obstacle(-2,2,-27,-22.78);
 
   house(-5.2,-10,0,7,0xffbb4e,straw,3.8,.34,'mildred');
   house(5.6,-10,0,7.2,0xffe2ae,tile,3.45,-.27,'pub');
-  obstacle(-8.88,-1.7,-16.13,-9.58);
-  obstacle(2,9.2,-16.13,-9.58);
   guildHall();
-  obstacle(9.2,19.5,-18.4,-9.58,8);
 }
 
 function market() {
@@ -123,6 +117,7 @@ function buildScene() {
   neighbourhood();
   ramparts();
   streetNames();
+  interiors();
   paving();
   garland([-4.4,6.37,12.53],[5.3,7.22,11.32],1.26,16);
   garland([-12,6.67,4.36],[-1.88,5.33,-9.85],1.16,22);

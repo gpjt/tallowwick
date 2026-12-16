@@ -11,6 +11,11 @@ to the dyers, climb the Guild Steps east of the pub or follow Clock
 Wynd to the outdoor gallery above the shops. The portal to
 [Amagasa Street](https://amagasa.gpjt.dev/) is behind the fruit stall.
 
+Walk through the open arches to explore The Alchemist’s Arms,
+Mildred’s shop and the clock workshop. Look up inside the tower.
+For the guild applications office, follow the pointing hands to
+the public entrance on Guild Court.
+
 See [the design notes](docs/DESIGN.md) for the visual direction,
 [the sketch map](docs/town-plan.svg) for the two walks, and the Places
 menu for shortcuts. The project began with the

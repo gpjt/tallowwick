@@ -73,13 +73,19 @@ function clockTower(parent) {
   }
 
   // Projecting clock chamber with a narrower timber shaft beneath.
-  box(parent, 0xe9a551, 0, 4.62, 0, 3.64, 9.24, 3.64);
+  box(parent, 0xe9a551, 0, 8.12, 0, 3.64, 2.24, 3.64);
   box(parent, 0xffc874, 0, 11.46, 0, 4.44, 4.56, 4.44);
   for (const [height, width, depth, color] of [
     [4.1, 3.94, 0.3, wood], [7.6, 4, 0.25, wood], [8.98, 4.72, 0.3, bark],
     [9.18, 4.95, 0.18, oak], [9.37, 4.76, 0.24, wood], [13.52, 4.94, 0.35, wood],
     [13.73, 5.36, 0.15, brass],
-  ]) box(parent, color, 0, height, 0, width, depth, width);
+  ]) {
+    if(height>7) box(parent,color,0,height,0,width,depth,width);
+    else for(const s of [-1,1]) {
+      box(parent,color,0,height,s*(width/2-.095),width,depth,.19);
+      box(parent,color,s*(width/2-.095),height,0,.19,depth,width-.38);
+    }
+  }
 
   for (let side = 0; side < 4; side++) {
     const wall = group(parent);
