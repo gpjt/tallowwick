@@ -1,10 +1,90 @@
-# The place
+# Tallowwick
 
-What this site is, and why it is built as it is. Keep it up to date as
-the place changes: it is what the next person, or the next agent, reads
-to learn what was meant.
+Tallowwick is a cartoon medieval fantasy city in warm late-afternoon
+sunshine. It should feel as though the market has been going since dawn
+and you've arrived just in time to see what the chickens have stolen.
 
-## What it is
+The city takes itself very seriously. The buildings lean at physically
+questionable angles. The municipal clock is unnecessarily complicated.
+The touchstones for the humour are the early Ankh-Morpork novels and a
+little Monkey Island.
+
+## Agreed visual direction
+
+Picture a gently curving street strung with purple and yellow bunting.
+A flower cart catches the sun beside a blue plaster shopfront. The bend
+hides most of the busy market square ahead, but above the roofs you can
+already see the clock tower.
+
+The primary reference is the golden thatch and flower cart picture in
+the temporary mood board, identifiable by the filename beginning
+`0hqf2saFmNVtJ0oa`. Keep its warmth and softness as the streets get
+denser and more disreputable towards the centre.
+
+- **Shape.** Give the buildings the character of a storybook illustration.
+  Bow the roof ridges, let the plaster bulge between chunky timbers and
+  project each upper storey further over the street. Mix golden thatch
+  with brightly coloured roofs and crooked chimneys. From below, the
+  eaves of opposite houses should sometimes nearly touch.
+- **Colour and light.** Use saturated golden yellows, terracotta, dusty
+  blue plaster and warm wood, with vivid purple accents. Let low sunlight
+  pick out projecting windows, awnings and roof edges. Keep the deep
+  shadows underneath cool and colourful.
+- **Finish.** Aim for the feel of a carefully painted miniature. Use
+  soft edges, substantial window surrounds and gentle variation across
+  surfaces. Simple geometry works when the proportions and silhouettes
+  are deliberate. Save fine detail for things people can walk up to.
+- **Street views.** Alternate glimpses through absurdly narrow passages
+  with the sudden space and bustle of the square. Use signs, washing
+  lines and pennants to frame the view overhead. Judge the composition
+  from a visitor's eye height.
+
+## Life in the city
+
+The market square is the social centre, crowded with stalls under
+striped awnings. The municipal clock tower should help people find
+their bearings above the jumble of roofs. Give the neighbourhood a
+visibly disreputable alchemist's shop, a guild of questionable purpose
+and a pub.
+
+Make the city feel inhabited even when only one visitor is connected.
+Hanging shop signs swing in the wind, pennants flutter, smoke drifts
+from chimneys and chickens wander among the stalls. Leave evidence of
+work in progress at street level. A half-unloaded cart or a ladder
+left in an inconvenient place can tell a small story. Reward a closer
+look with visual jokes, especially where civic pride meets practical
+reality.
+
+## Working proposals to test
+
+The scale and street plan are still open. The aim is to give visitors
+several routes worth exploring while keeping the place easy to learn
+and quick to load on a phone.
+
+- Try a dense neighbourhood roughly 70 metres across, with a market
+  square around 22 by 26 metres. At the current walking speed of 2.7 m/s,
+  a straight crossing of the neighbourhood would take about 26 seconds.
+  Try the distances on foot before fixing the footprint or building count.
+- Let lanes loop back to familiar landmarks. Explore changes of level,
+  a raised guild court and a view over the rooftops. Suggest a larger
+  city with distant spires, layers of roofs and streets curving out of
+  sight. Which interiors visitors can enter is still open.
+- Start with one corner where the market meets the alchemist's alley.
+  Try three or four buildings, a stall, cobbles, a swinging sign, washing
+  and chimney smoke. Check the sunny street, shaded passage and view
+  back from the square on desktop and phone before extending the town.
+- Compose streets and individual buildings by hand using reusable
+  procedural parts. Measure download size, time until visitors can walk
+  and rendering performance on that first corner before choosing how
+  much detail to repeat.
+
+The exact arrival view, portal locations, shop names and individual
+jokes remain open.
+
+## Current implementation — The Courtyard
+
+The checkout still contains the original template. The notes below
+describe that baseline. Replace them as Tallowwick takes shape.
 
 A walled courtyard, twenty metres square, open to a plain sky. At the
 north end a terrace a metre and a half up, reached by a flight of
@@ -17,7 +97,7 @@ torn out before the place could become something else. Each of the four
 walls is a different colour so that a visitor always knows which way
 they are facing.
 
-## Places
+### Places
 
 | Name | Where | In the menu |
 |---|---|---|
@@ -26,7 +106,7 @@ they are facing.
 | Far corner | the south-west corner, looking across | yes |
 | Amagasa door | just inside the portal | no: it is where a portal from the street would put people |
 
-## How it is built
+### How it is built
 
 - The page draws the scene with three.js, from boxes and one cylinder
   (`src/20-build.js`, `src/40-scene.js`).
@@ -40,7 +120,7 @@ they are facing.
 - Under the steps and the terrace there is no floor, which is what
   keeps people out from under them.
 
-## What has and has not been checked
+### What has and has not been checked
 
 Fill this in as you go: what the tests cover, what you looked at in
 pictures, what has been tried on a real phone, and what nobody has
@@ -51,7 +131,7 @@ checked.
 - Nothing here has been tried on a real phone or a real graphics card
   by the template's authors beyond one test deployment.
 
-## Decisions
+### Template decisions
 
 Write down choices that someone might otherwise undo by accident: why a
 wall is where it is, why a place is left out of the menu.
