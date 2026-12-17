@@ -259,10 +259,3 @@ their own). Read the whole of the one they choose before starting.
   protocol use degrees.
 - The server does not know where the walls are. Only this page keeps
   people out of them.
-
-## Feedback for the template maintainer
-
-While TEMPLATE-NODES.md is here, keep it updated with findings and
-suggestions for the agent maintaining the upstream template. Say what
-each finding rests on. The owner plans to hand it back at the end of
-the project and then remove it.
