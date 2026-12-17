@@ -4,44 +4,193 @@
 // This file draws them, and tells the shared code about this place. With no
 // server answering, none of this shows and the place is walked alone.
 //
-// How people look is each site's own choice. Here a visitor is a plain
-// figure in their own colour: a body, a head, and a dark visor to show which
-// way they face. All the figures are drawn as three instanced meshes, so
-// thirty people cost no more draw calls than one. Visitors are not colliders:
-// people walk through each other.
+// Visitors walk through one another. The join panel shows your portrait.
 // ===========================================================================
 
-const VISITOR_MAX = 32;                                    // how many visitors are drawn at once
-let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
+const VISITOR_MAX = 32;
+let drawVisitors = () => 0;
+
+// The same six characters appear in the colour picker and in town.
+// Styles in townsfolk() are short beard, bun, loose hair and long beard.
+const DENIZENS = {
+  '#2ee6ff': {skin:0xffb886, hair:0xce9343, style:3},
+  '#ff2e88': {skin:0xa55738, hair:0xb6aaa1, style:1, specs:true},
+  '#b06bff': {skin:0xe68c62, hair:0x392225, style:2},
+  '#3dff8e': {skin:0xffcca2, hair:0x5e3022, style:0},
+  '#ffb02e': {skin:0xe68c62, hair:0xb6aaa1, style:1},
+  '#f5f0e4': {skin:0x874732, hair:0xce9343, style:3},
+};
+const ROBES = Object.keys(DENIZENS);
+function denizenFor(colour) {
+  if(DENIZENS[colour]) return DENIZENS[colour];
+  // Portals may bring other colours. Keep their exact dye and use the
+  // character from the nearest swatch for the face and hair.
+  const rgb=parseInt(colour.slice(1),16);
+  let closest, best=Infinity;
+  for(const swatch of ROBES) {
+    const other=parseInt(swatch.slice(1),16);
+    const d=Math.hypot((rgb>>16)-(other>>16),
+      ((rgb>>8)&255)-((other>>8)&255), (rgb&255)-(other&255));
+    if(d<best) { best=d; closest=swatch; }
+  }
+  return DENIZENS[closest];
+}
 
 function buildVisitors() {
-  // A figure stands on y = 0 and faces +Z. A visitor's heading is the way their camera looks, which is -Z: hence the half turn below.
-  const bodies = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.3, 1.4, 16).translate(0, 0.7, 0), new THREE.MeshLambertMaterial(), VISITOR_MAX);
-  const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 16, 12).translate(0, 1.6, 0), new THREE.MeshLambertMaterial({ color: 0xf0e6d8 }), VISITOR_MAX);
-  const visors = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.07, 0.1).translate(0, 1.63, 0.13), new THREE.MeshLambertMaterial({ color: 0x1c2530 }), VISITOR_MAX);
-  const meshes = [bodies, heads, visors];
-  const M4 = new THREE.Matrix4(), turn = new THREE.Quaternion(), size = new THREE.Vector3(), at = new THREE.Vector3(), colour = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
-  bodies.setColorAt(0, colour.set(0xffffff));              // so that the mesh has a colour for each figure from the start
-  for (const mesh of meshes) { mesh.count = 0; mesh.frustumCulled = false; scene.add(mesh); }
-  drawVisitors = (list) => {
-    const n = Math.min(list.length, VISITOR_MAX);
-    for (let i = 0; i < n; i++) {
-      const v = list[i];                                   // v.colour has been through wwwadCleanColour: it is a plain #rrggbb and nothing else
-      M4.compose(at.set(v.x, v.y + v.bob, v.z), turn.setFromAxisAngle(UP, v.yaw + PI), size.set(v.s, v.s * v.tall, v.s));
-      for (const mesh of meshes) mesh.setMatrixAt(i, M4);
-      bodies.setColorAt(i, colour.set(v.colour));
+  const model=townsfolk(), meshes=[];
+  // Merge each rigid part once, then fill its instance slots every frame.
+  // Pairs of sleeves, hands and boots share a mesh across both sides.
+  const porcelain=townPaint.clone();
+  porcelain.map=null;
+  // Cancel the town batch's ground-level shading on parts modelled
+  // around a local joint (eyes or wrist) rather than the floor.
+  porcelain.color.setRGB(1.58,1.58,1.14);
+  const wool=dustyWool();
+  function part(g,pair=false,material=townPaint) {
+    finish(g);
+    const geo=g.children.find(m=>m.isMesh).geometry;
+    if(material===wool) {
+      // Map dust by height, allowing for the sleeves' shoulder pivot.
+      const {position,uv}=geo.attributes;
+      const offset=pair ? .84 : 0;
+      for(let j=0;j<position.count;j++) {
+        const x=position.getX(j), z=position.getZ(j);
+        uv.setXY(j,.5+x+.44*z,(position.getY(j)+offset)/1.6);
+      }
     }
-    for (const mesh of meshes) { mesh.count = n; mesh.instanceMatrix.needsUpdate = true; }
-    if (n) bodies.instanceColor.needsUpdate = true;
+    return instances(geo,material,pair);
+  }
+  function instances(geo,material,pair=false) {
+    const mesh=new THREE.InstancedMesh(geo,material,VISITOR_MAX*(pair?2:1));
+    mesh.frustumCulled=false;
+    mesh.receiveShadow=!material.transparent;
+    mesh.count=0;
+    meshes.push(mesh);
+    scene.add(mesh);
+    return mesh;
+  }
+  const cloth=part(model.cloth,false,wool), trim=part(model.trim,false,wool), boots=part(model.boots,true);
+  const sleeves=part(model.sleeves,true,wool), cuffs=part(model.cuffs,true,wool), hands=part(model.hands,true,porcelain);
+  const face=part(model.face,false,porcelain), features=part(model.features,false,porcelain);
+  const eyes=part(model.eyes,false,porcelain), cap=part(model.cap), specs=part(model.specs,false,porcelain);
+  const hair=model.hair.map(g=>part(g,false,porcelain));
+  const shadow=instances(new THREE.PlaneGeometry(1.35,1.04).rotateX(-PI/2),
+    new THREE.MeshBasicMaterial({map:haloTexture,color:0x321426,transparent:true,opacity:.97,depthWrite:false}));
+
+  const dye=new THREE.Color(), skin=new THREE.Color(), locks=new THREE.Color();
+  function put(mesh,matrix,tint) {
+    if(tint) mesh.setColorAt(mesh.count,tint);
+    mesh.setMatrixAt(mesh.count++,matrix);
+  }
+  const root=new THREE.Matrix4(), body=new THREE.Matrix4(), head=new THREE.Matrix4();
+  const joint=new THREE.Matrix4(), local=new THREE.Matrix4();
+  const up=new THREE.Vector3(0,1,0), turn=new THREE.Quaternion(), size=new THREE.Vector3(), at=new THREE.Vector3();
+  function pose(v,put,portrait=false) {
+    // wwwad-core has already cleaned the colour to #rrggbb.
+    const look=v.look ?? denizenFor(v.colour);
+    dye.set(v.colour);
+    skin.set(look.skin);
+    locks.set(look.hair);
+    const gain=REDUCED ? 0 : Math.min(1,(v.speed||0)/1.2);
+    const phase=v.ph||0, stride=Math.sin(phase)*gain;
+    root.compose(at.set(v.x,v.y,v.z),turn.setFromAxisAngle(up,v.yaw+PI),size.set(v.s,v.s*v.tall,v.s));
+    if(!portrait) put(shadow,joint.multiplyMatrices(root,local.makeTranslation(0,.061,0)));
+    body.multiplyMatrices(root,local.makeRotationY(.084*stride).setPosition(0,REDUCED?0:v.bob,0));
+    put(cloth,body,dye);
+    put(trim,body);
+    for(const s of [-1,1]) {
+      local.makeRotationX(-.11+s*.52*stride).setPosition(s*.219,1.303,0);
+      joint.multiplyMatrices(body,local).multiply(local.makeRotationZ(s*.116));
+      put(sleeves,joint,dye);
+      put(cuffs,joint);
+      put(hands,joint,skin);
+      const lift=.092*gain*Math.max(0,s*Math.cos(phase))+.066*Math.max(0,-s*stride);
+      local.makeRotationX(-.43*s*stride).setPosition(s*.109,lift,.188*s*stride);
+      joint.multiplyMatrices(root,local).multiply(local.makeRotationY(s*.13));
+      put(boots,joint);
+    }
+    const nod=clamp(v.pitch||0,-.55,.55);
+    head.multiplyMatrices(body,local.makeRotationX(-nod*.65).setPosition(0,1.636,.03));
+    put(face,head,skin);
+    put(features,head);
+    put(hair[look.style],head,locks);
+    if(look.style===0 || look.style===3) put(cap,head,dye);
+    if(look.specs) put(specs,head);
+    const blink=REDUCED||portrait?1:clamp(Math.abs((clock+(v.blinkOffset||0))%4.8-2.4)*12,.075,1);
+    put(eyes,joint.multiplyMatrices(head,local.makeScale(1,blink,1)));
+  }
+  drawVisitors=list=>{
+    for(const mesh of meshes) mesh.count=0;
+    const n=Math.min(list.length,VISITOR_MAX);
+    for(let i=0;i<n;i++) pose(list[i],put);
+    for(const mesh of meshes) if(mesh.count) {
+      mesh.instanceMatrix.needsUpdate=true;
+      if(mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
+    }
     return n;
   };
+  visitorPortrait(pose);
+}
+
+// Paint a little likeness before the normal frame. Only redraw when
+// the choices change. Reuse the renderer and the town model's geometry
+// without borrowing instance slots from people walking in the street.
+function visitorPortrait(pose) {
+  const who=$('who'), portrait=$('portrait'), ctx=portrait.getContext('2d');
+  const studio=new THREE.Scene(), lens=new THREE.OrthographicCamera(-.639,.639,1.065,-1.065,.1,10);
+  studio.background=new THREE.Color(0x34223e);
+  const key=new THREE.DirectionalLight(0xffe6c6,2.4);
+  key.position.set(-2,3,4);
+  studio.add(key,new THREE.HemisphereLight(0xfffaff,0xffd5bf,1.9));
+  lens.position.set(0,1.16,4);
+  lens.lookAt(0,1.03,0);
+  const viewport=new THREE.Vector4(), parts=[];
+  let lastDye,next;
+  function place(source,matrix,colour) {
+    if(!parts[next]) {
+      const part=new THREE.Mesh(source.geometry,source.material.clone());
+      part.matrixAutoUpdate=false;
+      parts.push(part);
+      studio.add(part);
+    }
+    const part=parts[next++];
+    part.visible=true;
+    part.geometry=source.geometry;
+    if(part.material.map!==source.material.map) {
+      part.material.map=source.material.map;
+      part.material.needsUpdate=true;
+    }
+    part.material.color.copy(source.material.color);
+    if(colour) part.material.color.multiply(colour);
+    part.matrix.copy(matrix);
+    part.matrixWorldNeedsUpdate=true;
+  }
+  animated.push(()=>{
+    if(who.hidden) return;
+    const colour=wwwadCleanColour(net.colour);
+    if(colour===lastDye) return;
+    lastDye=colour; next=0;
+    pose({x:0,y:0,z:0,s:1,tall:1,yaw:PI-.19,bob:0,colour},place,true);
+    for(let i=next;i<parts.length;i++) parts[i].visible=false;
+    const w=portrait.width,h=portrait.height,r=renderer.getPixelRatio();
+    renderer.getViewport(viewport);
+    renderer.setViewport(0,0,w/r,h/r);
+    renderer.render(studio,lens);
+    ctx.drawImage(canvas,0,canvas.height-h,w,h,0,0,w,h);
+    renderer.setViewport(viewport);
+  });
 }
 
 // Who is here, their names and what they say, the panel that asks for a name, and the chat: the shared code.
 const net = wwwadVisitors({
   url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
-  camera, view: canvas, headHeight: 1.9,                   // names go this far above a figure's feet
+  camera, view: canvas, headHeight: 2.02,                   // names go this far above a figure's feet
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
+  swatches: ROBES,
+  dress(v,n) {
+    v.look=denizenFor(v.colour);
+    v.blinkOffset=n*1.41;
+  },
   draw: (list) => drawVisitors(list),
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
   chatOptions: { buttonClass: 'chip',

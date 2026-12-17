@@ -127,6 +127,26 @@ The Places menu still lands visitors outdoors.
   past the swinging sun to the gear train and moon overhead.
   The gallery remains accessible by the outside stairs.
 
+### Townsfolk
+
+Give visitors adult proportions, a distinct profile and a neutral
+resting expression. They wear a long travelling robe in their chosen
+colour, with a jewelled clasp and a leather pouch slung across
+the body. Some wear soft caps. A little road dust on the hems and cuffs,
+scuffs on the boots and loose strands of hair suggest a day in the
+market. A portrait in the join panel shows the outfit as you choose a
+colour.
+
+Each of the six robe colours picks a particular character, with their
+own complexion, hair and accessories. Pink always gets the silver bun
+and round spectacles, for instance. Changing your name keeps your face.
+Anyone arriving through a portal with a different colour keeps that dye
+and gets the character from the closest swatch. Watchers see the
+anonymous names and colours supplied by the server.
+
+Each visitor looks up and down with their gaze and swings their arms
+in step with their boots. Reduced motion disables the stride and blinking.
+
 ### Portals and arrivals
 
 The single outdoor Amagasa doorway remains behind the fruit stall on

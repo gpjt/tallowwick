@@ -158,3 +158,20 @@ sign-in as working without making clear that nobody could use it there.
   checking the result. Give the callback URL for the template's own port.
 - For a configured VM, mention SSH port forwarding as a way to use the
   registered loopback address in the browser.
+
+## Reviewing visitor models
+
+The shared visitor code gave us everything we needed to animate a crowd.
+Two small additions to the template would make that easier to discover.
+
+- Include a sample screenshot spec that calls `__dbg.drawVisitors` and
+  supplies `"cfg":{"manual":true,"server":null}`. Without that setting,
+  a failed connection cleared our sample figures between the first and
+  second pictures. We now use `test/avatars.json` to see the figures
+  from both sides and under different lighting without signing in.
+- Mention that changing colour reconnects the visitor and can change
+  their ID. The seed supplied to `dress` is useful for variation within
+  one visit, such as when a figure blinks. In Tallowwick each swatch
+  selects a particular character, so the join portrait and `dress` both
+  use the cleaned colour to pick the face. Watchers see the character
+  for the anonymous colour the server gives them.

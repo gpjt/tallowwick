@@ -1,0 +1,21 @@
+{
+  "w": 1440, "h": 900, "cfg": {"manual":true,"server":null},
+  "eval": [
+    {"js":"window.choices=Array.from(document.querySelectorAll('#swatches button')); choices.length","expect":6},
+    {"js":"__dbg.drawVisitors([[-1.81,1.1,.55,1,.97],[-.65,1.76,.18,3,1],[.55,1.86,-.15,2,.97],[1.76,1.17,-.55,0,1.015],[3.64,-13,.25,5,1],[4.96,-13,-.32,4,.97]].map(([x,z,a,c,s],i)=>({x,y:0,z,yaw:Math.PI+a,colour:choices[c].dataset.colour,s,bob:0,tall:1,speed:i===0?2:0,ph:1.28})))","expect":6}
+  ],
+  "shots": [
+    {"out":"shots/townsfolk.jpg","pos":[0,1.51,5.55],"look":[0,1.02,1.57],"fov":39,"ui":0},
+    {"out":"shots/townsfolk-back.jpg","pos":[0,1.69,-2.61],"look":[0,1.12,1.5],"fov":43,"ui":0},
+    {"out":"shots/townsfolk-pub.jpg","pos":[4.12,1.48,-10.54],"look":[4.18,1.11,-13],"fov":56,"ui":0}
+  ],
+  "after": [
+    {"js":"__dbg.drawVisitors(Array.from({length:33},(_,i)=>({x:i,y:0,z:0,s:1,tall:1,yaw:0,bob:0,colour:'#f5f0e4'})))","expect":32},
+    {"js":"__dbg.drawVisitors([])","expect":0},
+    "document.querySelector('#who').hidden=false; document.querySelector('#name').value='Ada'",
+    "window.facePixels=()=>{__dbg.view({place:0});return document.querySelector('#portrait').getContext('2d').getImageData(55,46,34,19).data.join(',')}",
+    {"js":"window.faces=choices.map(button=>{button.click();return facePixels()}); new Set(faces).size","expect":6},
+    {"js":"document.querySelector('#name').value='Countess'; choices[1].click(); facePixels()===faces[1]","expect":true},
+    {"js":"__dbg.net.arrive({colour:'#40ee87'}); facePixels()===faces[3] && __dbg.net.colour==='#40ee87'","expect":true}
+  ]
+}

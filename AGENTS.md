@@ -21,6 +21,13 @@ The owner approved Market lane's balance of timber grain and lightly
 stippled plaster. Use Mildred's shop as the reference when extending
 the town. Check new textures both close up and from across the square.
 
+For visitors, the owner prefers natural adult proportions and restrained
+cartoon features with neutral expressions. Keep the robes hoodless and
+in the visitor's chosen colour. Give the clothing just a little wear.
+Keep the six colour and character pairings in `DENIZENS` in
+`src/80-visitors.js`. The join portrait and the figure in town should
+match, whatever name the visitor chooses.
+
 The Alchemist's Arms shares a wall with the Guild of Licensed
 Intermediaries in the full town. The pub's “No affiliation with next
 door” notice refers to the guild. Keep Mildred's across the passage.
@@ -191,8 +198,15 @@ uses what an earlier one defines.
   adds a contact shadow. The room builder calls `finish` once.
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
-- `src/80-visitors.js` how other people are drawn, and the join to the
-  shared visitors code.
+- `src/78-townsfolk.js` the visitor models. `src/80-visitors.js` poses
+  the crowd and the portrait in the join panel, and connects to the
+  shared visitors code. To see all six robe colours without signing in,
+  run the following from the site folder.
+
+  ```
+  npm run check
+  npm run shot -- avatars.json
+  ```
 - `src/90-walk.js` the places, the join to the walking library, the
   frame loop, and the hooks the tests use.
 
