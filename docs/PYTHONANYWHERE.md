@@ -13,15 +13,16 @@ the authority if something here no longer matches:
 [the command line](https://help.pythonanywhere.com/pages/ASGICommandLine/)
 and [Node](https://help.pythonanywhere.com/pages/Node/).
 
-Status: written on 15 December 2026. **Only part of this has been
-run.** On a new free account that day, the server was installed as in
-step 4, a site was created as in step 6 (without a page or settings),
-and a browser opened a WebSocket to it and was answered. The whole
-guide as far as step 8 was then followed on that account, with the
-template as the site, and worked, sign-in included. Updating, bots, and
-how a free account's limits bear on a site like this have not been
-tried; nor has a name other than `courtyard`. Each
-step says what to expect, so that you can tell where it went wrong.
+**Initial deployment complete.** On 17 December 2026 the owner followed
+steps 1–8 on a new US account to deploy
+[Tallowwick](https://tallowwick.pythonanywhere.com/). Both the username
+and the site name were `tallowwick`. The owner confirmed that the town
+loaded in watcher mode and that Google sign-in worked on a PC and a
+Galaxy Z Fold6.
+
+The template's authors also tested steps 1–8 with `courtyard` on a free
+account on 15 December 2026. Updates, bots and the longer-term limits
+of a free account remain untested.
 
 Everything below is typed into a **Bash console** on PythonAnywhere
 ("Consoles", then "Bash"), except where it says otherwise. `$USER` in a

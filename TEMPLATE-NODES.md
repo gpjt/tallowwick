@@ -175,3 +175,25 @@ Two small additions to the template would make that easier to discover.
   selects a particular character, so the join portrait and `dress` both
   use the cleaned colour to pick the face. Watchers see the character
   for the anonymous colour the server gives them.
+
+## Deploying on PythonAnywhere
+
+We completed the initial deployment of [Tallowwick](https://tallowwick.pythonanywhere.com/)
+on a new US account using steps 1–8 of `docs/PYTHONANYWHERE.md`. The
+owner ran the commands in a Bash console. The page built to 286,924
+bytes, matching the local build size. The owner confirmed that the town
+worked as a watcher, then signed in with Google on both a PC and a
+Galaxy Z Fold6 after the reload. They reported smooth performance on
+that high-end phone. We haven't tested a lower-end phone on this deployment.
+
+- Update the guide's testing status. A site name other than `courtyard`
+  worked, even with `tallowwick` as both the username and the site name.
+  Mention that this is fine in step 1. The repeated name in
+  `/home/tallowwick/tallowwick/` prompted a question during setup.
+- In step 2 of `docs/PYTHONANYWHERE.md`, let readers know that installing
+  Node 22 with nvm can take a few minutes. On a new US account, the
+  owner reported that it took that long and completed successfully.
+- In step 8, split the credentials block into three parts. Give each
+  interactive prompt its own block, then put the commands that write
+  the settings together. We used that sequence so the reader could
+  paste each block without feeding shell commands into a prompt.
