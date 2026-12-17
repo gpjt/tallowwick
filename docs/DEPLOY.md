@@ -1,49 +1,43 @@
-# Putting the site on the internet
+# Deploying Tallowwick
 
-How to run this site on a machine of your own, at a name of your own,
-with Google sign-in so that you choose who may join in.
+This guide covers a systemd installation of Tallowwick with nginx and
+Google sign-in. See [wwwad-core’s deployment guide](https://github.com/gpjt/wwwad-core/blob/main/docs/DEPLOY.md)
+for the requirements shared by all sites.
 
-The general account is wwwad-core's `docs/DEPLOY.md`
-(`node_modules/wwwad-core/docs/DEPLOY.md` after `npm install`, or
-[on GitHub](https://github.com/gpjt/wwwad-core/blob/main/docs/DEPLOY.md)):
-what a deployed site is and what the web server in front of it must do.
-This note is its steps with this site's names. It is written for the
-template as it comes, called `courtyard`, at `courtyard.example.org`,
-on port 8780. **Change those three to your own throughout**, here and
-in the two files in `deploy/`.
+**Adding a site to an existing WWWAD installation?** Check that port
+8769 is free and the shared nginx configuration includes
+`/etc/nginx/wwwad/*.conf`. Skip to [Installing](#installing). Leave
+the shared server configuration, service account and existing access
+lists in place.
 
-Status: written for the template in December 2026. The steps are the
-ones four other sites are deployed by, on Arch Linux, with the names
-changed. Two parts have **not** been tried by the template's authors:
-the Debian and Ubuntu lines under "Setting up the machine", and the
-certificate in step 5 (their machine gets `https` another way). If one
-of them fails, the tool's own documentation is the authority.
+The template's installation procedure was tested on Arch Linux. The
+Debian and Ubuntu setup commands and standalone certificate procedure
+remain untested by the template authors.
 
 ## What you need
 
-- A Linux machine that the internet can reach on ports 80 and 443, on
-  which you can use `sudo`. A small virtual server is plenty.
-- A name for the site whose DNS you control, pointed at that machine:
-  `courtyard.example.org`.
-- A Google account, to make the sign-in client.
+- A Linux host with systemd and sudo access.
+- DNS and HTTPS for `tallowwick.gpjt.dev`. Every proxy must preserve the
+  host name and pass the WebSocket upgrade for `/ws`.
+- A Google account to configure sign-in.
 
-## What it is
+## Site settings
 
 | | |
 |---|---|
-| Address | `https://courtyard.example.org` |
-| Folder | `/opt/courtyard` |
-| Service | `courtyard`, from `deploy/courtyard.service` |
-| Port | 8780, on `127.0.0.1` |
-| Settings | `/etc/wwwad/courtyard.env` |
+| Address | `https://tallowwick.gpjt.dev` |
+| Folder | `/opt/tallowwick` |
+| Service | `tallowwick`, from `deploy/tallowwick.service` |
+| Port | 8769, on `127.0.0.1` |
+| Settings | `/etc/wwwad/tallowwick.env` |
 | Who may join in | `/etc/wwwad/allowed.txt` |
-| nginx | `/etc/nginx/wwwad/courtyard.conf`, from `deploy/nginx.conf` |
+| nginx | `/etc/nginx/wwwad/tallowwick.conf`, from `deploy/nginx.conf` |
 
-One process serves everything: the page, the WebSocket and sign-in. It
-is wwwad-core's server, which `npm ci` fetches at the commit
-`package.json` names. nginx stands in front of it and provides `https`.
+One wwwad-core process serves the page, the WebSocket and sign-in.
+The version is pinned in `package.json`. The development preview uses
+port 8780 independently of this installation.
 
-## Setting up the machine, once
+## Setting up a new machine
 
 It needs `git`, Node 22 or later, `uv` and nginx. On Debian or Ubuntu:
 
@@ -89,13 +83,12 @@ itself says.
 
 ## Installing
 
-1. **The code, the page and the server.** Use your own repository's
-   address:
+1. **Install the code, build the page and prepare the server.**
 
    ```
-   sudo git clone https://github.com/<you>/<your-site>.git /opt/courtyard
-   sudo chown -R wwwad:wwwad /opt/courtyard
-   sudo -u wwwad -H bash -c "cd /opt/courtyard && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+   sudo git clone https://github.com/gpjt/tallowwick.git /opt/tallowwick &&
+   sudo chown -R wwwad:wwwad /opt/tallowwick &&
+   sudo -u wwwad -H bash -c "cd /opt/tallowwick && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
    ```
 
 2. **Google sign-in.** Follow wwwad-core's `docs/SIGN-IN-SETUP.md`,
@@ -106,7 +99,7 @@ itself says.
    client secret. The redirect address to give Google is:
 
    ```
-   https://courtyard.example.org/auth/google/callback
+   https://tallowwick.gpjt.dev/auth/google/callback
    ```
 
 3. **Settings.** The secrets are typed or pasted at prompts that do
@@ -115,22 +108,34 @@ itself says.
 
    ```
    read -r -p "Google client ID: " CID
+   ```
+
+   ```
    read -rs -p "Google client secret: " CSECRET && echo
-   F=/etc/wwwad/courtyard.env
-   echo "PORT=8780" | sudo tee $F > /dev/null
-   echo "WWWAD_PUBLIC_URL=https://courtyard.example.org" | sudo tee -a $F > /dev/null
+   ```
+
+   Run the next block once for a fresh installation. It writes the
+   settings file and generates a new session secret.
+
+   ```
+   F=/etc/wwwad/tallowwick.env
+   sudo touch "$F"
+   sudo chown root:wwwad "$F"
+   sudo chmod 640 "$F"
+   echo "PORT=8769" | sudo tee $F > /dev/null
+   echo "WWWAD_PUBLIC_URL=https://tallowwick.gpjt.dev" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_ID=$CID" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
    echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
    unset CID CSECRET
-   sudo chown root:wwwad /etc/wwwad/courtyard.env
-   sudo chmod 640 /etc/wwwad/courtyard.env
    ```
 
-   Then the people who may join in, one Google account's address to a
-   line, starting with your own. The server reads this file again
-   whenever it changes:
+   If the designated list already exists and covers the intended
+   visitors, leave it alone. To create a new list, put one Google
+   account address per line, starting with your own. If using a
+   separate list for this site, adjust `WWWAD_ALLOWED_EMAILS` above
+   and the path in these commands.
 
    ```
    sudoedit /etc/wwwad/allowed.txt
@@ -141,35 +146,52 @@ itself says.
 4. **The service.**
 
    ```
-   sudo cp /opt/courtyard/deploy/courtyard.service /etc/systemd/system/
+   sudo cp /opt/tallowwick/deploy/tallowwick.service /etc/systemd/system/
    sudo systemctl daemon-reload
-   sudo systemctl enable --now courtyard
-   sudo journalctl -u courtyard -n 20
+   sudo systemctl enable --now tallowwick
+   sudo journalctl -u tallowwick -n 20
    ```
 
-   The log should say `listening on http://127.0.0.1:8780/` and should
+   The log should say `listening on http://127.0.0.1:8769/` and should
    not carry a warning that no sign-in is set up.
 
-5. **nginx, and a certificate.** The site's file, then `https` from
-   Let's Encrypt with certbot, which edits that file to add the
-   certificate and to send `http` to `https`:
+5. **Install the site’s nginx configuration.** Test the configuration
+   before reloading nginx.
 
    ```
-   sudo cp /opt/courtyard/deploy/nginx.conf /etc/nginx/wwwad/courtyard.conf
+   sudo cp /opt/tallowwick/deploy/nginx.conf /etc/nginx/wwwad/tallowwick.conf
    sudo nginx -t && sudo systemctl reload nginx
-   sudo apt install -y certbot python3-certbot-nginx
-   sudo certbot --nginx -d courtyard.example.org
    ```
 
-   (On Arch: `sudo pacman -S --needed certbot certbot-nginx`.)
+   If an upstream proxy handles HTTPS, route the public name there
+   and skip the certificate commands below.
+
+   For a standalone host serving ports 80 and 443 directly, install
+   Certbot on Debian or Ubuntu with
+
+   ```
+   sudo apt install -y certbot python3-certbot-nginx
+   ```
+
+   On Arch Linux use
+
+   ```
+   sudo pacman -S --needed certbot certbot-nginx
+   ```
+
+   Then request the certificate and configure HTTPS.
+
+   ```
+   sudo certbot --nginx -d tallowwick.gpjt.dev
+   ```
 
 ## Checking it
 
 From anywhere:
 
 ```
-curl -s -o /dev/null -D - https://courtyard.example.org/ | head -5
-curl -s -o /dev/null -D - https://courtyard.example.org/auth/google/login | grep -i '^location'
+curl -s -o /dev/null -D - https://tallowwick.gpjt.dev/ | head -5
+curl -s -o /dev/null -D - https://tallowwick.gpjt.dev/auth/google/login | grep -i '^location'
 ```
 
 The first should answer `200` with `text/html`. The second should name
@@ -177,7 +199,7 @@ The first should answer `200` with `text/html`. The second should name
 
 Then in a browser:
 
-1. The page loads and you are walking in the courtyard.
+1. The page loads and you are walking in Market lane.
 2. "Sign in with Google", then "Join in": choose a name and a colour.
 3. Open the site in a second browser, or on a phone, and see yourself;
    say something.
@@ -188,14 +210,14 @@ If signing in fails, `docs/SIGN-IN-SETUP.md` has a section on what goes
 wrong. The server's own account of it is in:
 
 ```
-sudo journalctl -u courtyard -n 50
+sudo journalctl -u tallowwick -n 50
 ```
 
 ## Updating
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
-sudo systemctl restart courtyard
+sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+sudo systemctl restart tallowwick
 ```
 
 `npm ci` empties `node_modules`, which takes the server's Python
@@ -207,7 +229,7 @@ When only the page has changed (`package.json` and `place.json`
 untouched), this is enough, with no restart:
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm run build"
+sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull && npm run build"
 ```
 
 ## Bots
@@ -219,11 +241,11 @@ repository. Your part, as the site's owner, is a list of the bots you
 let in, one `Name: key` line each, and a setting that names it:
 
 ```
-sudo touch /etc/wwwad/courtyard-bots.txt
-sudo chown root:wwwad /etc/wwwad/courtyard-bots.txt
-sudo chmod 640 /etc/wwwad/courtyard-bots.txt
-echo "WWWAD_ALLOWED_BOTS=/etc/wwwad/courtyard-bots.txt" | sudo tee -a /etc/wwwad/courtyard.env > /dev/null
-sudo systemctl restart courtyard
+sudo touch /etc/wwwad/tallowwick-bots.txt
+sudo chown root:wwwad /etc/wwwad/tallowwick-bots.txt
+sudo chmod 640 /etc/wwwad/tallowwick-bots.txt
+echo "WWWAD_ALLOWED_BOTS=/etc/wwwad/tallowwick-bots.txt" | sudo tee -a /etc/wwwad/tallowwick.env > /dev/null
+sudo systemctl restart tallowwick
 ```
 
 A bot's own instructions say how to add its line.
@@ -231,11 +253,11 @@ A bot's own instructions say how to add its line.
 ## Taking it down
 
 ```
-sudo systemctl disable --now courtyard
-sudo rm /etc/systemd/system/courtyard.service /etc/nginx/wwwad/courtyard.conf
+sudo systemctl disable --now tallowwick
+sudo rm /etc/systemd/system/tallowwick.service /etc/nginx/wwwad/tallowwick.conf
 sudo systemctl daemon-reload
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-The folder `/opt/courtyard` and the settings in `/etc/wwwad/` are left
+The folder `/opt/tallowwick` and the settings in `/etc/wwwad/` are left
 for you to remove.

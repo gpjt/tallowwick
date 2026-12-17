@@ -95,13 +95,15 @@ your site and the name of the place people should arrive at (here,
 
 ## Putting it on the internet
 
-The deployment examples still use the template’s courtyard names.
-Adapt these before publishing Tallowwick. Both options use Google sign-in so that you choose who may join in:
+Both deployment guides cover Google sign-in so that you choose who may
+join in.
 
 - `docs/PYTHONANYWHERE.md`: an account on PythonAnywhere, at
   `https://<your username>.pythonanywhere.com`. No machine, DNS or
   certificate to arrange. Start here.
-- `docs/DEPLOY.md`: a machine of your own, at a name of your own.
+- `docs/DEPLOY.md` covers the systemd and nginx files for
+  `tallowwick.gpjt.dev`. They use port 8769. The development server
+  still uses 8780.
 
 ## What is here
 
