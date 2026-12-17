@@ -16,7 +16,7 @@ const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
   // key: this page's name for it. label: what the visitor is told. href: the other site. arrive: the place there to appear at
   // (one of that site's arrival points, by name). back: the place here to come back to when the visitor presses Back.
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'the-street', back: 'Amagasa door' },
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'tallowwick-gate', back: 'Amagasa door' },
 ];
 const PORTAL_AT = { x: YARD, z: 0, w: 1.8, h: 2.4 };       // the doorway: in the east wall, this wide and this high
 
