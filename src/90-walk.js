@@ -17,11 +17,11 @@ const PLACES = [
   ['Guild Court', 22, -23, 84, 6],
   ['Clock gallery', 0, -19.35, 180, -9],
   ['South Gate', 0, 30, 0, 8],
-  ['Amagasa door', 8, 0, 90, 0],
+  ['Interstice door', 8, 0, 90, 0],
 ];
-// A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
-// the other end asks for it by name.
-const OFF_MENU = ['Amagasa door'];
+
+// Discover the door by walking. Links from the Interstice can still ask for it by name.
+const OFF_MENU = ['Interstice door'];
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,

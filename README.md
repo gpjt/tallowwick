@@ -9,7 +9,7 @@ and a portal from one world to another is a plain link.
 Market Lane opens onto a square full of striped awnings. Walk west
 to the dyers, climb the Guild Steps east of the pub or follow Clock
 Wynd to the outdoor gallery above the shops. The portal to
-[Amagasa Street](https://amagasa.gpjt.dev/) is behind the fruit stall.
+[the Interstice](https://interstice.gpjt.dev/) is behind the fruit stall.
 
 Walk through the open arches to explore The Alchemist’s Arms,
 Mildred’s shop and the clock workshop. Look up inside the tower.
@@ -83,15 +83,15 @@ after the address: `http://localhost:8780/#position=on`.
 
 ## Portals
 
-The portal here leads to Amagasa Street. A portal is only a link, so
-you can point it, or more of them, at any World-wide WAD site
-(`src/60-portal.js`).
+Walk through the door behind the fruit stall to reach
+[the Interstice](https://interstice.gpjt.dev/#arrive=tallowwick-door)
+at `tallowwick-door`. The destination is set in `src/60-portal.js`.
 
-A portal back to your site has to be added to the other site by its
-owner. For Amagasa Street, open an issue on
-[gpjt/amagasa](https://github.com/gpjt/amagasa) giving the address of
-your site and the name of the place people should arrive at (here,
-"Amagasa door").
+For the journey back, use
+[Interstice door](https://tallowwick.gpjt.dev/#arrive=interstice-door)
+(`interstice-door`). Visitors arrive facing the square. Linking sites
+can take their own screenshot from there and use the optional
+[CC0 music loop](assets/README.md).
 
 ## Putting it on the internet
 

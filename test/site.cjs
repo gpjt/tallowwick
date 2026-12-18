@@ -17,6 +17,6 @@ module.exports = {
   // Each portal: where to stand to walk into it, what the page says, the place its link asks the other site for, and the
   // place here (and where that is) that the other site's portal asks for.
   portals: [
-    { to: 'the street', key: 'amagasa', start: { walk: [8.6, 0], yaw: 270 }, sign: 'To Amagasa Street', asks: 'tallowwick-gate', back: 'amagasa-door', at: [8, 0], y: 0 },
+    { to: 'the Interstice', key: 'interstice', start: { walk: [8.6, 0], yaw: 270 }, sign: 'To the Interstice', asks: 'tallowwick-door', back: 'interstice-door', at: [8, 0], y: 0 },
   ],
 };

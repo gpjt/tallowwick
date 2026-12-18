@@ -14,7 +14,9 @@ const client = [['wwwad-core', 'client', 'wwwad.js'], ['wwwad-core', 'client', '
 const concert = ['score','instruments','player'].map(name =>
   fs.readFileSync(path.join(root, 'audition', name+'.js'), 'utf8')).join('\n');
 const code = client + '\n' + concert + '\n' + parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8')).join('\n');
-const page = fs.readFileSync(path.join(root, 'src', 'page.html'), 'utf8');
+// The portal is part of the one-page build, even when the other site is offline.
+const engraving = fs.readFileSync(path.join(root, 'src', 'interstice.webp'), 'base64');
+const page = fs.readFileSync(path.join(root, 'src', 'page.html'), 'utf8').replace('__INTERSTICE__', engraving);
 if (!page.includes('/*__CODE__*/')) throw new Error('src/page.html has lost its /*__CODE__*/ placeholder');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'app.mjs'), code);                 // the script by itself, for `node --check`

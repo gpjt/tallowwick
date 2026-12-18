@@ -153,10 +153,16 @@ in step with their boots. Reduced motion disables the stride and blinking.
 
 ### Portals and arrivals
 
-The single outdoor Amagasa doorway remains behind the fruit stall on
-the east side of the square. We may move it inside and introduce other
-portals later. Preserve the “Amagasa door” arrival name so existing
-links keep working.
+Behind the fruit stall, a gilded armillary sphere marks the way to
+the Interstice. The outgoing link asks for `tallowwick-door`. The return
+link should ask for `interstice-door`, two metres in front of the portal
+facing west towards the stalls.
+
+The engraving in the door is a screenshot taken on 18 December 2026
+from the live Interstice at `tallowwick-door`. To retake it, hide the
+controls and use a 720 × 960 viewport, yaw 8°, pitch 13° and a vertical
+field of view of 90°. This frames the stairs and globe inside an arch.
+Save the result as a 384 × 512 WebP in `src/interstice.webp`.
 
 | Place | View | In the menu |
 |---|---|---|
@@ -167,15 +173,12 @@ links keep working.
 | Guild Court | West across the bridge | Yes |
 | Clock gallery | South over the market | Yes |
 | South Gate | North along Market Lane | Yes |
-| Amagasa door | West from the illustrated portal beside the stall | No |
+| Interstice door | West from the illustrated portal beside the stall | No |
 
 ### Construction
 
-- Everything in the street is made in the browser, including the
-  paving, painted wood and plaster finish, lettering and the rainy
-  neon alley through the portal. The temporary mood board is only a
-  reference. The vending machines, Japanese signs and wet reflections
-  are painted once. The longer streaks of rain move over them.
+- The browser makes the paving, painted wood, plaster finish and
+  lettering. The temporary mood board is only a reference.
 - Buildings face local +Z. Their upper floors shear independently of
   their foundations. The same parts make up the surrounding houses.
   Grouping the static geometry of each building into a single mesh
@@ -194,10 +197,10 @@ links keep working.
 - Each interior has a timber floor, furniture shadows and four local
   light sources. The hearth light flickers with the flames. The rooms
   share a shader and the exterior wood and plaster textures.
-- No models or pictures need downloading. The HTML with interiors
-  measured about 270 kB before compression and 95 kB with gzip.
-  Three.js is a separate download. Generated textures, geometry and
-  the shadow map still cost time and memory on the device.
+- The build embeds the 48 kB portal picture in the HTML, so the view
+  is available even when the Interstice is unreachable. Three.js is
+  a separate download. Generated textures, geometry and the shadow
+  map still cost time and memory on the device.
 
 ### Review and verification
 

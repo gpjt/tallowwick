@@ -1,5 +1,5 @@
 // Tallowwick's market quarter. North is -Z. The historical YARD
-// measurement locates the Amagasa doorway on the east of the square.
+// measurement locates the portal on the east of the square.
 const YARD=10;
 const COLOUR={frame:0x502436};
 

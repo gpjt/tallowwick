@@ -145,10 +145,11 @@
 {"js":"[\"shop arrival past the herbs\", __dbg.walk([-2.05,-3.1],[-3.33,-11])]","expect":["shop arrival past the herbs",{"x":-3.29,"z":-10.78,"y":0,"reached":true}]},
 {"js":"[\"Guild Court into the office\", __dbg.walk([22,-23],[18,-16])]","expect":["Guild Court into the office",{"x":18.11,"z":-16.19,"y":3,"reached":true}]},
 {"js":"[\"arrival straight into the workshop\", __dbg.walk([0,18.5],[0,-25])]","expect":["arrival straight into the workshop",{"x":0,"z":-24.78,"y":0,"reached":true}]},
-{"js":"[\"behind Amagasa on Lantern Row\", (__dbg.view({walk:[21,-.5],yaw:270}), !!__dbg.portalTaken)]","expect":["behind Amagasa on Lantern Row",false]},
+{"js":"[\"behind the Interstice portal on Lantern Row\", (__dbg.view({walk:[21,-.5],yaw:270}), !!__dbg.portalTaken)]","expect":["behind the Interstice portal on Lantern Row",false]},
 {"js":"[\"Four Lutes treble\", __dbg.walk([0, 5.08],[1.27, 5.08])]","expect":["Four Lutes treble",{"x":0.53,"z":5.08,"y":0,"reached":false}]},
 {"js":"[\"Four Lutes second\", __dbg.walk([2.65, 3],[2.65, 5.45])]","expect":["Four Lutes second",{"x":2.65,"z":4.71,"y":0,"reached":false}]},
 {"js":"[\"Four Lutes third\", __dbg.walk([3.8, 4],[3.8, 6.27])]","expect":["Four Lutes third",{"x":3.8,"z":5.53,"y":0,"reached":false}]},
 {"js":"[\"Four Lutes bass\", __dbg.walk([1.5, 7.53],[4.52, 7.53])]","expect":["Four Lutes bass",{"x":3.78,"z":7.53,"y":0,"reached":false}]},
-{"js":"[\"Four Lutes placard\", __dbg.walk([0, 9.12],[5, 9.12])]","expect":["Four Lutes placard",{"x":3.58,"z":9.12,"y":0,"reached":false}]}
+{"js":"[\"Four Lutes placard\", __dbg.walk([0, 9.12],[5, 9.12])]","expect":["Four Lutes placard",{"x":3.58,"z":9.12,"y":0,"reached":false}]},
+{"js":"(__dbg.view({walk:[9.5,0],yaw:270}), [new URL(__dbg.portalTaken).origin, new URLSearchParams(new URL(__dbg.portalTaken).hash.slice(1)).get(\"arrive\")])","expect":["https://interstice.gpjt.dev","tallowwick-door"]}
 ]}

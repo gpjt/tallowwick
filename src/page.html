@@ -30,6 +30,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </head>
 <body>
 <canvas id="view" aria-keyshortcuts="M" tabindex="0" aria-label="Walkable 3D view of Tallowwick"></canvas>
+<img hidden id="intersticeView" alt="" src="data:image/webp;base64,__INTERSTICE__">
 
 <style>
 #who { display: grid; gap: 8px; justify-items: start; }
@@ -94,6 +95,11 @@ body:not([data-mode="walk"]) #chat { display: none; }
 /* Where a portal leads, shown as the visitor comes up to it. */
 #door { position: fixed; left: 50%; top: 62px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 7px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--accent); font-size: 13px; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
 #door.on { opacity: 1; }
+@media (max-width:560px) {
+  /* The destination takes the title's place under the buttons. */
+  body:has(#door.on) #mark { visibility: hidden; }
+  #door { width: max-content; top: 56px; font-size: 12px; }
+}
 body:not([data-mode="walk"]) #door { display: none; }
 /* The sheet a jump fades through. wwwad-walk.js styles it when it starts; until then it must already be clear, or the first sight of the place fades in from dark. */
 /* The readout of where you stand (wwwad-core; ask for it with #position=on) goes below the portal's sign, so the two never overlap. */

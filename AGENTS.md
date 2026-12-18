@@ -35,16 +35,16 @@ See the layout in `docs/town-plan.svg` and `docs/DESIGN.md`.
 
 The pub, Mildred's, the guild office and the clock workshop are open.
 Keep the tiny applicants' door on the market side of the guild closed.
-Visitors enter from Guild Court on the floor three metres up. Keep the
-single outdoor Amagasa portal until the owner asks to move it inside
-or add more portals. Keep “Amagasa door” (`amagasa-door`) as the
-arrival from Amagasa. The outgoing link asks for `tallowwick-gate`.
+Visitors enter from Guild Court on the floor three metres up. The
+outdoor portal behind the fruit stall leads to the Interstice. Our
+outgoing link asks for `tallowwick-door`. Keep “Interstice door”
+(`interstice-door`) as the return point here, facing west out into
+the square. It is intentionally absent from the Places menu.
 
-Amagasa displays a picture rendered from “Amagasa door” at Tallowwick
-commit `920cdb8`. If that view changes substantially, tell the owner
-so the picture can be retaken. Amagasa's `docs/DESIGN.md` records the
-camera settings. The picture lives in Amagasa's repository. Tallowwick
-paints its own view of Amagasa in `src/60-portal.js`.
+Each linking site supplies its own picture of the destination. Our
+view of the Interstice is `src/interstice.webp`, embedded by `build.mjs`.
+See `docs/DESIGN.md` for the camera settings. The optional portal music
+in `assets/` is CC0 and separate from the music performed in the square.
 
 The market quartet plays the four-lute arrangement. The town build reads
 `score.js`, `instruments.js` and `player.js` from `audition/`. Keep the
@@ -268,7 +268,7 @@ their own). Read the whole of the one they choose before starting.
 - On overlapping floors the camera starts on the highest surface.
   For a view beneath the bridge use `"walk":[13.5,-24],"under":0`.
   The equivalent route starts with `__dbg.walk([13.5,-24],[13.5,-20],undefined,0)`.
-- Lantern Row runs behind the Amagasa doorway. Bound both ends of a
+- Lantern Row runs behind the Interstice doorway. Bound both ends of a
   portal trigger even when the approach used to end at the town wall.
 - Two boxes of different colours that meet edge to edge can show a
   hairline of sky between them. Let one lap a little into the other.

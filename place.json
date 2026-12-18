@@ -10,6 +10,6 @@
     {"name": "Guild Court", "p": [22, 3, -23], "yaw": 84},
     {"name": "Clock gallery", "p": [0, 9, -19.35], "yaw": 180},
     {"name": "South Gate", "p": [0, 0, 30], "yaw": 0},
-    {"name": "Amagasa door", "p": [8, 0, 0], "yaw": 90}
+    {"name": "Interstice door", "p": [8, 0, 0], "yaw": 90}
   ]
 }
