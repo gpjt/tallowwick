@@ -36,8 +36,15 @@ See the layout in `docs/town-plan.svg` and `docs/DESIGN.md`.
 The pub, Mildred's, the guild office and the clock workshop are open.
 Keep the tiny applicants' door on the market side of the guild closed.
 Visitors enter from Guild Court on the floor three metres up. Keep the
-single outdoor Amagasa portal and its “Amagasa door” arrival name until
-the owner asks to move it inside or add more portals.
+single outdoor Amagasa portal until the owner asks to move it inside
+or add more portals. Keep “Amagasa door” (`amagasa-door`) as the
+arrival from Amagasa. The outgoing link asks for `tallowwick-gate`.
+
+Amagasa displays a picture rendered from “Amagasa door” at Tallowwick
+commit `920cdb8`. If that view changes substantially, tell the owner
+so the picture can be retaken. Amagasa's `docs/DESIGN.md` records the
+camera settings. The picture lives in Amagasa's repository. Tallowwick
+paints its own view of Amagasa in `src/60-portal.js`.
 
 ## What you may change freely, and what you may not
 
@@ -105,9 +112,15 @@ the owner asks to move it inside or add more portals.
   that wait, and do not leave visitors looking at nothing for long:
   show the place early and bring the heavy things in afterwards, or
   show that something is coming.
-- **Do not add a bot's code here.** A bot is a separate program with a
-  repository of its own; the site's part is one line in a file on the
-  machine (`docs/DEPLOY.md`, "Bots").
+- **Keep bots in their own repositories.** Registering a new bot takes
+  one line in the server's bot list (see “Bots” in `docs/DEPLOY.md`).
+  A third party must be able to run one without a scene change.
+  - The site may give all bots a distinctive appearance or behaviour.
+    The visitor objects passed to `dress` and `draw` include `v.bot`.
+    The shared client also shows the BOT mark.
+  - Never recognise a particular bot by name, colour or position, or
+    assign it a spot here. A bot can choose any look available to an
+    ordinary visitor and decides where to stand for itself.
 - **Every command the owner must run goes in a command block**, in
   notes and in messages, not only in a sentence.
 - Say what a claim rests on: read in the code, shown by a test, seen in

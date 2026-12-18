@@ -149,7 +149,13 @@ itself says.
    sudo cp /opt/tallowwick/deploy/tallowwick.service /etc/systemd/system/
    sudo systemctl daemon-reload
    sudo systemctl enable --now tallowwick
-   sudo journalctl -u tallowwick -n 20
+   ```
+
+   Wait a few seconds for the server to start, then check its log.
+   The first entry from systemd can appear before the server is ready.
+
+   ```
+   sudo journalctl -u tallowwick -n 20 --no-pager
    ```
 
    The log should say `listening on http://127.0.0.1:8769/` and should
@@ -238,7 +244,11 @@ A bot is a separate program that joins in as a visitor: a character
 that stands or walks somewhere and answers when spoken to
 (wwwad-core's `docs/BOTS.md`). Nothing about a bot is kept in this
 repository. Your part, as the site's owner, is a list of the bots you
-let in, one `Name: key` line each, and a setting that names it:
+let in, one `Name: key` line each, and a setting that names it.
+
+Only run this block when first enabling a list. Tallowwick's production
+server already has one. It reads changes to the existing list
+automatically, so adding another entry needs no restart.
 
 ```
 sudo touch /etc/wwwad/tallowwick-bots.txt

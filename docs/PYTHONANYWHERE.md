@@ -21,8 +21,9 @@ loaded in watcher mode and that Google sign-in worked on a PC and a
 Galaxy Z Fold6.
 
 The template's authors also tested steps 1–8 with `courtyard` on a free
-account on 15 December 2026. Updates, bots and the longer-term limits
-of a free account remain untested.
+account on 15 December 2026. The owner later confirmed a page update
+on Tallowwick. Updating the server dependency, running bots here and
+the longer-term limits of a free account remain untested.
 
 Everything below is typed into a **Bash console** on PythonAnywhere
 ("Consoles", then "Bash"), except where it says otherwise. `$USER` in a
@@ -233,6 +234,10 @@ If the site stops answering after this step, the error log from step 7
 says which setting is missing or wrong.
 
 ## Updating
+
+The owner used the page update below for the Amagasa portal change
+(`0314d65`). The site returned temporary 502 errors after the reload,
+then served the new page.
 
 After any change, restart the site: a new page, a new `place.json`, or
 a change to who may join in.
