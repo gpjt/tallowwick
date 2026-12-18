@@ -45,6 +45,10 @@ The market square is the social centre, crowded with stalls under
 striped awnings. The municipal clock tower should help people find
 their bearings above the jumble of roofs.
 
+- **The Four Lutes** play Du Caurroy’s *Fantasie VIII* by the fish
+  stall, with a hopeful hat for coins. Follow each part by walking
+  along the rug. The open pub door lets the music through, while
+  masonry muffles it. It should just carry to the clock gallery.
 - **The Guild of Licensed Intermediaries** has an imposing headquarters
   with a very small door and a notice directing applicants elsewhere.
 - **The Alchemist's Arms** shares a wall with the Guild of Licensed

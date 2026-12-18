@@ -210,11 +210,14 @@ function furnishedRoom(spec) {
   const [left,right,back,front]=bounds;
   const rect=(a,b,c,e)=>[x+turn*(turn>0?a:b),x+turn*(turn>0?b:a),z+turn*(turn>0?c:e),z+turn*(turn>0?e:c)];
   const wall=(...local)=>obstacle(...rect(...local),y+h);
+  const firstWall=colliders.length;
   wall(left,-r,back,front);
   wall(r,right,back,front);
   wall(-r,r,back,.2-d);
   wall(-r,door-.8,-.2,front);
   wall(door+.8,r,-.2,front);
+  // Furniture also blocks feet, but only the shell muffles the street.
+  for(const slab of colliders.slice(firstWall))slab.acousticWall=true;
   if(y>0) standOn(...rect(-r,r,.2-d,0),y);
   const shadows=[];
   decorate(room,(...local)=>{

@@ -30,6 +30,7 @@ const walker = wwwadWalk({
   ground: (x, z, y) => groundAt(x, z, y),
   places: PLACES, offMenu: OFF_MENU,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
+  alsoButtons: [$('soundBtn')],
   canChat: () => net.present, openChat: () => net.chat.open(),
   onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server
 });
@@ -50,6 +51,7 @@ function update(dt) {
   if (walker.mode !== 'walk') return;
   walker.step(dt);                                         // move the body, and put the camera in its head
   net.frame(dt);                                           // tell the server where we are; ease the others to where they are; place their names
+  marketMusic.listen();
   portalFrame();
 }
 function frame(t) {
@@ -67,6 +69,7 @@ async function main() {
   const stage = async (label, fn) => { window.__boot(label + ' ...'); await pause(); fn(); };
   resize();
   await stage('laying the floors and raising the walls', () => buildScene());
+  await stage('tuning the lutes', () => marketMusic.setup());
   await stage('lighting the portal', () => buildPortal());
   await stage('making room for visitors', () => buildVisitors());
   scene.updateMatrixWorld(true);
@@ -100,7 +103,7 @@ function installDebug() {
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
     },
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
-    P, PLACES, THREE, scene, camera, renderer, net, keys, floorAt: groundAt, portalLeaving: () => portalWays.leaving,
+    P, PLACES, THREE, scene, camera, renderer, net, keys, marketMusic, floorAt: groundAt, portalLeaving: () => portalWays.leaving,
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
     drawVisitors: (list) => drawVisitors(list),              // for a picture with figures in it and no server
   };

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasie VIII · Tallowwick Music Room</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="seal.svg">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9q2-1 4 0M5 12q2-1 4 0M15 9q2-1 4 0M15 12q2-1 4 0"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 9l6 6M16 15l6-6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM15 4h4v16h-4z"/></symbol>
+  <symbol id="ico-restart" viewBox="0 0 24 24"><path fill="currentColor" d="M19 5 8 12l11 7zM5 5h1v14H5z"/></symbol>
+  <symbol id="ico-repeat" viewBox="0 0 24 24"><path d="M3 11V9q0-3 3-3h14m-4-4 4 4-4 4M21 13v2q0 3-3 3H4m4 4-4-4 4-4"/></symbol>
+  <symbol id="ico-reset" viewBox="0 0 24 24"><path d="M5 5v6h6M5 11a8 8 0 1 1 2 7"/></symbol>
+  <symbol id="mix" viewBox="0 0 24 24"><path d="M9 17V6l12-3v11M9 9l12-3"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3.3" ry="2.4" transform="rotate(-20 6 18)"/><ellipse cx="18" cy="15" rx="3.3" ry="2.4" transform="rotate(-20 18 15)"/></g></symbol>
+  <symbol id="lute" viewBox="0 0 24 24"><path d="M5 11c-8 5-1 15 6 9 2-2 3-6 3-8l-3-3q-3 .2-6 2zM11 9l8-7 2 2-7 8M20 3l2 4M5 15l4 4"/><circle cx="10" cy="13" r="1.5"/></symbol>
+</svg>
+<main>
+<header>
+  <div class="brand"><img alt="" width="43" height="49" src="seal.svg">Tallowwick<span>Music Room</span></div>
+  <div class="actions">
+    <button id="notes"><svg><use href="#book"/></svg>Score notes</button>
+    <div class="volume"><button id="silence" aria-label="Mute all" title="Mute all"><svg><use href="#sound"/></svg></button>
+    <input type="range" min="0" max="100" value="76" id="volume" aria-label="Master volume"></div>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <h1>Fantasie <em>VIII</em></h1>
+    <p>Eustache du Caurroy <i>✦</i> 1610</p>
+    <div class="switch" role="group" aria-label="Arrangement">
+      <button id="mixed" aria-pressed="true"><svg><use href="#mix"/></svg>Mixed consort</button>
+      <button id="lutes" aria-pressed="false"><svg><use href="#lute"/></svg>Four lutes</button>
+    </div>
+  </div>
+  <div id="engraving" aria-hidden="true"></div>
+</section>
+<section class="desk" aria-label="Playback">
+  <div class="transport">
+    <button id="restart" aria-label="Return to beginning" title="Return to beginning"><svg><use href="#ico-restart"/></svg></button>
+    <button id="playback" aria-label="Play" title="Play (Space)"><svg><use href="#play"/></svg></button>
+    <button id="repeat" aria-label="Repeat piece" title="Repeat piece" aria-pressed="false"><svg><use href="#ico-repeat"/></svg></button>
+  </div>
+  <div class="timeline">
+    <div class="wave">
+      <canvas id="wave"></canvas>
+      <div id="needle"></div>
+      <input id="seek" aria-label="Playback position" type="range" min="0" max="696" step=".1" value="0">
+    </div>
+    <div class="timing"><span id="elapsed">0:00</span><span id="bar"></span><span id="duration"></span></div>
+  </div>
+  <div class="tempo">
+    <span>Tempo</span>
+    <div><button id="slower" title="Slower" aria-label="Slower">−</button>
+      <label><input id="bpm" type="number" inputmode="numeric" min="32" max="92" value="56" step="1" aria-label="Tempo in half notes per minute"> bpm</label>
+      <button id="faster" title="Faster" aria-label="Faster">+</button>
+    </div>
+  </div>
+</section>
+<p id="error" role="alert" hidden></p>
+<section class="players" aria-labelledby="parts">
+  <div class="line"><h2 id="parts">The players</h2><b></b><button id="reset"><svg><use href="#ico-reset"/></svg>Reset mix</button></div>
+  <div id="tracks"></div>
+</section>
+<footer>
+  <span>Edition by <a href="https://imslp.org/wiki/Fantasie_8_(Du_Caurroy,_Eustache)" target="_blank" rel="noopener">Pierre Gouin</a>, 2013 · Music adapted under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
+  <span class="keys"><kbd>Space</kbd> Play / pause <kbd>←</kbd><kbd>→</kbd> Skip bar</span>
+</footer>
+</main>
+<dialog id="about" aria-label="Score notes">
+  <button id="close" aria-label="Close score notes">×</button>
+  <h2>Fantasie VIII</h2>
+  <p class="by">Eustache du Caurroy · published in 1610</p>
+  <p>Listen for the rising notes in the Taille. The Dessus takes up the idea an octave higher before the other two players join in.</p>
+  <p>The four lines have no prescribed instruments. Switch ensembles at any point to compare the breath and bow of the mixed consort with the shorter, ringing notes of four lutes.</p>
+  <p>Tempo counts half notes per minute. Click the music to seek, or use the arrow keys to move a bar. Solo several players together to hear how their lines fit.</p>
+  <hr>
+  <p>Transcribed from <a href="https://s9.imslp.org/files/imglnks/usimg/1/19/IMSLP286481-PMLP465162-DuCaurroy_Fantasie_8_O.pdf" target="_blank" rel="noopener">Pierre Gouin’s edition</a> © Les Éditions Outremontaises, 2013 (IMSLP #286481). The transcription and both instrumental arrangements, including tuning, phrasing and the final hold, are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+</dialog>
+<script src="score.js"></script>
+<script src="instruments.js"></script>
+<script src="player.js"></script>
+<script src="art.js"></script>
+<script src="room.js"></script>
+</body></html>

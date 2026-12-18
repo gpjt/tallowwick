@@ -29,7 +29,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="Walkable 3D view of Tallowwick"></canvas>
+<canvas id="view" aria-keyshortcuts="M" tabindex="0" aria-label="Walkable 3D view of Tallowwick"></canvas>
 
 <style>
 #who { display: grid; gap: 8px; justify-items: start; }
@@ -69,8 +69,21 @@ body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var
 body[data-mode="walk"] .hud { display: flex; }
 #mark { top: 14px; left: 16px; font: bold 1.6rem/1 Georgia, serif; color: #ffedae; text-shadow: 0 2px 3px #371028, 0 1px 12px #371028; pointer-events: none; }
 #tools { top: 10px; right: 12px; gap: 8px; align-items: flex-start; }
-@media (max-width: 460px) { #mark { top: 56px; } }      /* on a narrow screen the title drops below the buttons */
+@media (max-width: 560px) { #mark { top: 56px; } }      /* on a narrow screen the title drops below the buttons */
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); font-weight: 600; font-size: 14px; }
+#soundBtn[aria-pressed="false"] { opacity:.76; }
+#soundBtn[aria-pressed="true"] { border-color:var(--accent); }
+#musicCredits { background:#301929f5; color:#fff1d2; border:1px solid #c69346; border-radius:14px; padding:24px;
+  max-width:min(24rem,78vw); box-shadow:0 12px 60px #170f2688; user-select:text; }
+#musicCredits::backdrop { background:#170a204d; }
+#musicCredits h2 { font: bold 1.65rem Georgia,serif; color:#ffdf89; margin:0; }
+#musicCredits a { color:#ffdf89; }
+#musicCredits button { float:right; }
+@media (max-width:400px) {
+  #tools { gap:4px; right:6px; }
+  #tools .chip { font-size:13px; padding:9px 9px; }
+}
+@media (max-width:330px) { #tools .chip { padding-inline:6px; } }
 #fsBtn[aria-pressed="true"] { border-color: var(--accent); }
 /* The Places menu, the hint, the fade and the joystick are laid out by wwwad-walk.js. The hint moves up to clear the chat box. */
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
@@ -88,9 +101,17 @@ body:not([data-mode="walk"]) #door { display: none; }
 </style>
 <div id="mark" class="hud ui">Tallowwick</div>
 <div id="tools" class="hud ui">
+  <button id="soundBtn" title="Press M in the town for music credits" class="chip" type="button" aria-pressed="false">Sound off</button>
   <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
   <button id="fsBtn" class="chip" type="button">Full screen</button>
 </div>
+<dialog id="musicCredits" class="ui" aria-labelledby="piece">
+  <h2 id="piece">Fantasie VIII</h2>
+  <p>Eustache du Caurroy · published in 1610</p>
+  <p>Transcribed for Tallowwick from <a href="https://imslp.org/wiki/Fantasie_8_(Du_Caurroy,_Eustache)#IMSLP286481" target="_blank" rel="noopener">Pierre Gouin’s edition</a> © Les Éditions Outremontaises, 2013.</p>
+  <p>Arranged for four synthesised lutes, with new tuning, phrasing and a held final chord. The edition, transcription and arrangement are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+  <form method="dialog"><button class="chip" autofocus>Close</button></form>
+</dialog>
 <nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
 <div id="hint" class="hud ui"></div>
 <div id="door" class="ui" aria-live="polite"></div>

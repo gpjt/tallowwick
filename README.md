@@ -129,7 +129,31 @@ tests:
 npm install "git+https://github.com/gpjt/wwwad-core.git#<commit>"
 ```
 
+## Music in the square
+
+On Market Lane, head towards the clock and look right by the fish stall.
+Sound starts off. Use the button beside Places to listen. Each lute
+has its own position. Walk round the players or turn away, then try the
+pub doorway and the clock gallery. Click or tap the sign beside the players,
+or press **M** while walking, to read the music credits. The browser
+synthesises the performance locally.
+
+The standalone `audition/index.html` lets you compare the mixed consort
+and four lutes. Both the audition and the town use the score, instruments
+and player in `audition/`. After building, check them with
+
+```
+node test/music.cjs
+node test/audition.cjs
+```
+
 ## Licence
 
-Apache 2.0; see `LICENSE`. Your site is yours: change the licence of
-what you add if you wish.
+The code is licensed under Apache 2.0. See `LICENSE`.
+
+**Music** — Eustache du Caurroy, *Fantasie VIII* (1610), transcribed from
+[Pierre Gouin’s edition](https://imslp.org/wiki/Fantasie_8_(Du_Caurroy,_Eustache)#IMSLP286481)
+© Les Éditions Outremontaises, 2013. Tallowwick adds synthetic
+instrumentation, tuning, phrasing and an extended final chord.
+The edition, transcription and both arrangements are shared under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

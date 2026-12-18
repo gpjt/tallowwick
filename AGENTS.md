@@ -46,6 +46,12 @@ so the picture can be retaken. Amagasa's `docs/DESIGN.md` records the
 camera settings. The picture lives in Amagasa's repository. Tallowwick
 paints its own view of Amagasa in `src/60-portal.js`.
 
+The market quartet plays the four-lute arrangement. The town build reads
+`score.js`, `instruments.js` and `player.js` from `audition/`. Keep the
+linked edition and CC BY-SA notice with the music, including the credits
+opened from the sign. Keep sound off until the visitor chooses it.
+Check both pages after changes to the shared player.
+
 ## What you may change freely, and what you may not
 
 - **Yours to change:** everything in `src/`, `place.json`, `test/`,
@@ -143,6 +149,8 @@ npm run check            # build, and check the script parses
 npm run test:page        # the page as published, by keyboard, mouse and touch, alone
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:presence    # two browsers and the real server: seeing each other, chat
+node test/music.cjs      # the built town, spatial audio and the credits
+node test/audition.cjs   # the standalone music room
 npm run test:portal      # this site's side of its portals
 ```
 
