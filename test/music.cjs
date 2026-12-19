@@ -50,8 +50,44 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     });
     await page.waitForFunction(()=>window.peak()>.005);
     assert.ok(await page.evaluate(()=>__dbg.marketMusic.channels.every(c=>c.gain.value>.6)));
+    const outdoors=await page.evaluate(async()=>{
+      const roof=__dbg.marketMusic.rooftops;
+      const market=roof.exposure;
+      // Check the actual room and bridge footprints at several heights.
+      const at=(x,y,z)=>{
+        roof.listen({x,y:y+1.68,z},0);
+        return roof.exposure;
+      };
+      const levels={market,under:at(13.5,0,-24),bridge:at(13.5,3,-24),
+        guild:at(18,3,-16),landing:at(-5,4,-30),gallery:at(0,9,-19.35)};
+      roof.listen(__dbg.camera.position,__dbg.camera.rotation.y);
+
+      // Render each effect on its own, without waiting for a random call
+      // or letting an audible lute conceal a silent wind or bird.
+      for(const effect of ['wind','gull']) {
+        const c=new OfflineAudioContext(2,32000,32000);
+        const sky=new roof.constructor(c,c.destination,c.createGain());
+        sky.listen({x:0,y:10.68,z:-19.35},Math.PI);
+        if(effect==='wind')sky.tick();
+        else sky.cry(.1,1,730,true,1);
+        const audio=await c.startRendering();
+        let energy=0;
+        for(let i=0;i<2;i++)for(const s of audio.getChannelData(i))energy+=s*s;
+        levels[effect]=Math.sqrt(energy/(2*audio.length));
+      }
+      return levels;
+    });
+    console.log('Outdoor exposure and isolated RMS',outdoors);
+    assert.ok(outdoors.under<outdoors.market && outdoors.market<outdoors.bridge);
+    assert.ok(outdoors.guild<outdoors.market && outdoors.bridge<outdoors.landing);
+    // Street level matches the original first landing. Each flight adds equal gain.
+    assert.ok(Math.abs(outdoors.market-.38116)<.0001);
+    assert.ok(Math.abs(outdoors.landing-(outdoors.market+outdoors.gallery)/2)<.0001);
+    assert.equal(outdoors.gallery,1);
+    for(const rms of [outdoors.wind,outdoors.gull])assert.ok(rms>.001 && rms<.025);
     await page.evaluate(()=>__dbg.view({place:5}));
-    await page.waitForFunction(()=>__dbg.marketMusic.channels.every(c=>c.gain.value<.13));
+    await page.waitForFunction(()=>__dbg.marketMusic.channels.every(c=>c.gain.value<.13)
+      && __dbg.marketMusic.rooftops.level.gain.value>.95);
     await page.evaluate(()=>__dbg.view({walk:[3,10.38],yaw:313,pitch:-20}));
     await page.screenshot({path:s.shots+'/music-phone.jpg'});
     await page.touchscreen.tap(188,360);
@@ -70,14 +106,14 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     const tools=await page.locator('#tools').boundingBox();
     assert.ok(tools.x>=0 && tools.x+tools.width<=320);
     await button.tap();
-    await page.waitForFunction(()=>!__dbg.marketMusic.playing && window.peak()<.0001);
+    await page.waitForFunction(()=>!__dbg.marketMusic.playing && !__dbg.marketMusic.rooftops && window.peak()<.0001);
     assert.equal(await button.textContent(),'Sound off');
     await page.mouse.move(160,320);
     assert.equal(await cursor(),'pointer');
     await page.evaluate(()=>__dbg.view({place:5}));
     assert.notEqual(await cursor(),'pointer');
     await button.tap();
-    await page.waitForFunction(()=>__dbg.marketMusic.playing && window.peak()>.005);
+    await page.waitForFunction(()=>__dbg.marketMusic.playing && __dbg.marketMusic.rooftops && window.peak()>.005);
     assert.equal(await page.locator('#musicInfo').count(),0);
     await page.locator('#view').focus();
     await page.keyboard.press('m');

@@ -108,6 +108,10 @@ Follow the hands up to the public entrance three metres higher.
   at the landing. The outdoor gallery is nine metres above the street.
   Look between the roofs of the shops towards South Gate. Spires
   beyond the walls suggest the rest of the city.
+  At the rail, gusts of wind and the occasional gull should be about
+  as loud as the music drifting up from the stalls. Both fade with
+  every step back down. Each flight accounts for half the change in
+  volume, leaving the wind and gulls audible beneath the lutes in the square.
 
 ### Four open doors
 

@@ -138,6 +138,11 @@ pub doorway and the clock gallery. Click or tap the sign beside the players,
 or press **M** while walking, to read the music credits. The browser
 synthesises the performance locally.
 
+Climb the gallery stairs to hear the wind pick up and gulls calling
+above the roofs. Try stepping inside the guild from Guild Court to
+hear how the walls soften both sounds. They share the Sound button
+with the lutes and need no audio downloads.
+
 The standalone `audition/index.html` lets you compare the mixed consort
 and four lutes. Both the audition and the town use the score, instruments
 and player in `audition/`. After building, check them with

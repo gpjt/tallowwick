@@ -1,5 +1,5 @@
-// Four independent mono emitters. All sound, including the early reflections,
-// goes through the player's gain, masonry filter and camera-relative pan.
+// Four independent mono emitters. Each lute's direct sound and reflections
+// go through that player's gain, masonry filter and camera-relative pan.
 class MarketMusic extends Player {
   constructor() {
     super();
@@ -107,6 +107,21 @@ class MarketMusic extends Player {
       sound.title='Audio unavailable. Check your browser’s sound settings.';
     }
   }
+  // Use one context, one scheduler and one sound switch for the whole town.
+  start() {
+    this.rooftops=new RooftopSounds(this.ctx,this.master,this.send);
+    this.rooftops.listen(camera.position,camera.rotation.y);
+    super.start();
+  }
+  schedule() {
+    super.schedule();
+    this.rooftops?.tick();
+  }
+  retire() {
+    this.rooftops.stop();
+    this.rooftops=null;
+    super.retire();
+  }
   connectVoice(gain,stage,i) {
     const filter=this.ctx.createBiquadFilter();
     filter.type='lowpass'; filter.Q.value=-3;
@@ -149,6 +164,7 @@ class MarketMusic extends Player {
     if(!this.enabled || !this.ctx)return;
     const now=this.ctx.currentTime;
     if(now-this.lastMix<.03)return;
+    this.rooftops?.listen(ear,camera.rotation.y);
     this.channels.forEach((c,i)=>{
       const mix=this.acoustics(this.players[i].source,ear,camera.rotation.y);
       this.mix[i]=mix.gain;

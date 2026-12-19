@@ -52,6 +52,13 @@ linked edition and CC BY-SA notice with the music, including the credits
 opened from the sign. Keep sound off until the visitor chooses it.
 Check both pages after changes to the shared player.
 
+The town adds wind and occasional gull calls in `src/83-rooftops.js`.
+Keep the gallery level about as loud as the distant lutes. The owner
+chose the former first landing level for the square (gain 0.38116)
+and halfway to full gain for the landing at four metres.
+They use the music player's audio context,
+timer and mute control. Check their levels and shelter in `test/music.cjs`.
+
 ## What you may change freely, and what you may not
 
 - **Yours to change:** everything in `src/`, `place.json`, `test/`,
