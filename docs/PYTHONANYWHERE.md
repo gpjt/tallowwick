@@ -1,10 +1,12 @@
-# Putting the site on PythonAnywhere
+# Archived PythonAnywhere proof of concept
+
+The trial is complete. We no longer track, update or monitor this
+instance. The notes below record the procedure we tried in December
+2026. For the maintained site, use [the deployment guide](DEPLOY.md).
 
 [PythonAnywhere](https://www.pythonanywhere.com/) can run this site from
 an account there, at `https://<your username>.pythonanywhere.com`, with
-no machine of your own, no DNS and no certificate to arrange. This is
-the simplest way to get the site in front of friends. `docs/DEPLOY.md`
-is the other way: a machine of your own.
+no machine of your own, no DNS and no certificate to arrange.
 
 It uses PythonAnywhere's support for sites that listen on a socket,
 which is described in their help pages as being for "ASGI" sites and is

@@ -45,6 +45,8 @@ Each linking site supplies its own picture of the destination. Our
 view of the Interstice is `src/interstice.webp`, embedded by `build.mjs`.
 See `docs/DESIGN.md` for the camera settings. The optional portal music
 in `assets/` is CC0 and separate from the music performed in the square.
+Keep the score and renderer in `assets/a-penny-short.cjs` with the MP3.
+See `assets/README.md` for how to reproduce it.
 
 The market quartet plays the four-lute arrangement. The town build reads
 `score.js`, `instruments.js` and `player.js` from `audition/`. Keep the
@@ -245,12 +247,13 @@ fails after you renamed something in the page, look there first.
 
 ## Helping the owner put the site on the web
 
-There are two guides: `docs/PYTHONANYWHERE.md` (an account on
-PythonAnywhere; suggest this first) and `docs/DEPLOY.md` (a machine of
-their own). Read the whole of the one they choose before starting.
+The maintained deployment is `tallowwick.gpjt.dev`. Read
+`docs/DEPLOY.md` before starting. PythonAnywhere was a throwaway proof
+of concept. Keep `docs/PYTHONANYWHERE.md` as a record of the trial.
+Exclude that instance from updates, monitoring and release checks.
 
 - **You will usually not be on the machine.** The commands run in the
-  owner's PythonAnywhere console or on their server, typed by them.
+  owner's shell on their server, typed by them.
   Give one step at a time, each command in a command block, say what
   it should print, and wait for them to tell you what happened.
 - **Follow the guide; do not improvise a different way.** The steps

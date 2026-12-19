@@ -95,15 +95,13 @@ can take their own screenshot from there and use the optional
 
 ## Putting it on the internet
 
-Both deployment guides cover Google sign-in so that you choose who may
-join in.
+Follow [the deployment guide](docs/DEPLOY.md) for the maintained site
+at [tallowwick.gpjt.dev](https://tallowwick.gpjt.dev/). It covers
+systemd, nginx and Google sign-in. Production uses port 8769 and the
+development server uses 8780.
 
-- `docs/PYTHONANYWHERE.md`: an account on PythonAnywhere, at
-  `https://<your username>.pythonanywhere.com`. No machine, DNS or
-  certificate to arrange. Start here.
-- `docs/DEPLOY.md` covers the systemd and nginx files for
-  `tallowwick.gpjt.dev`. They use port 8769. The development server
-  still uses 8780.
+The [PythonAnywhere trial](docs/PYTHONANYWHERE.md) was a one-off
+proof of concept. That instance receives no updates or monitoring.
 
 ## What is here
 
@@ -112,8 +110,8 @@ join in.
 - `place.json` what the server is told about the place.
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
-- `deploy/`, `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` running it for
-  real.
+- `deploy/` and `docs/DEPLOY.md` for running the production site.
+- `assets/` the portal music, its score and the renderer.
 - `docs/DESIGN.md` what the place is.
 - `AGENTS.md` instructions for a coding agent; `CLAUDE.md` only points
   to it.
