@@ -1,0 +1,13 @@
+{
+  "w": 900, "h": 680, "noStatic": true,
+  "cfg": {"manual":true, "server":null},
+  "eval": [
+    {"js":"__dbg.loaded()", "expect":false}
+  ],
+  "shots": [
+    {"walk":[5.75,0], "yaw":270, "pitch":2, "ui":0, "out":"shots/door-without.png"}
+  ],
+  "after": [
+    {"js":"(__dbg.view({walk:[9.5,0], yaw:270}), new URLSearchParams(new URL(__dbg.portalTaken).hash.slice(1)).get('arrive'))", "expect":"tallowwick-door"}
+  ]
+}

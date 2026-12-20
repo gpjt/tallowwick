@@ -19,6 +19,34 @@ const PORTALS = [
   { key: 'interstice', label: 'the Interstice', title: 'The Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'tallowwick-door', back: 'Interstice door' },
 ];
 const PORTAL_AT = { x: YARD, z: 0, w: 1.8, h: 2.4 };       // the doorway: in the east wall, this wide and this high
+let portalPicture; // Only the screenshot tools wait for the engraving.
+
+// Until the engraving arrives, show the armillary from the pediment in a lit arch.
+// If the picture never arrives, this is still a working door.
+function portalArch() {
+  return paintedMap(192,256,(ctx,w,h) => {
+    ctx.fillStyle = '#292142';
+    ctx.fillRect(0,0,w,h);
+    ctx.translate(w/2,0);
+    const sky = ctx.createLinearGradient(0,40,0,222);
+    sky.addColorStop(0,'#493477');
+    sky.addColorStop(.6,'#ac78a3');
+    sky.addColorStop(1,'#ffecad');
+    ctx.fillStyle = sky;
+    ctx.strokeStyle = '#ffdb82';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0,99,84,PI,2*PI);
+    ctx.lineTo(84,h); ctx.lineTo(-84,h); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    for (const [a,b,tilt] of [[44,44,0],[44,23,.58],[56,12,-.36]]) {
+      ctx.beginPath(); ctx.ellipse(0,99,a,b,tilt,0,2*PI); ctx.stroke();
+    }
+    ctx.fillStyle = '#fff4bd';
+    ctx.beginPath(); ctx.arc(0,99,15,0,2*PI); ctx.fill();
+    for (let i=0;i<5;i++) ctx.fillRect(-40-10*i,208+2*i*i,80+20*i,2+i);
+  });
+}
 
 function buildPortal() {
   const { x, z, w, h } = PORTAL_AT;
@@ -30,15 +58,17 @@ function buildPortal() {
   const gate = group(scene,x,0,z);
   gate.rotation.y = -PI / 2;
   // The ink drawing looks through the arch above the Tallowwick threshold.
-  const image = $('intersticeView');
-  const map = new THREE.Texture(image);
-  map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 4;
-  if (image.complete) map.needsUpdate = true;
-  else image.addEventListener('load', () => { map.needsUpdate = true; }, { once: true });
-  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(w+.02,h+.02),new THREE.MeshBasicMaterial({map}));
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(w+.02,h+.02),new THREE.MeshBasicMaterial({map:portalArch()}));
   sheet.position.set(0,h/2,-.3);
   gate.add(sheet);
+  const address = wwwadStatic('pictures','interstice.webp');
+  portalPicture = new THREE.TextureLoader().loadAsync(address).then(map => {
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 4;
+    sheet.material.map.dispose();
+    sheet.material.map = map;
+    return true;
+  }, () => false);
 
   const gold = 0xffc653, ink = 0x292142, violet = 0x553771;
   box(gate,COLOUR.frame,0,2.95,.09,2.14,1.12,1.09);

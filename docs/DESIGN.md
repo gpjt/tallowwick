@@ -166,7 +166,9 @@ The engraving in the door is a screenshot taken on 18 December 2026
 from the live Interstice at `tallowwick-door`. To retake it, hide the
 controls and use a 720 × 960 viewport, yaw 8°, pitch 13° and a vertical
 field of view of 90°. This frames the stairs and globe inside an arch.
-Save the result as a 384 × 512 WebP in `src/interstice.webp`.
+Save the result as a 384 × 512 WebP in `static/pictures/interstice.webp`.
+While it loads, a second armillary floats above steps in a violet
+arch. The way through stays open even if the picture never arrives.
 
 | Place | View | In the menu |
 |---|---|---|
@@ -201,8 +203,8 @@ Save the result as a 384 × 512 WebP in `src/interstice.webp`.
 - Each interior has a timber floor, furniture shadows and four local
   light sources. The hearth light flickers with the flames. The rooms
   share a shader and the exterior wood and plaster textures.
-- The build embeds the 48 kB portal picture in the HTML, so the view
-  is available even when the Interstice is unreachable. Three.js is
+- Tallowwick serves the 48 kB portal picture separately from its HTML.
+  The view is available even when the Interstice is unreachable. Three.js is
   a separate download. Generated textures, geometry and the shadow
   map still cost time and memory on the device.
 

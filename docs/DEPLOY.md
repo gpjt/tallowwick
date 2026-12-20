@@ -32,10 +32,13 @@ remain untested by the template authors.
 | Settings | `/etc/wwwad/tallowwick.env` |
 | Who may join in | `/etc/wwwad/allowed.txt` |
 | nginx | `/etc/nginx/wwwad/tallowwick.conf`, from `deploy/nginx.conf` |
+| Public pictures | `/opt/tallowwick/static/pictures/` served by nginx at `/static/pictures/` |
 
 One wwwad-core process serves the page, the WebSocket and sign-in.
 The version is pinned in `package.json`. The development preview uses
-port 8780 independently of this installation.
+port 8780 and serves pictures itself. Keep every folder listed in
+`place.json` under `static` public and readable by nginx. Keep the
+music source in `assets/` outside those folders.
 
 ## Setting up a new machine
 
@@ -128,6 +131,7 @@ itself says.
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
    echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
+   echo "WWWAD_SERVE_STATIC=no" | sudo tee -a $F > /dev/null
    unset CID CSECRET
    ```
 
@@ -159,7 +163,8 @@ itself says.
    ```
 
    The log should say `listening on http://127.0.0.1:8769/` and should
-   not carry a warning that no sign-in is set up.
+   not carry a warning that no sign-in is set up. Expect a line saying
+   this server leaves `/static/pictures/` to nginx. Step 5 installs the rule.
 
 5. **Install the site’s nginx configuration.** Test the configuration
    before reloading nginx.
@@ -203,13 +208,26 @@ curl -s -o /dev/null -D - https://tallowwick.gpjt.dev/auth/google/login | grep -
 The first should answer `200` with `text/html`. The second should name
 `accounts.google.com`, with your site's address in `redirect_uri`.
 
+On the server, check the picture directly and through the public site.
+
+```
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8769/static/pictures/interstice.webp
+sudo -u wwwad -H bash -c 'cd /opt/tallowwick && node node_modules/wwwad-core/scripts/static.cjs check https://tallowwick.gpjt.dev'
+```
+
+Expect `404` on port 8769 because nginx serves the pictures. The public
+check should report `ok`, `image/webp`, identical bytes and a `304` on
+the second request.
+
 Then in a browser:
 
 1. The page loads and you are walking in Market lane.
 2. "Sign in with Google", then "Join in": choose a name and a colour.
 3. Open the site in a second browser, or on a phone, and see yourself;
    say something.
-4. Walk into the portal, and press Back to return.
+4. Look for an engraving of stairs in the Interstice doorway behind the
+   fruit stall. If the violet arch stays there, check the picture above.
+   Walk through and press Back to return.
 5. On a phone: walk, look, and open the chat.
 
 If signing in fails, `docs/SIGN-IN-SETUP.md` has a section on what goes
@@ -221,8 +239,11 @@ sudo journalctl -u tallowwick -n 50
 
 ## Updating
 
+**First update from the embedded picture?** Follow
+[Moving the picture to nginx](#moving-the-picture-to-nginx) first.
+
 ```
-sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull --ff-only && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev" &&
 sudo systemctl restart tallowwick
 ```
 
@@ -231,12 +252,66 @@ environment with it; that is why `uv sync` runs every time, and why the
 service is restarted. A restart drops everyone for a few seconds; pages
 reconnect by themselves.
 
+After a few seconds, check the log and repeat [Checking it](#checking-it).
+
+```
+sudo journalctl -u tallowwick -n 20 --no-pager
+```
+
 When only the page has changed (`package.json` and `place.json`
 untouched), this is enough, with no restart:
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull && npm run build"
+sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull --ff-only && npm run build"
 ```
+
+Replacing a picture at the same path only needs a pull.
+
+### Moving the picture to nginx
+
+On the existing installation with HTTPS handled upstream, let nginx
+serve the WebP while the old page still has its embedded copy. If the
+installed nginx file has local changes, merge the new location into it
+instead of replacing it. Keep any local TLS settings.
+
+```
+sudo -u wwwad -H git -C /opt/tallowwick pull --ff-only &&
+sudo cp /opt/tallowwick/deploy/nginx.conf /etc/nginx/wwwad/tallowwick.conf &&
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Check nginx directly before changing the server settings.
+
+```
+curl -fsS -o /dev/null -D - -H 'Host: tallowwick.gpjt.dev' http://127.0.0.1/static/pictures/interstice.webp | grep -iE '^HTTP|^content-type|^accept-ranges'
+```
+
+Expect `200`, `image/webp` and `Accept-Ranges: bytes`. A 403 usually
+means nginx cannot read the picture or traverse a parent folder.
+Only after that check passes, edit the existing settings.
+
+```
+sudoedit /etc/wwwad/tallowwick.env
+```
+
+Set this once, leaving the other settings in place.
+
+```
+WWWAD_SERVE_STATIC=no
+```
+
+Now run the full [update](#updating) above, including the dependency
+install and restart. For future changes to the folders in `place.json`,
+compare the nginx configuration with the blocks generated on the host.
+
+```
+sudo -u wwwad -H bash -c 'cd /opt/tallowwick && node node_modules/wwwad-core/scripts/static.cjs nginx'
+```
+
+To switch back to the site's own file server, remove
+`WWWAD_SERVE_STATIC=no`, restart Tallowwick and check that port 8769
+returns 200 for the picture before removing the nginx location and
+reloading nginx. See `node_modules/wwwad-core/docs/STATIC.md`.
 
 ## Bots
 

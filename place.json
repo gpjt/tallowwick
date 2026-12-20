@@ -1,5 +1,8 @@
 {
   "name": "Tallowwick",
+  "static": [
+    {"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"}
+  ],
   "bounds": {"min": [-36, -5, -36], "max": [36, 32, 36]},
   "max_speed": 5.6,
   "arrivals": [

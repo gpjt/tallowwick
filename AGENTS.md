@@ -42,8 +42,14 @@ outgoing link asks for `tallowwick-door`. Keep “Interstice door”
 the square. It is intentionally absent from the Places menu.
 
 Each linking site supplies its own picture of the destination. Our
-view of the Interstice is `src/interstice.webp`, embedded by `build.mjs`.
-See `docs/DESIGN.md` for the camera settings. The optional portal music
+view of the Interstice is `static/pictures/interstice.webp`. See
+`docs/DESIGN.md` for the camera settings. Keep the door usable with
+no picture. Only the screenshot tools wait for `__dbg.loaded()`.
+
+Everything in a folder listed under `static` in `place.json` is public.
+Use `wwwadStatic` to get file addresses. Keep `deploy/nginx.conf` in
+sync with those folders and test the preview with the check in README.
+Keep `assets/` and `audition/` out of the list. The optional portal music
 in `assets/` is CC0 and separate from the music performed in the square.
 Keep the score and renderer in `assets/a-penny-short.cjs` with the MP3.
 See `assets/README.md` for how to reproduce it.
@@ -63,7 +69,7 @@ timer and mute control. Check their levels and shelter in `test/music.cjs`.
 
 ## What you may change freely, and what you may not
 
-- **Yours to change:** everything in `src/`, `place.json`, `test/`,
+- **Yours to change:** everything in `src/`, `static/`, `place.json`, `test/`,
   `deploy/`, `docs/` and the files at the top.
 - **Not yours to change:** anything under `node_modules/`. The page
   code for presence and chat (`wwwad-core`) and for walking
@@ -157,6 +163,7 @@ One part at a time:
 npm run check            # build, and check the script parses
 npm run test:page        # the page as published, by keyboard, mouse and touch, alone
 npm run test:walk        # the walking routes in test/walk.json
+npm run test:pictures    # the Interstice door with and without its picture
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 node test/music.cjs      # the built town, spatial audio and the credits
 node test/audition.cjs   # the standalone music room
@@ -192,8 +199,9 @@ A line at the top gives `x, y, z yaw degrees`.
 ## How the code is laid out
 
 `build.mjs` joins the shared code and `src/*.js`, in name order, into
-`src/page.html`, and writes `dist/index.html`: the whole site in one
-file. There is no bundler. The files share one scope, so a later file
+`src/page.html`, and writes `dist/index.html`. It includes the static
+file addresses from `place.json`. The files themselves stay in `static/`.
+There is no bundler. The scripts share one scope, so a later file
 uses what an earlier one defines.
 
 - `src/page.html` the page: its elements, its styles, the log shown on

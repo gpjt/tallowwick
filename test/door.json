@@ -1,0 +1,11 @@
+{
+  "w": 900, "h": 680,
+  "cfg": {"manual":true, "server":null},
+  "eval": [
+    {"js":"__dbg.loaded()", "expect":true}
+  ],
+  "shots": [
+    {"walk":[5.75,0], "yaw":270, "pitch":2, "ui":0, "out":"shots/door.png"},
+    {"walk":[7.85,-0.2], "yaw":266, "pitch":-10, "ui":0, "out":"shots/door-close.png"}
+  ]
+}

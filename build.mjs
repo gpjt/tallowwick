@@ -1,4 +1,4 @@
-// Make the page: one HTML file, dist/index.html, which is the whole site.
+// Make the page. Pictures stay in static/ and are served separately.
 //
 // Into src/page.html, where it says /*__CODE__*/, go: wwwad-core's page code (the protocol client, the chat box, the
 // visitors code, portal links), the walking library from wwwad-walk, and then this site's own src/*.js in name order.
@@ -6,6 +6,7 @@
 // later file can use what an earlier one defines. The numbers at the front of their names set the order.
 import fs from 'node:fs';
 import path from 'node:path';
+import staticFiles from 'wwwad-core/scripts/static.cjs';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const parts = fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).sort();
 const shared = (...f) => fs.readFileSync(path.join(root, 'node_modules', ...f), 'utf8');
@@ -13,10 +14,9 @@ const client = [['wwwad-core', 'client', 'wwwad.js'], ['wwwad-core', 'client', '
 // The audition and the square use exactly the same score, synthesis and clock.
 const concert = ['score','instruments','player'].map(name =>
   fs.readFileSync(path.join(root, 'audition', name+'.js'), 'utf8')).join('\n');
-const code = client + '\n' + concert + '\n' + parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8')).join('\n');
-// The portal is part of the one-page build, even when the other site is offline.
-const engraving = fs.readFileSync(path.join(root, 'src', 'interstice.webp'), 'base64');
-const page = fs.readFileSync(path.join(root, 'src', 'page.html'), 'utf8').replace('__INTERSTICE__', engraving);
+const addresses = staticFiles.source(path.join(root, 'place.json'));
+const code = [client, addresses, concert, ...parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8'))].join('\n');
+const page = fs.readFileSync(path.join(root, 'src', 'page.html'), 'utf8');
 if (!page.includes('/*__CODE__*/')) throw new Error('src/page.html has lost its /*__CODE__*/ placeholder');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'app.mjs'), code);                 // the script by itself, for `node --check`

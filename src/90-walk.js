@@ -92,6 +92,7 @@ async function main() {
 // Never set on the published page.
 function installDebug() {
   window.__dbg = {
+    loaded: () => portalPicture,
     // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';

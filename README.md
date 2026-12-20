@@ -87,6 +87,15 @@ Walk through the door behind the fruit stall to reach
 [the Interstice](https://interstice.gpjt.dev/#arrive=tallowwick-door)
 at `tallowwick-door`. The destination is set in `src/60-portal.js`.
 
+The engraving is served from `static/pictures/interstice.webp` on
+Tallowwick itself. A gold armillary in a violet arch marks the way
+until the picture loads. The door works even if the picture never
+arrives. To check the file with the preview running, use
+
+```
+node node_modules/wwwad-core/scripts/static.cjs check http://localhost:8780
+```
+
 For the journey back, use
 [Interstice door](https://tallowwick.gpjt.dev/#arrive=interstice-door)
 (`interstice-door`). Visitors arrive facing the square. Linking sites
@@ -107,11 +116,12 @@ proof of concept. That instance receives no updates or monitoring.
 
 - `src/` the site: `page.html` and the script, in parts that
   `build.mjs` joins into one page, `dist/index.html`.
+- `static/pictures/` public pictures served beside the page.
 - `place.json` what the server is told about the place.
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
 - `deploy/` and `docs/DEPLOY.md` for running the production site.
-- `assets/` the portal music, its score and the renderer.
+- `assets/` the portal music for linking sites, its score and the renderer.
 - `docs/DESIGN.md` what the place is.
 - `AGENTS.md` instructions for a coding agent; `CLAUDE.md` only points
   to it.
