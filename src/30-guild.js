@@ -1,4 +1,4 @@
-// The same manicule turns up on two notices and on the guild's coat
+// The same manicule turns up on the directions and on the guild's coat
 // of arms. Paint it with polygons so it doesn't depend on a symbol font.
 function pointingHand(parent,x,y,z,size,ink) {
   const g=group(parent,x,y,z);

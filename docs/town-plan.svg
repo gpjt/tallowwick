@@ -166,7 +166,6 @@
   <!-- Special entrances on the market frontage, including a very small guild door. -->
   <path fill="#44263b" d="M302 242h15v11h-15zM381 242h16v11h-16zM461 244h10v10h-10z"/>
   <path d="M445 191V251" stroke="#48213a" stroke-width="4"/>
-  <path d="M427 256H460M454 251L460 256 454 261" fill="none" stroke="#962335" stroke-width="3"/>
   <path d="M506 340H536V387H506Z" fill="#885057" stroke="#49283d" stroke-width="2"/>
   <path d="M510 342V384M516 342V384M522 342V384M528 342V384" stroke="#c77c61" stroke-width="2"/>
   <path d="M505 361V389" stroke="#382141" stroke-width="12"/>
@@ -244,16 +243,16 @@
     <path fill="#285863" stroke="#643646" stroke-width="2" d="M230 125H242V156H230ZM272 125H282V156H272Z"/>
     <path fill="#44223c" d="M181 186V163A10 10 0 0 1 201 163V186Z"/>
     <path d="M4 187H310" stroke="#793943" stroke-width="3"/>
-    <rect x="80" y="165" width="65" height="17" rx="2" fill="#fff5da" stroke="#633248" stroke-width="2"/>
-    <path d="M88 173H136M130 168L136 173L130 178" stroke="#942842" fill="none" stroke-width="2"/>
-    <path d="M112 182L85 200" stroke="#914132" stroke-width="1.4"/>
+    <rect x="68" y="165" width="65" height="17" rx="2" fill="#fff5da" stroke="#633248" stroke-width="2"/>
+    <path d="M74 171H127M80 176H121" stroke="#942842" fill="none" stroke-width="2"/>
+    <path d="M100 182L85 200" stroke="#914132" stroke-width="1.4"/>
     <rect x="172" y="127" width="38" height="17" fill="#fff5da" stroke="#633248"/>
     <path d="M178 135H205M199 130L205 135L199 140" stroke="#942842" fill="none" stroke-width="2"/>
   </g>
-  <text x="1" y="286" font-style="italic" font-size="21">“No affiliation with next door →”</text>
-  <text class="key" y="315">The guild’s tiny door is just beyond</text>
-  <text class="key" y="335">the arrow. Its notice sends applicants</text>
-  <text class="key" y="355">round the back, up the Guild Steps.</text>
+  <text x="1" y="286" font-style="italic" font-size="21">“No affiliation with next door”</text>
+  <text class="key" y="315">The pub means Mildred’s, across the wynd.</text>
+  <text class="key" y="335">The hand above the guild’s tiny door</text>
+  <text class="key" y="355">sends applicants up the Guild Steps.</text>
   <path d="M0 376H318" stroke="#bf9065"/>
   <text class="caps" y="402">TWO WALKS FROM THE SQUARE</text>
   <path d="M2 437H44" class="walk" stroke="#08616b" stroke-dasharray="7 7"/>

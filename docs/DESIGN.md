@@ -9,6 +9,8 @@ questionable angles. The municipal clock is unnecessarily complicated.
 The touchstones for the humour are the early Ankh-Morpork novels and a
 little Monkey Island.
 
+See [Milestones](MILESTONES.md) for what we'd like to try next.
+
 ## Agreed visual direction
 
 Picture a gently curving street strung with purple and yellow bunting.
@@ -53,7 +55,7 @@ their bearings above the jumble of roofs.
   with a very small door and a notice directing applicants elsewhere.
 - **The Alchemist's Arms** shares a wall with the Guild of Licensed
   Intermediaries. The pub's “No affiliation with next door” notice refers
-  to the guild. Mildred's shop is across a passage from the pub.
+  to Mildred's Practical Alchemy across the passage.
 - **Mildred's Practical Alchemy** leans alarmingly. It has replacement
   windows, an assortment of luminous liquids and a reassuring sign
   reading “Under New Management (Again)”.
@@ -82,9 +84,9 @@ connections. Follow the enamel street signs for the actual turns.
 ### The two notices
 
 Face north from the market. From left to right, the view takes in
-Mildred’s, the opening of Clock Wynd, the pub and the guild. The
-painted hand beside “No affiliation with next door” points to a tiny
-red door. The notice above it directs applicants to the Guild Steps.
+Mildred’s, the opening of Clock Wynd, the pub and the guild. Beneath
+its window, the pub disclaims any connection with Mildred’s. Above
+the guild’s tiny red door, a painted hand points to the Guild Steps.
 Follow the hands up to the public entrance three metres higher.
 
 ### Finding your way

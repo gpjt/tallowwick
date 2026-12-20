@@ -30,7 +30,8 @@ match, whatever name the visitor chooses.
 
 The Alchemist's Arms shares a wall with the Guild of Licensed
 Intermediaries in the full town. The pub's “No affiliation with next
-door” notice refers to the guild. Keep Mildred's across the passage.
+door” notice refers to Mildred's across the passage. Keep the notice
+centred beneath the pub window without a pointing hand.
 See the layout in `docs/town-plan.svg` and `docs/DESIGN.md`.
 
 The pub, Mildred's, the guild office and the clock workshop are open.

@@ -114,16 +114,13 @@ function shop(parent,w,alchemy) {
 
   if(alchemy) shopWindow(parent,-1.01);
   else pubWindow(parent);
-  const note=group(parent,alchemy?-.8:2.08,.49,.5);
+  const note=group(parent,alchemy?-.8:1.05,.49,.5);
   note.rotation.z=alchemy?-.06:.025;
   const width=alchemy?2.26:2.84;
   timber(note,heart,0,0,0,width,.43,.06);
   box(note,0xffe6a1,0,0,.034,width-.08,.36,.025);
   if(alchemy) label(note,'Under New Management (Again)',0,.01,.054,2.1,.19,0x491629);
-  else {
-    label(note,'No affiliation with next door',-.23,.01,.054,2.16,.22,0x491629);
-    pointingHand(note,1.08,0,.054,.43,0x851332);
-  }
+  else label(note,'No affiliation with next door',0,.01,.054,2.56,.23,0x491629);
   hangingSign(parent,side*3.06,alchemy);
 }
 
@@ -156,8 +153,7 @@ function hangingSign(parent,x,alchemy) {
   }
 }
 
-// Honey-coloured leaded lights. The disclaimer below this window refers
-// to the guild on the pub's right when viewed from Market Square.
+// Honey-coloured leaded lights above the disclaimer about Mildred's.
 function pubWindow(parent) {
   const g=group(parent,1.05,.48,.12);
   timber(g,oak,0,.81,.035,3.21,1.86,.24);
