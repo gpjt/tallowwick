@@ -160,14 +160,14 @@ function buildLutenists(players) {
       oval(right,skin,.024+q,-.028,-.016,.013,.035,.018).rotation.z=.52;
       oval(right,skin,.04+q,-.049,-.031,.011,.014,.017);
     }
-    let position=.41;
-    function pose(t,age,midi) {
+    const fret=midi=>.42-.013*((midi+2*i)%8-3.5);
+    function pose(t,age,midi,previous=midi) {
       const beat=Math.sin(t*2.9+.68*i);
       const strike=age<.29 ? Math.sin(age*20)*Math.exp(-age*10) : 0;
       const active=age<1.6;
       head.rotation.set(.136+.051*beat+(active ? .12 : 0),.24+.17*Math.sin(t*.73+i),.066*beat);
       eyes.scale.y=clamp(Math.abs((t+i*1.7)%4.8-2.4)*12,.07,1);
-      position+=(.42-.013*((midi+2*i)%8-3.5)-position)*.34;
+      const position=THREE.MathUtils.lerp(fret(previous),fret(midi),1-Math.exp(-25*age));
       left.position.set(position,0,0);
       fretting(point(position-.045,-.061,-.092));
       const y=.046+.008*beat-.072*strike;

@@ -51,6 +51,8 @@ their bearings above the jumble of roofs.
   stall, with a hopeful hat for coins. Follow each part by walking
   along the rug. The open pub door lets the music through, while
   masonry muffles it. It should just carry to the clock gallery.
+  The musicians play to town time even with the sound off. Visitors
+  arriving together can compare what they hear from different seats.
 - **The Guild of Licensed Intermediaries** has an imposing headquarters
   with a very small door and a notice directing applicants elsewhere.
 - **The Alchemist's Arms** shares a wall with the Guild of Licensed
@@ -93,7 +95,7 @@ Follow the hands up to the public entrance three metres higher.
 
 - **Arrival.** Start at the bend in Market Lane, with the flower cart
   on the left. The two gables frame the Municipal Clock. The little
-  brass dial disagrees with the large one. Neither tells real time.
+  brass dial disagrees with the large one. The large one shows UTC.
   The six striped stalls sell fruit, fish, bread, cheese, candles and
   roses. Their prices and guarantees merit a second look.
 - **The dyers’ walk.** Turn west along Crooked Lane and follow the
@@ -114,6 +116,25 @@ Follow the hands up to the public entrance three metres higher.
   as loud as the music drifting up from the stalls. Both fade with
   every step back down. Each flight accounts for half the change in
   volume, leaving the wind and gulls audible beneath the lutes in the square.
+
+### A municipal incident
+
+On the hour the clock attempts to strike. Five wooden
+dignitaries emerge on a toothed ring and bow to the square. After four
+strokes the little dial takes issue with the big one. The procession
+backs up, the hands race and the mechanism jams. Listen for a last,
+unrepentant ting as the figures retreat.
+
+The gallery gets the best view of the mechanism. In the square the
+clatter sends three hens flapping, rattles the shutters and prompts a
+complaint from upstairs at the Arms. A sash opens onto Clock Wynd.
+A boot arcs out, hits the spindle and drops onto the moving ring.
+
+The music loops independently of the clock's hourly cycle. Both
+use seconds since the Unix epoch on the visitor's device. Each browser
+works out the current notes, positions and sounds, even on a late
+arrival. This needs no WWWAD traffic. The hens' extra lap is part of
+the performance. Reactions to visitors are still [under discussion](SHARED-INTERACTIONS.md).
 
 ### Four open doors
 

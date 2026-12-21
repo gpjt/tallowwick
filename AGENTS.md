@@ -17,6 +17,17 @@ The lead agent may use sub-agents at its discretion throughout this
 project. The lead agent retains overall creative direction and
 responsibility for the final result.
 
+See `docs/MILESTONES.md` for the next ideas. The owner has deferred
+the simulation proposal in `docs/SHARED-INTERACTIONS.md`. Discuss it
+before building reactive hens or any service for shared interactions.
+Scheduled events can use the browser's clock independently of WWWAD.
+Use `townTime()` in `src/01-town-time.js` for the quartet, hens and
+municipal clock. The frame loop's elapsed time starts afresh on each
+visit. See README.md for timed previews. The shot tool's `time` field
+freezes town animation at that second for inspection. The large faces
+show UTC. The incident starts on the hour. Keep the throw from the
+upstairs pub window in Clock Wynd aimed at the main spindle.
+
 The owner approved Market lane's balance of timber grain and lightly
 stippled plaster. Use Mildred's shop as the reference when extending
 the town. Check new textures both close up and from across the square.
@@ -168,6 +179,7 @@ npm run test:pictures    # the Interstice door with and without its picture
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 node test/music.cjs      # the built town, spatial audio and the credits
 node test/audition.cjs   # the standalone music room
+npm run shot -- incident.json  # clock procession, square and aftermath
 npm run test:portal      # this site's side of its portals
 ```
 

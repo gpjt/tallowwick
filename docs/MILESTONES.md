@@ -1,7 +1,8 @@
 # What might Tallowwick do next?
 
 The [design notes](DESIGN.md) describe the town as it stands. These are
-ideas to try, in a suggested order. The chickens are next for discussion.
+ideas to try. The [simulation proposal](SHARED-INTERACTIONS.md)
+is parked until we discuss how visitors should affect the same scene.
 
 ## What we learnt from one visit
 
@@ -69,15 +70,11 @@ is a Guild receptionist of impeccable manners and very little help.
 Keep conversational bots in their own repositories. Anyone should be
 able to bring a new character to town without changing the scene.
 
-## 5. A municipal incident
+## 5. A municipal incident · ready for review
 
-Occasionally the clock attempts to strike the hour. The gears wind up,
-bells sound and a mechanical procession emerges. The second face tries
-to correct the first. A dreadful clatter, scattering hens, opening
-shutters and one thrown boot. Calm returns.
-
-Try a shared schedule so two visitors can witness the same incident
-from the gallery and the square. Check what each can see and hear.
+The [clock incident](DESIGN.md#a-municipal-incident) and Four Lutes
+now use town time. Compare the gallery and the square with two people.
+See the [preview links](../README.md#catching-the-clock-in-the-act).
 
 ## 6. The Bleeding Rainbow
 

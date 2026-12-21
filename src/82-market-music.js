@@ -22,7 +22,7 @@ class MarketMusic extends Player {
     }
     this.board=buildLutenists(this.players);
     this.parts=this.players.map((_,i)=>score.attacks.filter(n=>n.voice===i));
-    if(!REDUCED) animated.push((t,dt)=>this.perform(t,dt));
+    if(!REDUCED) animated.push(()=>this.perform(townTime()));
     const sound=$('soundBtn'), credits=$('musicCredits');
     const open=()=>{
       if(document.pointerLockElement)document.exitPointerLock();
@@ -108,18 +108,37 @@ class MarketMusic extends Player {
     }
   }
   // Use one context, one scheduler and one sound switch for the whole town.
+  beatAt(seconds) {
+    return (seconds % (score.length*this.unit))/this.unit;
+  }
   start() {
     this.rooftops=new RooftopSounds(this.ctx,this.master,this.send);
     this.rooftops.listen(camera.position,camera.rotation.y);
-    super.start();
+    this.bells=new ClockSounds(this.ctx,this.master,this.send);
+    this.bells.listen(camera.position,camera.rotation.y);
+    // Join the bar in progress, including the age of any ringing strings.
+    const now=this.ctx.currentTime;
+    this.offset=liveTime()-now;
+    const at=now+.036;
+    this.saved=this.beatAt(at+this.offset);
+    super.start(at);
   }
   schedule() {
+    // Device sleep, a time preview or a correction to the device clock.
+    if(this.playing && Math.abs(liveTime()-this.ctx.currentTime-this.offset)>.18) {
+      this.retire();
+      this.start();
+      return;
+    }
     super.schedule();
     this.rooftops?.tick();
+    this.bells?.tick(this.offset);
   }
   retire() {
     this.rooftops.stop();
     this.rooftops=null;
+    this.bells.stop();
+    this.bells=null;
     super.retire();
   }
   connectVoice(gain,stage,i) {
@@ -146,7 +165,7 @@ class MarketMusic extends Player {
     }
     return through;
   }
-  acoustics(s,{x,y,z},yaw) {
+  acoustics(s,{x,y,z},yaw,reach=6.1) {
     const dx=s.x-x,dz=s.z-z;
     const d=Math.hypot(dx,s.y-y,dz);
     const right=dx*Math.cos(yaw)-dz*Math.sin(yaw);
@@ -154,7 +173,7 @@ class MarketMusic extends Player {
     const r=.34/Math.max(1,d);
     const clear=(this.transmission(s,x,y,z)*2+
       this.transmission(s,x+dz*r,y,z-dx*r)+this.transmission(s,x-dz*r,y,z+dx*r))/4;
-    const gain=clear/(1+(d/6.1)**2)**.84;
+    const gain=clear/(1+(d/reach)**2)**.84;
     const cutoff=(780+clear*clear*14900)/(1+d*.033)/(1+.88*Math.max(0,-front/d||0));
     return {gain,cutoff,pan:.94*right/Math.max(.7,d)};
   }
@@ -165,6 +184,7 @@ class MarketMusic extends Player {
     const now=this.ctx.currentTime;
     if(now-this.lastMix<.03)return;
     this.rooftops?.listen(ear,camera.rotation.y);
+    if(this.bells?.active.size)this.bells.listen(ear,camera.rotation.y);
     this.channels.forEach((c,i)=>{
       const mix=this.acoustics(this.players[i].source,ear,camera.rotation.y);
       this.mix[i]=mix.gain;
@@ -175,10 +195,9 @@ class MarketMusic extends Player {
     });
     this.lastMix=now;
   }
-  perform(t,dt) {
-    // The muted scene still has a visible performance. On first unmute
-    // the listener hears the opening entries, starting with the Taille.
-    const beat=this.visualBeat=this.playing ? this.position : ((this.visualBeat||0)+dt/this.unit)%score.length;
+  perform(t) {
+    // The players keep their places in the score even with sound off.
+    const beat=this.visualBeat=this.beatAt(t);
     this.players.forEach(({pose},i)=>{
       const part=this.parts[i];
       let lo=0,hi=part.length;
@@ -188,7 +207,7 @@ class MarketMusic extends Player {
       }
       const note=part[lo-1];
       const age=note?(beat-note.time)*this.unit:10;
-      pose(t,age,note?.midi ?? part[0].midi);
+      pose(t,age,note?.midi ?? part[0].midi,part[lo-2]?.midi ?? part[0].midi);
     });
   }
 }

@@ -10,8 +10,15 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     page.on('pageerror',e=>errors.push(e.message));
     await serve(page,s);
     await page.addInitScript(()=>{ window.__SITE_TEST__={manual:true,server:null}; });
-    await page.goto(s.origin+'index.html');
+    await page.goto(s.origin+'index.html#arrive=clock-gallery&time=3590');
     await page.waitForFunction(()=>window.__ready);
+    const preview=await page.evaluate(()=>{
+      const {P,marketMusic:m,townTime,incidentTime}=__dbg;
+      m.perform(townTime());
+      return [P.yaw,P.pitch,P.gy,incidentTime(),Math.abs(m.visualBeat-m.beatAt(townTime()))];
+    });
+    assert.equal(preview[0],0);
+    assert.ok(preview[1]>.5 && preview[2]===9 && preview[3]>=3590 && preview[4]<.1);
     const button=page.locator('#soundBtn');
     assert.equal(await button.textContent(),'Sound off');
     assert.ok(await page.evaluate(()=>!__dbg.marketMusic.ctx));
@@ -37,6 +44,14 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     assert.ok(mixes.near[0].pan<-.1 && mixes.near[3].pan>.1);
     await button.tap();
     await page.waitForFunction(()=>__dbg.marketMusic.playing);
+    const synced=()=>page.waitForFunction(()=>{
+      const m=__dbg.marketMusic;
+      return Math.abs(m.position-m.beatAt(__dbg.townTime()))*m.unit<.18;
+    },null,{timeout:5000});
+    await synced();
+    await page.evaluate(()=>location.hash='time=3605.25');
+    await page.waitForFunction(()=>__dbg.incidentTime()<10 && __dbg.marketMusic.bells.active.size>0);
+    await synced();
     assert.equal(await button.textContent(),'Sound on');
     assert.equal(await button.getAttribute('aria-pressed'),'true');
     await page.evaluate(()=>{
@@ -85,6 +100,37 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     assert.ok(Math.abs(outdoors.landing-(outdoors.market+outdoors.gallery)/2)<.0001);
     assert.equal(outdoors.gallery,1);
     for(const rms of [outdoors.wind,outdoors.gull])assert.ok(rms>.001 && rms<.025);
+    const clock=await page.evaluate(async()=>{
+      const Bells=__dbg.marketMusic.bells.constructor;
+      async function render(t,pos,yaw=0) {
+        const c=new OfflineAudioContext(2,12000,32000);
+        const bells=new Bells(c,c.destination,c.createGain());
+        bells.listen(pos,yaw);
+        bells.tick(t);
+        const count=bells.active.size;
+        bells.tick(t);
+        if(bells.active.size!==count)throw Error('Repeated clock cue');
+        const audio=await c.startRendering();
+        return [0,1].map(i=>{
+          let sum=0;
+          for(const s of audio.getChannelData(i))sum+=s*s;
+          return Math.sqrt(sum/audio.length);
+        });
+      }
+      const rail={x:0,y:10.68,z:-19.35}, square={x:0,y:1.68,z:1};
+      return {quiet:await render(3599,rail),fiveMinutes:await render(304.5,rail),bell:await render(3604.5,rail),
+        market:await render(4.5,square),late:await render(5.1,rail),
+        turn:await render(4.5,rail,Math.PI/2),crash:await render(15,rail),
+        boot:await render(17.8,rail),alley:await render(17.8,square)};
+    });
+    console.log('Clock RMS by ear',clock);
+    assert.deepEqual(clock.quiet,[0,0]);
+    assert.deepEqual(clock.fiveMinutes,[0,0]);
+    assert.ok(clock.bell[0]>.03 && clock.bell[0]<.16);
+    assert.ok(clock.market[0]>.01 && clock.market[0]<clock.bell[0]);
+    assert.ok(clock.late[0]>.005 && clock.late[0]<clock.bell[0]);
+    assert.ok(clock.turn[1]>2*clock.turn[0]);
+    assert.ok(clock.crash[0]>.02 && clock.boot[0]>.02 && clock.boot[0]>clock.alley[0]);
     await page.evaluate(()=>__dbg.view({place:5}));
     await page.waitForFunction(()=>__dbg.marketMusic.channels.every(c=>c.gain.value<.13)
       && __dbg.marketMusic.rooftops.level.gain.value>.95);
@@ -108,12 +154,19 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     await button.tap();
     await page.waitForFunction(()=>!__dbg.marketMusic.playing && !__dbg.marketMusic.rooftops && window.peak()<.0001);
     assert.equal(await button.textContent(),'Sound off');
+    assert.ok(await page.evaluate(()=>!__dbg.marketMusic.bells));
+    await page.evaluate(()=>location.hash='clock=92');
+    await page.waitForFunction(()=>__dbg.townTime()>=92 && __dbg.townTime()<100);
     await page.mouse.move(160,320);
     assert.equal(await cursor(),'pointer');
     await page.evaluate(()=>__dbg.view({place:5}));
     assert.notEqual(await cursor(),'pointer');
     await button.tap();
     await page.waitForFunction(()=>__dbg.marketMusic.playing && __dbg.marketMusic.rooftops && window.peak()>.005);
+    await synced();
+    await page.evaluate(()=>location.hash='');
+    await page.waitForFunction(()=>Math.abs(__dbg.townTime()-Date.now()/1000)<.01);
+    await synced();
     assert.equal(await page.locator('#musicInfo').count(),0);
     await page.locator('#view').focus();
     await page.keyboard.press('m');

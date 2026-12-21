@@ -19,7 +19,7 @@ function flowerBox(parent,x,y,z,w) {
 }
 
 // Arched panes with a fanlight, timber surround and deep sill.
-function casement(parent,x,y,z,w,h,trim,shutters,flowers) {
+function casement(parent,x,y,z,w,h,trim,shutters,flowers,rattle) {
   const g=group(parent,x,y,z), r=w/2, level=h-r*.76;
   const glass=pick([0x245066,0x214662,0x30395e,0x387078]);
   timber(g,heart,0,level/2,0,w+.19,level,.12);
@@ -35,6 +35,15 @@ function casement(parent,x,y,z,w,h,trim,shutters,flowers) {
     if(shutters) {
       const leaf=group(g,side*(r+.09),level/2,.1);
       leaf.rotation.y=-side*(.2+dice()*.45);
+      if(!REDUCED && rattle!==undefined) {
+        leaf.userData.moving=true;
+        const rest=leaf.rotation.y;
+        animated.push(()=>{
+          const t=incidentTime()-CRASH-rattle;
+          leaf.rotation.y=rest-side*(1.41*(ease(t,0,.24)-ease(t,3,3.5))
+            +.48*recoil(t-.24)-.4*recoil(t-3.5));
+        });
+      }
       timber(leaf,shutters,side*r*.42,0,0,r*.84,level,.1);
       for(const s of [-1,1]) timber(leaf,heart,side*r*.42,s*level*.36,.061,r*.91,.06,.055);
       box(leaf,brass,side*r*.42,0,.052,.125,.125,.027).rotation.z=PI/4;

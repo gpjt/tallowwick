@@ -104,6 +104,7 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
   // Shear the storey, including its windows and studs.
   upper.matrixAutoUpdate=false;
   upper.matrix.set(1,lean/height,0,0, 0,1,0,3.24, 0,.22/height,1,.47, 0,0,0,1);
+  upper.matrixWorldNeedsUpdate=true; // the pub window needs its world position before finish()
   const w=width+.28;
   box(upper,plaster,0,height*.5,-3,w,height,6);
   for(const y of [0,height]) {
@@ -122,7 +123,8 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
     const a=(w-.19)*((j+.5)/bays-.5);
     const bottom=height*.29;
     if(kind==='mildred' && j===1) turret(upper,a);
-    else casement(upper,a,bottom,.065,kind==='mildred'?1.56:1.04,1.61,oak,trim,(j%2===0||shopfront));
+    else casement(upper,a,bottom,.065,kind==='mildred'?1.56:1.04,1.61,oak,trim,j%2===0||shopfront,
+      shopfront ? (kind==='pub' ? .12+j*.14 : .56) : undefined);
     for(const s of [-1,1]) {
       beam(upper,oak,[a,.16,.073],[a+s*(w/bays-.27)/2,bottom,.073],.104,.13);
     }
@@ -139,7 +141,10 @@ function house(x,z,turn,width,plaster,palette,rise,lean,kind='') {
     }
     const back=group(upper,s*w/2,0,-3);
     back.rotation.y=s*PI/2;
-    for(const u of [-1.6,1.6]) shutter(back,u,height*.52,trim);
+    for(const u of [-1.6,1.6]) {
+      const throwingWindow=kind==='pub' && s===-1 && u<0 && !REDUCED;
+      shutter(back,u,height*.52,trim,throwingWindow);
+    }
     timber(back,oak,0,height*.5,0,.17,height,.18);
   }
   const rear=group(base,0,0,-5.9), loft=group(upper,0,0,-6);

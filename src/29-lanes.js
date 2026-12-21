@@ -1,9 +1,19 @@
 // Simpler shuttered windows for side streets and the backs of shops.
-function shutter(g,x,y,trim) {
+function shutter(g,x,y,trim,throwingWindow=false) {
   timber(g,heart,x,y,.04,1.08,1.38,.165);
-  box(g,0x21425c,x,y,.135,.9,1.2,.045);
-  box(g,honey,x,y,.17,.053,1.2,.054);
-  box(g,honey,x,y+.16,.17,.92,.07,.054);
+  const sash=group(g,x,y+.6,.135);
+  box(sash,0x21425c,0,-.6,0,.9,1.2,.045);
+  box(sash,honey,0,-.6,.035,.053,1.2,.054);
+  box(sash,honey,0,-.44,.035,.92,.07,.054);
+  if(throwingWindow) {
+    box(g,0x190f23,x,y,.125,.9,1.2,.01);
+    sash.userData.moving=true;
+    animated.push(()=>{
+      const t=incidentTime()-THROW;
+      sash.scale.y=1-.96*(ease(t,-.77,-.47)-ease(t,.29,.55));
+    });
+    thrownBoot(g.localToWorld(new THREE.Vector3(x,y,.14)));
+  }
   timber(g,oak,x,y-.7,.11,1.4,.13,.31);
   for(const s of [-1,1]) {
     const leaf=group(g,x+s*.65,y,.14);

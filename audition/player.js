@@ -114,11 +114,10 @@ class Player {
     if(!this.playing)return;
     this.retire(); this.start();
   }
-  start(){
-    const c=this.ctx;
-    this.origin=c.currentTime+.036;
+  start(at=this.ctx.currentTime+.036){
+    this.origin=at;
     this.group=this.voices.map(bus=>{
-      const g=c.createGain();
+      const g=this.ctx.createGain();
       g.connect(bus); g.gain.value=0;
       g.gain.setTargetAtTime(1,this.origin,.006);
       return g;

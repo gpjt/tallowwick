@@ -81,6 +81,8 @@ async function main() {
   net.arrive(arrival);
   window.__boot('ready'); document.body.dataset.ready = '1';
   walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card and nothing to press
+  // A timed preview from the gallery looks at the clock instead of the town.
+  if(preview!==null && arrival.arrive==='clock-gallery')placeAt(P.x,P.z,0,32);
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
 
   if (TEST) installDebug();
@@ -92,9 +94,11 @@ async function main() {
 // Never set on the published page.
 function installDebug() {
   window.__dbg = {
+    townTime, incidentTime,
     loaded: () => portalPicture,
     // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
     view(s) {
+      if(s.time!==undefined)TEST.clock=s.time;
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
       if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(0.016); }
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }

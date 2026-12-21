@@ -10,7 +10,11 @@ function clockTower(parent) {
     if (REDUCED) return;
     part.userData.moving = true;
     const initial = part.rotation[axis];
-    animated.push((t) => part.rotation[axis] = initial + t * speed);
+    animated.push(() => {
+      const t=incidentTime();
+      const wind=6*ease(t,0,4)+18*ease(t,11,CRASH)-24*ease(t,CRASH,17);
+      part.rotation[axis] = initial + (townTime()+wind)*speed % TAU;
+    });
   }
 
   // The face is in the XY plane. All the rings and spindles step
@@ -21,7 +25,7 @@ function clockTower(parent) {
   function spoke(parent, color, a, r, z, width, length, depth) {
     box(parent, color, r * sin(a), r * cos(a), z, width, length, depth).rotation.z = -a;
   }
-  function dial(face, hour, minute, ornate) {
+  function dial(face, ornate, secondary=false) {
     disc(face, bark, 2.03, 0, 0.3);
     disc(face, brass, 1.97, 0.13, 0.22);
     disc(face, gold, 1.89, 0.235, 0.075);
@@ -44,16 +48,34 @@ function clockTower(parent) {
     }
     disc(face, gold, 0.48, 0.36, 0.06, 24);
 
-    function hand(a, length, z) {
+    function hand(length, z) {
       const shaft = group(face, 0, 0, z);
-      shaft.rotation.z = -a;
       timber(shaft,bark, 0, length * 0.39, 0, 0.19, length + 0.46, 0.09);
       box(shaft, lemon, 0, length * 0.39, 0.05, 0.11, length + 0.39, 0.05);
       box(shaft, lemon, 0, length, 0.055, 0.235, 0.235, 0.065).rotation.z = PI / 4;
       return shaft;
     }
-    hand(hour * TAU / 12, 0.93, 0.47);
-    hand(minute * TAU / 60, 1.4, 0.64);
+    const short=hand(0.93, 0.47);
+    const long=hand(1.4, 0.64);
+    if(ornate) {
+      short.name='Municipal hour hand';
+      long.name='Municipal minute hand';
+    }
+    short.userData.moving=long.userData.moving=true;
+    function setHands() {
+      // The four large faces keep UTC. The little one insists on 4:52.
+      const seconds=townTime(), hours=seconds/CLOCK_PERIOD;
+      long.rotation.z=-TAU*(secondary ? 52/60 : hours%1);
+      short.rotation.z=-TAU*(secondary ? 4/12 : (hours%12)/12);
+      const t=seconds%CLOCK_PERIOD;
+      if(REDUCED || !(ornate || secondary) || t>IMPACT+2)return;
+      const bump=CLOCK_BLOWS.reduce((sum,cue)=>sum+recoil(t-cue),0);
+      const panic=ease(t,ornate?12.4:10.8,CRASH);
+      const shake=recoil(t-CRASH,28)+recoil(t-IMPACT,21);
+      long.rotation.z+=(ornate?-2:5)*TAU*panic+.42*shake-.17*bump;
+      short.rotation.z+=(ornate?1:-2)*TAU*panic-.29*shake+.09*bump;
+    }
+    animated.push(setHands);
     disc(face, brass, 0.245, 0.76, 0.15, 16);
     disc(face, scarlet, 0.17, 0.84, 0.09, 12);
   }
@@ -103,15 +125,16 @@ function clockTower(parent) {
       box(wall, gold, s * 2.21, 12.88, 2.24, 0.19, 0.19, 0.29).rotation.z = PI / 4;
     }
     const face = group(wall, 0, 11.49, 2.27);
-    dial(face, side ? 3 : 10, side ? 38 : 8, !side);
+    dial(face, !side);
     if (!side) {
       cog(face, -1.73, -1.57, 14, -0.36);
       cog(face, -0.88, -1.94, 8, 0.63);
       const late = group(face, 1.72, -1.55, 0.41);
       late.scale.setScalar(0.39);
-      dial(late, 4, 52, false);
+      dial(late, false, true);
     }
   }
+  if(!REDUCED) clockParade(parent);
 
   // Eight flared courses, pinched and pulled to one side near the top.
   // Lift the four corners above the heavy eaves.

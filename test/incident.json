@@ -1,0 +1,22 @@
+{
+  "w": 1080, "h": 660,
+  "cfg": {"manual":true, "server":null},
+  "shots": [
+    {"place":5, "yaw":0, "pitch":32, "time":3610.13, "ui":0, "out":"shots/procession.jpg"},
+    {"place":5, "yaw":0, "pitch":32, "time":13.2, "ui":0, "out":"shots/disagreement.jpg"},
+    {"walk":[0,6.6], "yaw":0, "pitch":-12, "time":15.31, "ui":0, "out":"shots/flight.jpg"},
+    {"walk":[-0.95,-12], "yaw":305, "pitch":47, "time":15.96, "ui":0, "out":"shots/complaint.jpg"},
+    {"walk":[0,-10], "yaw":0, "pitch":50, "time":16.8, "ui":0, "out":"shots/arc.jpg"},
+    {"place":5, "yaw":0, "pitch":32, "time":17.84, "ui":0, "out":"shots/impact.jpg"},
+    {"place":5, "yaw":0, "pitch":32, "time":18.53, "ui":0, "out":"shots/land.jpg"},
+    {"place":5, "yaw":0, "pitch":32, "time":3624, "ui":0, "out":"shots/all-clear.jpg"}
+  ],
+  "after": [
+    {"js":"__dbg.incidentTime()", "expect":24},
+    {"js":"__dbg.marketMusic.visualBeat===__dbg.marketMusic.beatAt(3624)", "expect":true},
+    {"js":"__dbg.view({place:5,time:12600}); ['hour','minute'].map(h=>-__dbg.scene.getObjectByName('Municipal '+h+' hand').rotation.z*180/Math.PI)", "expect":[105,180]},
+    {"js":"__dbg.view({place:5,time:3616}); __dbg.scene.getObjectByName('Clock Wynd boot').position.toArray()", "expect":[0.4,5.1,-14.02]},
+    {"js":"__dbg.view({place:5,time:7217.8}); __dbg.scene.getObjectByName('Clock Wynd boot').position.toArray()", "expect":[0,13.37,-21.57]},
+    {"js":"__dbg.view({place:5,time:317.8}); __dbg.scene.getObjectByName('Clock Wynd boot').visible", "expect":false}
+  ]
+}

@@ -151,6 +151,29 @@ above the roofs. Try stepping inside the guild from Guild Court to
 hear how the walls soften both sounds. They share the Sound button
 with the lutes and need no audio downloads.
 
+### Catching the clock in the act
+
+The quartet plays continuously. Sound on lets you hear the passage
+already under way. The municipal clock shows UTC and attempts
+to strike on the hour. Watch from the gallery, then walk into Clock Wynd
+between the pub and Mildred’s shop. Look up at the pub’s second upstairs
+window on the right.
+
+For a preview, open either link on a [local server](#starting).
+
+- [Clock gallery](http://localhost:8780/#arrive=clock-gallery&time=3590)
+  faces the mechanism and gives you ten seconds to switch on sound.
+- [Market Lane](http://localhost:8780/#time=3590) gives you the same
+  head start to walk into the square.
+
+`#time=3590` starts this tab's clock at 3590 seconds and lets it run.
+Change the number in place to seek, or reload to repeat. Use `#time=0`
+for the opening of the music. The Interstice spelling `#clock=` works
+too. Remove the override to rejoin town time. To check two devices
+together, use ordinary links on both. Their clocks need to agree.
+
+### Checking sound and animation
+
 The standalone `audition/index.html` lets you compare the mixed consort
 and four lutes. Both the audition and the town use the score, instruments
 and player in `audition/`. After building, check them with
@@ -158,6 +181,7 @@ and player in `audition/`. After building, check them with
 ```
 node test/music.cjs
 node test/audition.cjs
+npm run shot -- incident.json
 ```
 
 ## Licence
