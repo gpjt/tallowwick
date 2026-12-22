@@ -26,7 +26,6 @@ class MarketMusic extends Player {
     if(!REDUCED) animated.push(()=>this.perform(townTime()));
     const credits=$('musicCredits');
     const open=()=>{
-      if(document.pointerLockElement)document.exitPointerLock();
       keys.clear(); closePlaces(); sound?.closeMenu(); credits.showModal();
     };
     canvas.addEventListener('keydown',e=>{
@@ -44,7 +43,7 @@ class MarketMusic extends Player {
     const ray=new THREE.Raycaster();
     ray.far=12; // includes the view from Market Lane
     const onSign=({clientX,clientY})=>{
-      if(document.pointerLockElement || credits.open)return false;
+      if(credits.open)return false;
       camera.updateMatrixWorld();
       ray.setFromCamera({x:2*clientX/innerWidth-1,y:1-2*clientY/innerHeight},camera);
       return ray.intersectObject(this.board).length>0;
@@ -72,13 +71,10 @@ class MarketMusic extends Player {
     const readSign=e=>{
       if(!down || Math.hypot(e.clientX-down.clientX,e.clientY-down.clientY)>5)return;
       down=null;
-      if(onSign(e)) {
-        if(e.type==='click')e.stopImmediatePropagation();
-        open();
-      }
+      if(onSign(e))open();
     };
     canvas.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse')readSign(e); });
-    canvas.addEventListener('click',readSign,true);
+    canvas.addEventListener('click',readSign);
   }
   // The mix scales the whole town, including reflections. Moving a
   // slider must not restart the piece or disturb its spatial balance.

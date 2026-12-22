@@ -194,7 +194,7 @@ const net = wwwadVisitors({
   draw: (list) => drawVisitors(list),
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
   chatOptions: { buttonClass: 'chip',
-    onOpen() { keys.clear(); closePlaces(); if (document.pointerLockElement) document.exitPointerLock(); },      // stop walking and free the mouse while typing
+    onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing
     onClose(byUser) { if (byUser) canvas.focus({ preventScroll: true }); } },                                      // and hand the keys back to walking afterwards
   onJoin() { standAside(); },
   onStatus() { walker.refreshHint(); },                    // while there is a server, the hint says how to chat

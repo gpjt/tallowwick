@@ -145,6 +145,18 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     assert.equal(await cursor(),'pointer');
     await page.mouse.move(188,200);
     assert.notEqual(await cursor(),'pointer');
+    // A drag ending on the sign turns the view without opening the credits.
+    const pitch=()=>page.evaluate(()=>__dbg.P.pitch);
+    const beforeDrag=await pitch();
+    await page.mouse.down();
+    await page.mouse.move(188,360);
+    await page.mouse.up();
+    const afterDrag=await pitch();
+    assert.notEqual(afterDrag,beforeDrag);
+    assert.ok(!await page.isVisible('#musicCredits[open]'));
+    await page.mouse.move(188,200);
+    assert.equal(await pitch(),afterDrag);
+    await page.evaluate(()=>__dbg.view({walk:[3,10.38],yaw:313,pitch:-20}));
     await page.mouse.click(188,360);
     assert.ok(await page.isVisible('#musicCredits[open]'));
     await page.keyboard.press('Escape');
