@@ -181,9 +181,10 @@ in step with their boots. Reduced motion disables the stride and blinking.
 ### Talking in town
 
 Core places each voice relative to the camera and the other visitor's
-drawn position. Voices reach eight metres in a straight line, including
-through walls. The short range suits the narrow lanes and keeps the
-gallery out of earshot of the street directly below.
+drawn position. Voices fade from full volume at 1.5 metres to silence
+at 12 metres in a straight line. Walls and floors do not block speech.
+At nine metres above the street, the clock gallery is close enough
+to hear someone just below.
 
 The loudspeaker controls both the town and the people nearby. Each
 has a separate slider. Keep the four lutes at their usual level while

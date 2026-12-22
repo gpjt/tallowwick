@@ -90,7 +90,7 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   explicit press in this visit. Never enable it from a saved preference,
   a link or site code. Never record, measure, log or forward microphone
   audio. Core sends it only to nearby denizens.
-- `place.json` sets the eight-metre radius. It includes height. Walls
+- `place.json` sets the twelve-metre radius. It includes height. Walls
   and floors do not block speech. Leave wall attenuation for a later
   discussion with core. The town's own sounds retain their wall filters.
 - `src/85-sound.js` binds after `net.bind()`. Keep `me` at the visitor's
@@ -102,8 +102,8 @@ the owner and record them in `TEMPLATE-NOTES.md`.
 - The owner chooses the mix by listening. When offering a listening
   trial, recommend the workflow in README.md, including joining in,
   opening Advanced and sending back the JSON. Watchers cannot see it.
-  Start with `SOUND_SETTINGS` empty, then put the complete “Copy settings
-  as JSON” result there for both `mix` and `tune`. Once the new defaults
+  Keep the owner's complete “Copy settings as JSON” result in
+  `SOUND_SETTINGS` for both `mix` and `tune`. Once the new defaults
   are live, remind testers to use “Reset the mix” so their
   sliders don't multiply the new defaults again, and “Reset advanced”
   so their saved settings follow future site changes.

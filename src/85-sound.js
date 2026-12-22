@@ -1,6 +1,16 @@
-// Both paths use the owner's mix. Leave the defaults until a listening
-// session, then paste the entire "Copy settings as JSON" result here.
-const SOUND_SETTINGS = {};
+// The owner's mix from the listening trial. Both paths use the full export.
+const SOUND_SETTINGS = {
+  "backgroundPercent": 100,
+  "voicesPercent": 100,
+  "farEar": 0.5,
+  "farDelay": true,
+  "farDelayMs": 1,
+  "reverb": 0.15,
+  "reverbSeconds": 1.2,
+  "reverbBright": 1700,
+  "reverbDelayMs": 80,
+  "reverbFar": 0.75
+};
 const voiceRight = new THREE.Vector3();
 let voice = null, sound = null;
 

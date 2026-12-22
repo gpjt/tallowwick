@@ -40,7 +40,7 @@ Check the cost on a phone with several speakers.
 
 This would be an acoustic effect. The server would still send the voice
 within the radius, so a wall would offer no privacy guarantee. Tallowwick
-uses the standard distance model with an eight-metre radius. We have
+uses the standard distance model with a twelve-metre radius. We have
 left this idea for later.
 
 ## Trying the migration with two software-rendered browsers

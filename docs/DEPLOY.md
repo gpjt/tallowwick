@@ -316,7 +316,7 @@ reloading nginx. See `node_modules/wwwad-core/docs/STATIC.md`.
 ## Voice
 
 The first voice deployment needs the full [update](#updating), including
-the new server and a restart. The server reads the eight-metre radius
+the new server and a restart. The server reads the twelve-metre radius
 from `place.json` at startup. The existing nginx `location /` covers
 both WebSockets. The HTTPS proxy must also pass upgrades for `/voice`.
 No extra port is needed.
@@ -327,12 +327,12 @@ After startup, check the service log.
 sudo journalctl -u tallowwick -n 30 --no-pager | grep -i voice
 ```
 
-Expect `voice is on: heard within 8 m, at most 4 voices to a listener`.
+Expect `voice is on: heard within 12 m, at most 4 voices to a listener`.
 Then visit over HTTPS from two devices in different rooms, ideally a
 desktop with headphones and a phone. Sign in and join in on each. Check
 that both microphones start off. Switch the loudspeaker on for both,
 then enable one microphone. Check the other device hears the voice
-on the correct side, fading as they walk apart and silent by eight
+on the correct side, fading as they walk apart and silent by twelve
 metres. Swap roles. Check the mix by the lutes and in the pub.
 
 If voice fails, look in the browser's Network tab for a second WebSocket

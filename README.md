@@ -152,7 +152,7 @@ your browser. The microphone always starts off. Use its own button to
 stop transmitting. Watchers can listen to the town. Bots have no voice.
 
 You hear up to four nearby speakers. Voices are at full volume within
-1.5 metres and fade to silence at eight metres. Height counts. Walls
+1.5 metres and fade to silence at twelve metres. Height counts. Walls
 and floors do not block speech, so someone just outside the pub can
 hear you inside.
 
