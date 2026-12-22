@@ -178,6 +178,18 @@ anonymous names and colours supplied by the server.
 Each visitor looks up and down with their gaze and swings their arms
 in step with their boots. Reduced motion disables the stride and blinking.
 
+### Talking in town
+
+Core places each voice relative to the camera and the other visitor's
+drawn position. Voices reach eight metres in a straight line, including
+through walls. The short range suits the narrow lanes and keeps the
+gallery out of earshot of the street directly below.
+
+The loudspeaker controls both the town and the people nearby. Each
+has a separate slider. Keep the four lutes at their usual level while
+someone speaks. People can draw closer to hear each other over the
+music or step into a quieter lane. The microphone starts off every time.
+
 ### Portals and arrivals
 
 Behind the fruit stall, a gilded armillary sphere marks the way to

@@ -18,7 +18,7 @@ remain untested by the template authors.
 
 - A Linux host with systemd and sudo access.
 - DNS and HTTPS for `tallowwick.gpjt.dev`. Every proxy must preserve the
-  host name and pass the WebSocket upgrade for `/ws`.
+  host name and pass the WebSocket upgrade for `/ws` and `/voice`.
 - A Google account to configure sign-in.
 
 ## Site settings
@@ -312,6 +312,33 @@ To switch back to the site's own file server, remove
 `WWWAD_SERVE_STATIC=no`, restart Tallowwick and check that port 8769
 returns 200 for the picture before removing the nginx location and
 reloading nginx. See `node_modules/wwwad-core/docs/STATIC.md`.
+
+## Voice
+
+The first voice deployment needs the full [update](#updating), including
+the new server and a restart. The server reads the eight-metre radius
+from `place.json` at startup. The existing nginx `location /` covers
+both WebSockets. The HTTPS proxy must also pass upgrades for `/voice`.
+No extra port is needed.
+
+After startup, check the service log.
+
+```
+sudo journalctl -u tallowwick -n 30 --no-pager | grep -i voice
+```
+
+Expect `voice is on: heard within 8 m, at most 4 voices to a listener`.
+Then visit over HTTPS from two devices in different rooms, ideally a
+desktop with headphones and a phone. Sign in and join in on each. Check
+that both microphones start off. Switch the loudspeaker on for both,
+then enable one microphone. Check the other device hears the voice
+on the correct side, fading as they walk apart and silent by eight
+metres. Swap roles. Check the mix by the lutes and in the pub.
+
+If voice fails, look in the browser's Network tab for a second WebSocket
+at `/voice` that stays open while listening. If it drops immediately,
+check both proxies. Keep the ticket in the query string private. See
+`node_modules/wwwad-core/docs/VOICE.md` for the settings and traffic.
 
 ## Bots
 

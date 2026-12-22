@@ -71,22 +71,20 @@ body[data-mode="walk"] .hud { display: flex; }
 #tools { top: 10px; right: 12px; gap: 8px; align-items: flex-start; }
 @media (max-width: 560px) { #mark { top: 56px; } }      /* on a narrow screen the title drops below the buttons */
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); font-weight: 600; font-size: 14px; }
-#soundBtn[aria-pressed="false"] { opacity:.76; }
-#soundBtn[aria-pressed="true"] { border-color:var(--accent); }
+body:not([data-mode="walk"]) #soundBox { display:none; }
+#soundBox { --wwwad-panel: rgba(50, 23, 44, .9); }
 #musicCredits { background:#301929f5; color:#fff1d2; border:1px solid #c69346; border-radius:14px; padding:24px;
   max-width:min(24rem,78vw); box-shadow:0 12px 60px #170f2688; user-select:text; }
 #musicCredits::backdrop { background:#170a204d; }
 #musicCredits h2 { font: bold 1.65rem Georgia,serif; color:#ffdf89; margin:0; }
 #musicCredits a { color:#ffdf89; }
 #musicCredits button { float:right; }
-@media (max-width:400px) {
-  #tools { gap:4px; right:6px; }
-  #tools .chip { font-size:13px; padding:9px 9px; }
-}
-@media (max-width:330px) { #tools .chip { padding-inline:6px; } }
 #fsBtn[aria-pressed="true"] { border-color: var(--accent); }
 /* The Places menu, the hint, the fade and the joystick are laid out by wwwad-walk.js. The hint moves up to clear the chat box. */
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
+@media (max-width:700px) {
+  body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom:126px; }
+}
 /* Names over heads and the chat box come from wwwad-core with their own layout. Here: the colours of what is said, and only while walking. */
 #labels { display: none; --wwwad-bubble: rgba(244, 244, 240, 0.94); --wwwad-bubble-text: var(--ink); }
 body[data-mode="walk"] #labels { display: block; }
@@ -95,8 +93,8 @@ body:not([data-mode="walk"]) #chat { display: none; }
 #door { position: fixed; left: 50%; top: 62px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 7px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--accent); font-size: 13px; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
 #door.on { opacity: 1; }
 @media (max-width:560px) {
-  /* The destination takes the title's place under the buttons. */
-  body:has(#door.on) #mark { visibility: hidden; }
+  /* The portal label and sound menu share the space under the buttons. */
+  body:has(#door.on) #mark, body:has(#soundBox > :not([hidden])) #mark { visibility: hidden; }
   #door { width: max-content; top: 56px; font-size: 12px; }
 }
 body:not([data-mode="walk"]) #door { display: none; }
@@ -106,10 +104,11 @@ body:not([data-mode="walk"]) #door { display: none; }
 </style>
 <div id="mark" class="hud ui">Tallowwick</div>
 <div id="tools" class="hud ui">
-  <button id="soundBtn" title="Press M in the town for music credits" class="chip" type="button" aria-pressed="false">Sound off</button>
+  <span id="sound"></span>
   <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
   <button id="fsBtn" class="chip" type="button">Full screen</button>
 </div>
+<div id="soundBox" class="ui"></div>
 <dialog id="musicCredits" class="ui" aria-labelledby="piece">
   <h2 id="piece">Fantasie VIII</h2>
   <p>Eustache du Caurroy · published in 1610</p>

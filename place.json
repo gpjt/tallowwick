@@ -1,5 +1,6 @@
 {
   "name": "Tallowwick",
+  "voice": {"radius": 8},
   "static": [
     {"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"}
   ],

@@ -62,7 +62,8 @@ npm test
 
 It takes several minutes: it opens the page in a headless browser as a
 desktop and as a phone, walks the routes in `test/walk.json`, and runs
-two browsers against the real server.
+two browsers against the real server. The voice test uses a sound file
+in place of a microphone and needs no Google account.
 
 ## Editing the town
 
@@ -137,10 +138,45 @@ tests:
 npm install "git+https://github.com/gpjt/wwwad-core.git#<commit>"
 ```
 
-## Music in the square
+## Sound and voice chat
+
+The loudspeaker at the top right switches sound on and off. A first
+visit starts quiet. If you leave sound on, it starts again on your
+first click, tap or key on the next visit in that browser. The arrow
+beside the loudspeaker opens the mix. Adjust **Town sounds** for the
+quartet, weather, birds and clock together.
+
+Sign in and join in to hear nearby people and get a separate slider
+for their voices. To speak, press the microphone and allow access in
+your browser. The microphone always starts off. Use its own button to
+stop transmitting. Watchers can listen to the town. Bots have no voice.
+
+You hear up to four nearby speakers. Voices are at full volume within
+1.5 metres and fade to silence at eight metres. Height counts. Walls
+and floors do not block speech, so someone just outside the pub can
+hear you inside.
+
+Use HTTPS or localhost for the microphone. The [deployment guide](docs/DEPLOY.md#voice)
+describes the two-person check. For a development VM use the localhost
+tunnel and sign-in setup under [Starting](#starting).
+
+### Tuning the site's mix
+
+Sign in and join in with someone who can talk to you. Turn on sound and
+open the arrow beside the loudspeaker. **Voices** and **Advanced** only
+appear once you've joined in. Try listening beside the lutes and inside
+the pub. Balance **Voices** against **Town sounds**, then open **Advanced**
+to adjust the reverb. Press **Copy settings as JSON** at the bottom and
+send the full result to the person updating the site's defaults.
+
+Once the new defaults are live, reload and use **Reset the mix** and
+**Reset advanced** in each browser you used for tuning. Otherwise your
+saved adjustments will still apply on top of the new mix.
+
+### Music in the square
 
 On Market Lane, head towards the clock and look right by the fish stall.
-Sound starts off. Use the button beside Places to listen. Each lute
+Use the loudspeaker to listen. Each lute
 has its own position. Walk round the players or turn away, then try the
 pub doorway and the clock gallery. Click or tap the sign beside the players,
 or press **M** while walking, to read the music credits. The browser
@@ -148,12 +184,12 @@ synthesises the performance locally.
 
 Climb the gallery stairs to hear the wind pick up and gulls calling
 above the roofs. Try stepping inside the guild from Guild Court to
-hear how the walls soften both sounds. They share the Sound button
+hear how the walls soften both sounds. They share the loudspeaker
 with the lutes and need no audio downloads.
 
 ### Catching the clock in the act
 
-The quartet plays continuously. Sound on lets you hear the passage
+The quartet plays continuously. Switching sound on lets you hear the passage
 already under way. The municipal clock shows UTC and attempts
 to strike on the hour. Watch from the gallery, then walk into Clock Wynd
 between the pub and Mildred’s shop. Look up at the pub’s second upstairs
@@ -181,6 +217,7 @@ and player in `audition/`. After building, check them with
 ```
 node test/music.cjs
 node test/audition.cjs
+npm run test:voice
 npm run shot -- incident.json
 ```
 

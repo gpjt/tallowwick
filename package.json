@@ -13,13 +13,14 @@
     "test:pictures": "node node_modules/wwwad-core/test/tools/shot.cjs door.json && node node_modules/wwwad-core/test/tools/shot.cjs door-without.json",
     "test:presence": "node node_modules/wwwad-walk/test/tools/presence.cjs",
     "test:portal": "node node_modules/wwwad-walk/test/tools/portal.cjs",
-    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal",
+    "test:voice": "node build.mjs && node node_modules/wwwad-core/test/tools/voice.cjs",
+    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice",
     "shot": "node node_modules/wwwad-core/test/tools/shot.cjs"
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#73d34c3a3ba8d05d17cc3ca27e7d5928d632ab7e2bb1567dc386cd5b21a6871f",
-    "wwwad-walk": "github:gpjt/wwwad-walk#1c58093665541a307aba70c7371bc5f456ac3a2f7ffbb1ce13ea52c8937e7eed"
+    "wwwad-core": "github:gpjt/wwwad-core#97a417a15c00d50eb5d436a2ce0a78c54f426bc0702066e00eca974eae4e2de7",
+    "wwwad-walk": "github:gpjt/wwwad-walk#d1e4746affe692e08b95a248949fd84f234f80f0d0d84d254f3e3995d723ba02"
   },
   "devDependencies": {
     "playwright": "1.65.2"

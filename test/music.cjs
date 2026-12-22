@@ -19,8 +19,9 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     });
     assert.equal(preview[0],0);
     assert.ok(preview[1]>.5 && preview[2]===9 && preview[3]>=3590 && preview[4]<.1);
-    const button=page.locator('#soundBtn');
-    assert.equal(await button.textContent(),'Sound off');
+    const button=page.locator('.wwwad-sound-on');
+    assert.equal(await button.getAttribute('aria-pressed'),'false');
+    assert.equal(await page.isVisible('.wwwad-mic'),false);
     assert.ok(await page.evaluate(()=>!__dbg.marketMusic.ctx));
     const mixes=await page.evaluate(()=>{
       const {marketMusic:m,camera,view}=__dbg;
@@ -52,7 +53,6 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     await page.evaluate(()=>location.hash='time=3605.25');
     await page.waitForFunction(()=>__dbg.incidentTime()<10 && __dbg.marketMusic.bells.active.size>0);
     await synced();
-    assert.equal(await button.textContent(),'Sound on');
     assert.equal(await button.getAttribute('aria-pressed'),'true');
     await page.evaluate(()=>{
       const m=__dbg.marketMusic, meter=m.ctx.createAnalyser();
@@ -153,7 +153,7 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     assert.ok(tools.x>=0 && tools.x+tools.width<=320);
     await button.tap();
     await page.waitForFunction(()=>!__dbg.marketMusic.playing && !__dbg.marketMusic.rooftops && window.peak()<.0001);
-    assert.equal(await button.textContent(),'Sound off');
+    assert.equal(await button.getAttribute('aria-pressed'),'false');
     assert.ok(await page.evaluate(()=>!__dbg.marketMusic.bells));
     await page.evaluate(()=>location.hash='clock=92');
     await page.waitForFunction(()=>__dbg.townTime()>=92 && __dbg.townTime()<100);
@@ -171,6 +171,36 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     await page.locator('#view').focus();
     await page.keyboard.press('m');
     assert.ok(await page.isVisible('#musicCredits[open]'));
+    await page.keyboard.press('Escape');
+
+    // No server here. The town still has a mixer, and its volume
+    // follows the first gesture after a reload at the saved level.
+    const more=page.locator('.wwwad-sound-more');
+    await more.tap();
+    const slider=page.locator('[data-key="background"] input');
+    assert.ok(await slider.isVisible());
+    assert.equal(await page.isVisible('[data-key="voices"]'),false);
+    const full=await page.evaluate(()=>__dbg.marketMusic.master.gain.value);
+    await slider.evaluate(el=>{
+      el.value='25';
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    const quarterVolume=()=>page.waitForFunction(full=>{
+      const m=__dbg.marketMusic;
+      return m.playing && Math.abs(m.master.gain.value-full*.25)<.001;
+    },full);
+    await quarterVolume();
+    await page.tap('#placesBtn');
+    assert.equal(await slider.isVisible(),false);
+    await more.tap();
+    assert.equal(await page.isVisible('#places'),false);
+    await page.reload();
+    await page.waitForFunction(()=>window.__ready);
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+    assert.ok(await page.evaluate(()=>!__dbg.marketMusic.ctx));
+    await page.keyboard.press('Shift');
+    await quarterVolume();
+    await synced();
     assert.deepEqual(errors,[]);
     console.log('Market music, sound control and credits passed');
   } finally { await browser.close(); }

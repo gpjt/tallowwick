@@ -23,6 +23,8 @@ const PLACES = [
 // Discover the door by walking. Links from the Interstice can still ask for it by name.
 const OFF_MENU = ['Interstice door'];
 
+wwwadIcon($('placesBtn'), 'places');
+wwwadIcon($('fsBtn'), 'fullscreen');
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 },       // run must not be more than max_speed in place.json
@@ -30,14 +32,13 @@ const walker = wwwadWalk({
   ground: (x, z, y) => groundAt(x, z, y),
   places: PLACES, offMenu: OFF_MENU,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
-  alsoButtons: [$('soundBtn')],
   canChat: () => net.present, openChat: () => net.chat.open(),
   onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server
 });
 const { P, keys, placeAt, resolve, goTo, closePlaces } = walker;
 
 // --- frame loop ------------------------------------------------------------------------
-let lastT = 0, clock = 0;
+let lastT = 0, clock = 0, lastDraw = -Infinity;
 function resize() {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
   renderer.setSize(w, h, false);
@@ -57,7 +58,12 @@ function update(dt) {
 function frame(t) {
   const dt = Math.min(0.1, (t - lastT) / 1000 || 0.016); lastT = t;
   update(dt);
-  showRooms(); renderer.render(scene, camera);
+  // Two software renderers can starve sign-in and audio. Space out
+  // only their WebGL draws, leaving input, movement and networking live.
+  if (!TEST?.drawInterval || t - lastDraw >= TEST.drawInterval) {
+    showRooms(); renderer.render(scene, camera);
+    lastDraw = t;
+  }
   requestAnimationFrame(frame);
 }
 
@@ -73,7 +79,7 @@ async function main() {
   await stage('lighting the portal', () => buildPortal());
   await stage('making room for visitors', () => buildVisitors());
   scene.updateMatrixWorld(true);
-  walker.bind(); net.bind();
+  walker.bind(); net.bind(); bindSound();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
@@ -94,6 +100,7 @@ async function main() {
 // Never set on the published page.
 function installDebug() {
   window.__dbg = {
+    get voice() { return voice; }, get sound() { return sound; },
     townTime, incidentTime,
     loaded: () => portalPicture,
     // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.

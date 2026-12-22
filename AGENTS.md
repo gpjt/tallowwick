@@ -79,6 +79,40 @@ and halfway to full gain for the landing at four metres.
 They use the music player's audio context,
 timer and mute control. Check their levels and shelter in `test/music.cjs`.
 
+## Voice and town sounds
+
+Read “The page's side” in `node_modules/wwwad-core/docs/VOICE.md` before
+working on the sound controls. Core owns the buttons, menu, microphone
+and voice playback. Leave those behaviours alone. Raise any issues with
+the owner and record them in `TEMPLATE-NOTES.md`.
+
+- Only a visitor who has joined in may enable their microphone, by an
+  explicit press in this visit. Never enable it from a saved preference,
+  a link or site code. Never record, measure, log or forward microphone
+  audio. Core sends it only to nearby denizens.
+- `place.json` sets the eight-metre radius. It includes height. Walls
+  and floors do not block speech. Leave wall attenuation for a later
+  discussion with core. The town's own sounds retain their wall filters.
+- `src/85-sound.js` binds after `net.bind()`. Keep `me` at the visitor's
+  feet, `where` at each drawn position, and `right` relative to the camera.
+  The shared controls restore the visitor's listening preference on their
+  first interaction. Keep one loudspeaker. Route town sounds through
+  `MarketMusic`, applying the requested level even on the first call.
+  Keep the mix steady while people speak.
+- The owner chooses the mix by listening. When offering a listening
+  trial, recommend the workflow in README.md, including joining in,
+  opening Advanced and sending back the JSON. Watchers cannot see it.
+  Start with `SOUND_SETTINGS` empty, then put the complete “Copy settings
+  as JSON” result there for both `mix` and `tune`. Once the new defaults
+  are live, remind testers to use “Reset the mix” so their
+  sliders don't multiply the new defaults again, and “Reset advanced”
+  so their saved settings follow future site changes.
+- Inspect the voice test's desktop and phone screenshots, including the
+  open menu. Its simulated microphone checks transmission and stereo
+  direction. Ask for a real two-person trial over HTTPS or localhost,
+  checking distance, sides and the balance with the quartet on a phone,
+  desktop and headphones. Automated checks cannot judge how it sounds.
+
 ## What you may change freely, and what you may not
 
 - **Yours to change:** everything in `src/`, `static/`, `place.json`, `test/`,
@@ -177,6 +211,7 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the Interstice door with and without its picture
 npm run test:presence    # two browsers and the real server: seeing each other, chat
+npm run test:voice       # simulated microphone, stereo direction, mixer and UI
 node test/music.cjs      # the built town, spatial audio and the credits
 node test/audition.cjs   # the standalone music room
 npm run shot -- incident.json  # clock procession, square and aftermath
@@ -184,7 +219,9 @@ npm run test:portal      # this site's side of its portals
 ```
 
 Run browser tests one at a time. Several at once, drawing without a
-graphics card, make each other time out.
+graphics card, make each other time out. The two-browser tests in
+`test/site.cjs` space WebGL draws out with `drawInterval` to keep sign-in
+responsive. Both pages still run input, sound and networking every frame.
 
 The shot and route tools read the last build in `dist/`. Rebuild after
 edits before using them.

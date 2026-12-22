@@ -1,5 +1,6 @@
 // Four independent mono emitters. Each lute's direct sound and reflections
 // go through that player's gain, masonry filter and camera-relative pan.
+const TOWN_VOLUME=.68;
 class MarketMusic extends Player {
   constructor() {
     super();
@@ -9,7 +10,7 @@ class MarketMusic extends Player {
     this.players=[];
     this.walls=[];
     this.lastMix=-1;
-    this.volume=.68;
+    this.volume=TOWN_VOLUME;
   }
   setup() {
     // Tall, deep footprints are solid houses. Room walls retain the gaps
@@ -23,10 +24,10 @@ class MarketMusic extends Player {
     this.board=buildLutenists(this.players);
     this.parts=this.players.map((_,i)=>score.attacks.filter(n=>n.voice===i));
     if(!REDUCED) animated.push(()=>this.perform(townTime()));
-    const sound=$('soundBtn'), credits=$('musicCredits');
+    const credits=$('musicCredits');
     const open=()=>{
       if(document.pointerLockElement)document.exitPointerLock();
-      keys.clear(); closePlaces(); credits.showModal();
+      keys.clear(); closePlaces(); sound?.closeMenu(); credits.showModal();
     };
     canvas.addEventListener('keydown',e=>{
       if(e.code==='KeyM' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey)open();
@@ -34,10 +35,6 @@ class MarketMusic extends Player {
     credits.addEventListener('keydown',e=>e.stopPropagation());
     credits.addEventListener('close',()=>canvas.focus({preventScroll:true}));
     this.bindSign(open,credits);
-    sound.addEventListener('click',()=>{
-      this.enabled=!this.enabled;
-      this.switchSound();
-    });
     document.addEventListener('visibilitychange',()=>this.switchSound());
     addEventListener('pagehide',()=>this.pause());
     addEventListener('pageshow',()=>this.switchSound());
@@ -83,28 +80,44 @@ class MarketMusic extends Player {
     canvas.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse')readSign(e); });
     canvas.addEventListener('click',readSign,true);
   }
+  // The mix scales the whole town, including reflections. Moving a
+  // slider must not restart the piece or disturb its spatial balance.
+  background(play,level) {
+    const volume=TOWN_VOLUME*level;
+    if(this.enabled===play && this.volume===volume)return;
+    this.enabled=play;
+    this.volume=volume;
+    this.switchSound();
+  }
+  wake() {
+    if(this.enabled && this.ctx && this.ctx.state!=='running')
+      this.ctx.resume().catch(()=>sound.note('Could not resume town sounds.'));
+  }
   async switchSound() {
-    const sound=$('soundBtn');
-    const on=this.enabled && !document.hidden;
-    sound.textContent=this.enabled?'Sound on':'Sound off';
-    sound.setAttribute('aria-pressed',String(this.enabled));
+    if(this.enabled && !document.hidden && this.playing) {
+      this.balance();
+      return;
+    }
     this.lastMix=-1;
-    if(!on) {
+    if(!this.enabled || document.hidden) {
       this.pause();
       if(this.master)this.master.gain.setTargetAtTime(0,this.ctx.currentTime,.015);
       return;
     }
-    if(this.playing)return;
     try {
-      // Allocate the context and impulse response only on the first click.
-      if(!this.ctx)this.init();
+      // Start from silence even if the first press recalls a quiet mix.
+      if(!this.ctx) {
+        this.init();
+        this.master.gain.cancelScheduledValues(0);
+        this.master.gain.value=0;
+      }
       this.listen();
       this.balance();
       await this.play();
     } catch {
       this.enabled=false;
       this.switchSound();
-      sound.title='Audio unavailable. Check your browser’s sound settings.';
+      sound.note('Town sounds unavailable. Check your browser’s sound settings.');
     }
   }
   // Use one context, one scheduler and one sound switch for the whole town.
