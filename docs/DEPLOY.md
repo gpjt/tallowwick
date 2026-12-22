@@ -313,6 +313,13 @@ To switch back to the site's own file server, remove
 returns 200 for the picture before removing the nginx location and
 reloading nginx. See `node_modules/wwwad-core/docs/STATIC.md`.
 
+## Mouse controls
+
+**Verified in production on 22 December 2026.** After deploying
+`793b2a4`, the owner confirmed that dragging turns the view, a plain
+click leaves the pointer free, and clicking the Four Lutes' sign
+opens the music credits.
+
 ## Voice
 
 **Verified in production on 22 December 2026.** The owner confirmed
