@@ -91,8 +91,11 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   a link or site code. Never record, measure, log or forward microphone
   audio. Core sends it only to nearby denizens.
 - `place.json` sets the twelve-metre radius. It includes height. Walls
-  and floors do not block speech. Leave wall attenuation for a later
-  discussion with core. The town's own sounds retain their wall filters.
+  and floors currently have no effect on speech. The paper review with
+  core is complete. **Wait for Giles to request implementation** when he
+  can listen with two browsers. Start with [the decisions and exact
+  future core pin](docs/VOICE-BETWEEN-DECISIONS.md). Keep the town's
+  own wall filters. Muffling on a listener's page offers no privacy.
 - `src/85-sound.js` binds after `net.bind()`. Keep `me` at the visitor's
   feet, `where` at each drawn position, and `right` relative to the camera.
   The shared controls restore the visitor's listening preference on their

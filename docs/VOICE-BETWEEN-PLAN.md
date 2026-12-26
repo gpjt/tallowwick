@@ -2,6 +2,12 @@
 
 Paper review for the WWWAD core maintainer · 26 December 2026 · Core `ee5e0f0`
 
+**Follow-up.** All twelve questions below have been answered. Read
+[the decisions and final core revision](VOICE-BETWEEN-DECISIONS.md)
+before using this plan. The quotations and line numbers below refer to
+the original review. Giles approved the scope for a first listen and
+will give the go-ahead for implementation separately.
+
 **I could plan the first listening trial from the guide.** The most useful
 clarifications would be an example of a queued frame across a change of
 wall, a matching diagnostic readout, and what the test waits for when two
