@@ -328,6 +328,12 @@ other through the existing proxies. Both microphones started off.
 The stereo direction, twelve-metre fade and mix beside the lutes and
 inside the pub passed the listening check at `d0d03fa`.
 
+**Wall and floor effects deployed on 28 December 2026.** The full
+update to `ad9b5e8` brought in core `a740d69`. The owner confirmed
+the service logs and accepted the settings after a [live listening
+trial](VOICE-BETWEEN-DECISIONS.md#live-listening-results). The existing
+nginx configuration, sign-in settings and Bert service stayed unchanged.
+
 The first voice deployment needs the full [update](#updating), including
 the new server and a restart. The server reads the twelve-metre radius
 from `place.json` at startup. The existing nginx `location /` covers

@@ -2,11 +2,28 @@
 
 26 December 2026 · Handover for whoever resumes work on Tallowwick
 
-**28 December 2026.** Giles gave the go-ahead for implementation.
-The first pass uses `src/84-voice-path.js` and core `a740d69`.
-The material settings still need a [listening trial](#listening-trial).
+**Complete on 28 December 2026.** Giles accepted the settings in
+`ad9b5e8` after a two-browser listening trial on `tallowwick.gpjt.dev`.
+The implementation uses `src/84-voice-path.js` and core `a740d69`.
 
-## Where to resume
+## Live listening results
+
+- **Pub.** Speech through the arch and through the side wall sounded
+  convincing. The voice stays at the speaker's position, which fits
+  the impression of hearing someone through the wall. Making it seem
+  to come from the doorway remains deferred.
+- **Guild footbridge.** The boards muffled speech as intended. Giles
+  found the change a little abrupt when walking out from underneath.
+  Keep it as it stands. If this becomes distracting, try spreading the
+  paths vertically too. The current horizontal offsets can all clear
+  the edge together. This is a possible refinement, with no plans to
+  simulate sound reflecting off the surrounding buildings.
+- **Clock gallery.** Advanced showed 10% from distance alone at the
+  spots tried. Speech was too faint to judge the deck transition by
+  ear. The automated checks below distinguish the two paths. Giles
+  accepted the existing twelve-metre fade and gallery settings.
+
+## Implementation
 
 Giles approved the [first listening plan](VOICE-BETWEEN-PLAN.md),
 including the **four open rooms, guild footbridge, clock gallery, three
@@ -26,22 +43,21 @@ Reread [“What lies between two people” and “Not done”](https://github.co
 at that revision, the [site test header](https://github.com/gpjt/wwwad-core/blob/a740d69/test/tools/voice.cjs#L23)
 and [the Plain example](https://github.com/gpjt/wwwad-core/blob/a740d69/test/page/plain.js#L63).
 
-### What we agreed to try
+### Accepted settings
 
 - Supply `between` in `src/85-sound.js`. Keep the existing foot positions,
   camera-relative stereo, 12 m radius including height, four speaker
   slots, controls, consent and town mix. Core owns playback. No server,
   protocol or place file change is needed for this option.
-- Start with a clear path returning `null`. For one timber crossing try
+- Return `null` for a clear path. For one timber crossing use
   gain 0.35 and 1,500 Hz, for stone 0.20 and 900 Hz, and for several
   crossings 0.06 and 500 Hz. Return only `gain` and `lowpassHz`. Both
   affect the voice and its echo send. Leave the distance curve intact.
-  Start without caching or extra smoothing.
-- **Giles will judge the wall settings and edge behaviour by ear.** The
-  numbers and opening approximations are untested. Keep the lutes, wind,
-  gulls and clock independent. Leave other buildings and stair flights
+  Core handles smoothing. The site does no caching.
+- Keep the lutes, wind, gulls and clock independent.
+  Leave other buildings and stair flights
   for later. Core has deferred sound appearing to come through a doorway
-  and a distinct echo for each room. Neither blocks the trial.
+  and a distinct echo for each room.
 - **Muffling and even silence give no privacy.** Nearby speech still
   reaches the listener's page and uses a server slot. Four speakers
   behind a wall could displace a fifth in view. Keep this explicit in
@@ -152,10 +168,12 @@ The [two-browser cases](../test/site.cjs) passed with simulated speech,
 including nine returns to a clear path. The gallery cases distinguished
 the open path, the boards alone and the workshop lintel plus boards at
 the same distance. The separate town sound and audition checks passed.
-These checks use simulated sign-in and audio. They leave the following
-listening decisions to Giles.
+The two-browser checks use simulated sign-in and audio. The live
+observations above cover the comparisons Giles made by ear.
 
 ## Listening trial
+
+To repeat the checks after future changes, use the following route.
 
 Sign in and join in on two browsers over localhost or HTTPS. Use
 headphones to avoid feedback. Turn on both loudspeakers and one mic.

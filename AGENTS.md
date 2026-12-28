@@ -95,8 +95,9 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   four rooms and two timber decks. Return `null` for clear paths, and
   only `gain` and `lowpassHz` for obstructions. Leave the distance curve
   to core and keep the town's own wall filters. Nearby speech is still
-  sent. Muffling on a listener's page offers no privacy. See the
-  [decisions and listening trial](docs/VOICE-BETWEEN-DECISIONS.md).
+  sent. Muffling on a listener's page offers no privacy. Giles accepted
+  the settings in `ad9b5e8`, including the fairly sharp transition at
+  the bridge edge. See the [live listening results](docs/VOICE-BETWEEN-DECISIONS.md#live-listening-results).
 - `src/85-sound.js` binds after `net.bind()`. Keep `me` at the visitor's
   feet, `where` at each drawn position, and `right` relative to the camera.
   The shared controls restore the visitor's listening preference on their
