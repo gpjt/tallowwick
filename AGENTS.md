@@ -17,7 +17,9 @@ The lead agent may use sub-agents at its discretion throughout this
 project. The lead agent retains overall creative direction and
 responsibility for the final result.
 
-See `docs/MILESTONES.md` for the next ideas. The owner has deferred
+See `docs/MILESTONES.md` for the next ideas. Giles has paused new
+milestones pending core's customisable avatars for visitors and bots.
+The owner has deferred
 the simulation proposal in `docs/SHARED-INTERACTIONS.md`. Discuss it
 before building reactive hens or any service for shared interactions.
 Scheduled events can use the browser's clock independently of WWWAD.

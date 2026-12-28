@@ -1,7 +1,9 @@
 # What might Tallowwick do next?
 
-The [design notes](DESIGN.md) describe the town as it stands. These are
-ideas to try. The [simulation proposal](SHARED-INTERACTIONS.md)
+The [design notes](DESIGN.md) describe the town as it stands.
+**New milestones are on hold** while core adds customisable avatars
+for visitors and bots. Revisit the remaining ideas once we know what
+the new avatars support. The [simulation proposal](SHARED-INTERACTIONS.md)
 is parked until we discuss how visitors should affect the same scene.
 
 ## What we learnt from one visit
@@ -70,11 +72,17 @@ is a Guild receptionist of impeccable manners and very little help.
 Keep conversational bots in their own repositories. Anyone should be
 able to bring a new character to town without changing the scene.
 
-## 5. A municipal incident · ready for review
+## 5. A municipal incident · complete and live
 
-The [clock incident](DESIGN.md#a-municipal-incident) and Four Lutes
-now use town time. Compare the gallery and the square with two people.
-See the [preview links](../README.md#catching-the-clock-in-the-act).
+Giles confirmed the deployment of `b81de29`. The [clock incident](DESIGN.md#a-municipal-incident)
+starts every hour on the UTC hour. Watch the councillors from the
+gallery or stand in Clock Wynd to see the boot fly from the upstairs
+pub window towards the clock spindle.
+
+The clock and the Four Lutes use each device's clock to put visitors
+at the same point in the performance, even if they arrive halfway
+through. The [preview links](../README.md#catching-the-clock-in-the-act)
+let you catch the incident without waiting for the hour.
 
 ## 6. The Bleeding Rainbow
 
