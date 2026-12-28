@@ -90,12 +90,13 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   explicit press in this visit. Never enable it from a saved preference,
   a link or site code. Never record, measure, log or forward microphone
   audio. Core sends it only to nearby denizens.
-- `place.json` sets the twelve-metre radius. It includes height. Walls
-  and floors currently have no effect on speech. The paper review with
-  core is complete. **Wait for Giles to request implementation** when he
-  can listen with two browsers. Start with [the decisions and exact
-  future core pin](docs/VOICE-BETWEEN-DECISIONS.md). Keep the town's
-  own wall filters. Muffling on a listener's page offers no privacy.
+- `place.json` sets the twelve-metre radius including height.
+  `src/84-voice-path.js` traces three paths at head height through the
+  four rooms and two timber decks. Return `null` for clear paths, and
+  only `gain` and `lowpassHz` for obstructions. Leave the distance curve
+  to core and keep the town's own wall filters. Nearby speech is still
+  sent. Muffling on a listener's page offers no privacy. See the
+  [decisions and listening trial](docs/VOICE-BETWEEN-DECISIONS.md).
 - `src/85-sound.js` binds after `net.bind()`. Keep `me` at the visitor's
   feet, `where` at each drawn position, and `right` relative to the camera.
   The shared controls restore the visitor's listening preference on their
@@ -214,7 +215,8 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the Interstice door with and without its picture
 npm run test:presence    # two browsers and the real server: seeing each other, chat
-npm run test:voice       # simulated microphone, stereo direction, mixer and UI
+npm run test:voice       # geometry, simulated microphone, walls, stereo, mixer and UI
+node test/voice-path.cjs # quick check of the built town's paths without a server
 node test/music.cjs      # the built town, spatial audio and the credits
 node test/audition.cjs   # the standalone music room
 npm run shot -- incident.json  # clock procession, square and aftermath

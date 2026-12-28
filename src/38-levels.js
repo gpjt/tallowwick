@@ -2,6 +2,13 @@
 // the paving and the walking surface use the same cuts. Bridges keep
 // their lower floor, and only the upper walk meets their balustrades.
 const cutouts=[];
+// These two wooden walks have air on both sides. Use the same edges
+// for walking and for voices passing through the boards.
+const timberDecks=[];
+function timberDeck(x0,x1,z0,z1,y) {
+  timberDecks.push({x0,x1,z0,z1,y});
+  standOn(x0,x1,z0,z1,y);
+}
 function terrace(x0,x1,z0,z1,y) {
   cutouts.push({x0,x1,z0,z1});
   standOn(x0,x1,z0,z1,y);
@@ -81,7 +88,7 @@ function upperWalks() {
       box(g,i%2?0xa35e50:0xb97864,x,.2+i*.4,-24,.32,.39,3.13);
   }
   flight(g,4,0,-24,11,3,-24,3);
-  standOn(11,16,-25.5,-22.5,3);
+  timberDeck(11,16,-25.5,-22.5,3);
   for(let i=0;i<16;i++)
     timber(g,i%2?0xb56136:0xd08b4d,11+(i+.5)*5/16,2.925,-24,5/16-.013,.15,3.15);
   for(const z of [-25.44,-22.56]) {
@@ -115,7 +122,7 @@ function upperWalks() {
   const passage=group(g,-4.76,0,-24.86);
   passage.rotation.y=PI/2;
   lantern(passage,0,2.11);
-  standOn(-5,2,-21,-18.5,9);
+  timberDeck(-5,2,-21,-18.5,9);
   timber(g,copper,-1.5,8.84,-19.75,7.2,.32,2.5);
   for(const x of [-4.94,1.94]) rail(g,x,9,-21,x,9,-18.56,8.6);
   rail(g,-4.94,9,-18.56,1.94,9,-18.56,8.6);

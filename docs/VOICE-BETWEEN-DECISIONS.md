@@ -2,11 +2,9 @@
 
 26 December 2026 · Handover for whoever resumes work on Tallowwick
 
-**The paper review is complete. Wait for Giles to ask for implementation
-when he is home and can listen with two browsers.** The site still pins
-core `39b4d7e`. Speech currently travels through walls and floors unchanged.
-No site implementation, automated trial, listening trial or deployment
-of this feature has taken place.
+**28 December 2026.** Giles gave the go-ahead for implementation.
+The first pass uses `src/84-voice-path.js` and core `a740d69`.
+The material settings still need a [listening trial](#listening-trial).
 
 ## Where to resume
 
@@ -17,8 +15,8 @@ table, coordinates and listening checks. Keep it alongside the answers
 below. The earlier [requirements](VOICE-ACOUSTICS.md) and
 [proposal review](VOICE-BETWEEN-REVIEW.md) explain the intended experience.
 
-When Giles asks, use this exact **wwwad-core** revision in the dependency
-and lockfile. It supersedes both review revisions.
+The dependency and lockfile use this **wwwad-core** revision, replacing
+`39b4d7e`. It supersedes both review revisions.
 
 ```text
 a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e
@@ -27,7 +25,6 @@ a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e
 Reread [“What lies between two people” and “Not done”](https://github.com/gpjt/wwwad-core/blob/a740d69/docs/VOICE.md#what-lies-between-two-people)
 at that revision, the [site test header](https://github.com/gpjt/wwwad-core/blob/a740d69/test/tools/voice.cjs#L23)
 and [the Plain example](https://github.com/gpjt/wwwad-core/blob/a740d69/test/page/plain.js#L63).
-The currently installed dependency predates the feature.
 
 ### What we agreed to try
 
@@ -66,7 +63,6 @@ The diff from `9dee63a` changes only that number in the guide.
 ### Answers in the original order
 
 These are the maintainer's explanations and the revised guide's contract.
-They have yet to be exercised here.
 
 1. **Speaker limit.** The server uses the place's `voices`, four by
    default. The guide's conflicting fixed maximum was corrected.
@@ -147,14 +143,44 @@ They have yet to be exercised here.
     loud voices together can distort. The JSON export still covers the
     shared mix and tuning. Record site-specific wall settings separately.
 
-## What remains
+## Automated checks on 28 December
 
-No further reply to core is pending. After the go-ahead, verify the
-actual positions before accepting the cases. Only the original pub
-and bridge triples had been checked in the built scene. Follow the
-[site checks](../AGENTS.md#voice-and-town-sounds) and the plan's
-two-person listening trial, including phone, desktop, headphones,
-Places jumps and mic restarts. Check lute behaviour on iPhone too.
-The earlier Safari concern remains unconfirmed. Update the descriptions
-of current speech in the README, design notes and agent instructions
-once the behaviour changes.
+The full suite passed in Chromium. The [geometry check](../test/voice-path.cjs)
+verified standing space and height at the 21 pairs in the built scene,
+checked both directions and exercised the ceiling and foundation separately.
+The [two-browser cases](../test/site.cjs) passed with simulated speech,
+including nine returns to a clear path. The gallery cases distinguished
+the open path, the boards alone and the workshop lintel plus boards at
+the same distance. The separate town sound and audition checks passed.
+These checks use simulated sign-in and audio. They leave the following
+listening decisions to Giles.
+
+## Listening trial
+
+Sign in and join in on two browsers over localhost or HTTPS. Use
+headphones to avoid feedback. Turn on both loudspeakers and one mic.
+The [mix controls](../README.md#tuning-the-sites-mix) include the
+nearest voice's distance, gain and cutoff under Advanced. Add
+`#position=on` to see foot coordinates. Approximate positions are fine.
+
+1. Put the speaker just inside the pub at `[3.73, 0, -12.1]`, facing
+   the arch. Listen outside at `[3.73, 0, -9.1]`, then round the corner
+   at `[0.73, 0, -12.1]`. Both spots are three metres away. Aim for
+   clear words through the opening and a quieter, harder-to-follow
+   voice through the wall. Walk back slowly past the jamb. Turn on the
+   spot to check stereo without changing the amount of muffling.
+2. Compare the stone workshop wall with its doorway. Try the guild
+   bridge with the speaker in the middle and the listener first on
+   the upper walk and then directly below. At the gallery, compare
+   the rail and a step back while someone talks from Clock Wynd.
+   The [21 pairs](VOICE-BETWEEN-PLAN.md#proposed-cases-for-voicebetween-in-testsitecjs)
+   include the exact spots and expected results.
+3. Swap roles. Try a mic restart behind a wall and a Places jump during
+   a sentence. Listen for bursts of clear speech, a sharp echo or a
+   filter that stays on. Compare with Town sounds down, then bring them
+   back. Check the balance beside the lutes on desktop and phone. The
+   earlier Safari concern about lute fades remains unconfirmed.
+
+Record wall feedback separately from the mix JSON. Note the two
+positions, whether the words were too easy or too hard to follow, and
+whether the change felt natural. No further reply to core is pending.

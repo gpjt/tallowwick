@@ -18,6 +18,7 @@ function bindSound() {
   if (net.client) voice = wwwadVoice({
     client: net.client,
     me: () => [P.x, P.gy, P.z],
+    between: voiceBetween,
     where(id) {
       const v = net.visitors.get(id);
       return v ? [v.x, v.y, v.z] : null;

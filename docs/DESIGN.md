@@ -181,10 +181,18 @@ in step with their boots. Reduced motion disables the stride and blinking.
 ### Talking in town
 
 Core places each voice relative to the camera and the other visitor's
-drawn position. Voices fade from full volume at 1.5 metres to silence
-at 12 metres in a straight line. Walls and floors do not block speech.
-At nine metres above the street, the clock gallery is close enough
-to hear someone just below.
+drawn position. In the open, voices fade from full volume at 1.5 metres
+to silence at 12 metres in a straight line. A story told in the pub
+should come through the arch clearly. Step round the corner and the
+wall softens the consonants. Masonry at the guild and workshop muffles
+more than timber at the pub or Mildred's. At nine metres above the
+street, someone at the gallery rail can still hear a faint voice over
+the edge. Step back and the boards muffle it, as on the guild bridge.
+
+Three paths at head height give the doorway a softer edge. They only
+affect the speaker and their contribution to the echo. Market stalls,
+furniture, sealed houses and stairs are outside this first pass. Walls
+offer no privacy. The listener's browser still receives nearby speech.
 
 The loudspeaker controls both the town and the people nearby. Each
 has a separate slider. Keep the four lutes at their usual level while

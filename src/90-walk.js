@@ -101,7 +101,7 @@ async function main() {
 function installDebug() {
   window.__dbg = {
     get voice() { return voice; }, get sound() { return sound; },
-    townTime, incidentTime,
+    townTime, incidentTime, voiceBetween, resolve,
     loaded: () => portalPicture,
     // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
     view(s) {

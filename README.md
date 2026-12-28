@@ -151,10 +151,16 @@ for their voices. To speak, press the microphone and allow access in
 your browser. The microphone always starts off. Use its own button to
 stop transmitting. Watchers can listen to the town. Bots have no voice.
 
-You hear up to four nearby speakers. Voices are at full volume within
-1.5 metres and fade to silence at twelve metres. Height counts. Walls
-and floors do not block speech, so someone just outside the pub can
-hear you inside.
+You hear up to four nearby speakers. In the open, voices are at full
+volume within 1.5 metres and fade to silence at twelve metres. Height
+counts. Stand just inside the pub and talk to someone outside the arch.
+As they walk round the corner into Clock Wynd your voice should become
+quieter and muffled. The other three open buildings, the guild bridge
+and the clock gallery also affect what you hear.
+
+**Walls offer no privacy.** Nearby speech still reaches the listener's
+browser, which applies the effect locally. A muffled speaker still takes
+one of the four places.
 
 Use HTTPS or localhost for the microphone. The [deployment guide](docs/DEPLOY.md#voice)
 describes the two-person check. For a development VM use the localhost
@@ -168,6 +174,11 @@ appear once you've joined in. Try listening beside the lutes and inside
 the pub. Balance **Voices** against **Town sounds**, then open **Advanced**
 to adjust the reverb. Press **Copy settings as JSON** at the bottom and
 send the full result to the person updating the site's defaults.
+
+Advanced also shows how much the town muffles the nearest speaker.
+The JSON covers the overall mix. To tune the walls, report the two
+positions separately and how clear the voice was in each case.
+See the [listening trial](docs/VOICE-BETWEEN-DECISIONS.md#listening-trial).
 
 Once the new defaults are live, reload and use **Reset the mix** and
 **Reset advanced** in each browser you used for tuning. Otherwise your

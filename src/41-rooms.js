@@ -233,7 +233,7 @@ function furnishedRoom(spec) {
     else if(part.material===townPaint) part.material=painted;
     part.castShadow=false;
   });
-  rooms.push({room,x,y,z,turn,door,h,w,d});
+  rooms.push({room,x,y,z,turn,door,h,w,d,masonry:spec.masonry});
 }
 
 // From behind or beside a building the outer walls hide its contents.
@@ -263,13 +263,13 @@ function interiors() {
       [-1.6,1.97,-1.23,1.75,0xffc066,2.03],[2.28,1.59,-2.9,1,0xff658c,1.04]]
   });
   furnishedRoom({
-    x:14.2,y:3,z:-18,turn:-1,w:10,d:8,h:4,door:-3.8,bounds:[-5.3,5,-8.42,.4],
+    x:14.2,y:3,z:-18,turn:-1,w:10,d:8,h:4,door:-3.8,masonry:true,bounds:[-5.3,5,-8.42,.4],
     wall:0xffcf85,trim:0x0b646d,inside:0xf0b66e,fill:0x9996a3,decorate:guildOffice,
     lights:[[-3.1,2.3,-4.97,1.9,0xffc177,1.67],[0,2.7,-4.74,1.69,0xffdf8d,1.55],
       [3.1,2,-4.95,1.8,0xffc17b,1.78],[1,2.74,-1.59,2,0xffcd86,1.73]]
   });
   furnishedRoom({
-    x:0,y:0,z:-23.085,w:3.83,d:3.83,h:9.06,door:0,bounds:[-2,2,-3.915,.305],
+    x:0,y:0,z:-23.085,w:3.83,d:3.83,h:9.06,door:0,masonry:true,bounds:[-2,2,-3.915,.305],
     wall:0xe9a551,trim:0x24656a,inside:0x25546a,fill:0x7780a3,decorate:clockWorkshop,
     lights:[[-.64,1.62,-1.18,1,0xffba57,2.13],[.93,2.36,-1.81,1.25,0xffda73,1.45],
       [-1.19,4.52,-2.26,1.81,0xfe9938,2.4],[.54,7.2,-1.67,1.79,0x72c9ff,2.46]]
