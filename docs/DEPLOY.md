@@ -320,6 +320,16 @@ reloading nginx. See `node_modules/wwwad-core/docs/STATIC.md`.
 click leaves the pointer free, and clicking the Four Lutes' sign
 opens the music credits.
 
+## Keyboard controls and joining in
+
+**Verified in production on 30 December 2026.** The full update to
+`cbdadd9` brought in core `081245f` and walk `a6aa1fd` with custom
+avatars still off. After the restart, the owner confirmed that visitors
+can still walk with W A S D and use the mouse as before. The arrow keys
+now turn and tilt the view. The **Join in** and **You** panels matched
+apart from the button labels. The service log showed the owner signing
+in and out.
+
 ## Voice
 
 **Verified in production on 22 December 2026.** The owner confirmed
