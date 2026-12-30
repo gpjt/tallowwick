@@ -3,6 +3,9 @@
 const timberVoice = { gain: .35, lowpassHz: 1500 };
 const stoneVoice = { gain: .20, lowpassHz: 900 };
 const severalWalls = { gain: .06, lowpassHz: 500 };
+// Keep the listening trial's head height at both ends. Using the local
+// camera height for both people would give different paths in reverse.
+const voiceHeight = 1.68;
 
 // Clip a head-height segment to each room. Its entry and exit can both
 // matter, even when both people are outside. Parameter t runs from 0 to 1.
@@ -55,7 +58,7 @@ function voiceRay(x, y, z, dx, dy, dz) {
 }
 
 function voiceBetween({me, them}) {
-  const x = me[0], y = me[1]+walker.body.eye, z = me[2];
+  const x = me[0], y = me[1]+voiceHeight, z = me[2];
   const dx = them[0]-x, dy = them[1]-me[1], dz = them[2]-z;
   // Two parallel paths 20 cm either side soften the transition at a jamb.
   // Offset both ends equally so swapping the visitors gives the same answer.

@@ -42,7 +42,7 @@ class RooftopSounds {
     this.yaw=yaw;
     // Both flights cover half the change in sound. The landing is at 4 m,
     // the gallery at 9 m. Start with the former landing's gain and tone.
-    const height=clamp(y-walker.body.eye,0,9);
+    const height=clamp(y-walker.eyes.up,0,9);
     const climb=height<=4 ? .5*height/4 : .5+.5*(height-4)/5;
     const openGain=THREE.MathUtils.lerp(.38116,1,climb);
     const inside=rooms.some(r=>y>=r.y && y<r.y+r.h && Math.abs(x-r.x)<r.w/2 &&

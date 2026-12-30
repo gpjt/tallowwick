@@ -30,7 +30,7 @@ remain untested by the template authors.
 | Service | `tallowwick`, from `deploy/tallowwick.service` |
 | Port | 8769, on `127.0.0.1` |
 | Settings | `/etc/wwwad/tallowwick.env` |
-| Who may join in | `/etc/wwwad/allowed.txt` |
+| Who may join in | Google accounts except those in `/etc/wwwad/tallowwick-blocked.txt` |
 | nginx | `/etc/nginx/wwwad/tallowwick.conf`, from `deploy/nginx.conf` |
 | Public pictures | `/opt/tallowwick/static/pictures/` served by nginx at `/static/pictures/` |
 
@@ -39,6 +39,36 @@ The version is pinned in `package.json`. The development preview uses
 port 8780 and serves pictures itself. Keep every folder listed in
 `place.json` under `static` public and readable by nginx. Keep the
 music source in `assets/` outside those folders.
+
+## Who can join
+
+Anyone can watch. An empty blocklist lets anyone with a Google account
+join in, chat and use voice. Custom avatars are off. Bots still need a
+key in the [bot list](#bots). Keep the shared `/etc/wwwad/allowed.txt`
+intact for sites that still use it.
+
+**Keep the service journal private.** Arrival lines include a visitor's
+chosen name and Google email address, even on an allowlist. Inspect the
+log locally and never paste it into chat or a bug report.
+
+To block an account, find the relevant arrival by time and name, then
+add the exact Google address on its own line. Leave dots in place.
+
+```
+sudo journalctl -u tallowwick --since "2 hours ago" --no-pager | grep 'arrived$'
+sudoedit /etc/wwwad/tallowwick-blocked.txt
+```
+
+Edits apply on the next connection. An existing visitor can stay until
+they disconnect. To apply a block immediately, restart the service,
+which briefly disconnects everyone.
+
+```
+sudo systemctl restart tallowwick
+```
+
+Blocked accounts can still watch. A block applies to just that account.
+If the file is missing or unreadable, nobody can join with Google.
 
 ## Setting up a new machine
 
@@ -130,21 +160,19 @@ itself says.
    echo "WWWAD_GOOGLE_CLIENT_ID=$CID" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
-   echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
+   echo "WWWAD_BLOCKED_EMAILS=/etc/wwwad/tallowwick-blocked.txt" | sudo tee -a $F > /dev/null
    echo "WWWAD_SERVE_STATIC=no" | sudo tee -a $F > /dev/null
    unset CID CSECRET
    ```
 
-   If the designated list already exists and covers the intended
-   visitors, leave it alone. To create a new list, put one Google
-   account address per line, starting with your own. If using a
-   separate list for this site, adjust `WWWAD_ALLOWED_EMAILS` above
-   and the path in these commands.
+   Create the site's blocklist if missing, preserving any entries.
+   A site with Google sign-in needs exactly one of `WWWAD_BLOCKED_EMAILS`
+   and `WWWAD_ALLOWED_EMAILS`.
 
    ```
-   sudoedit /etc/wwwad/allowed.txt
-   sudo chown root:wwwad /etc/wwwad/allowed.txt
-   sudo chmod 640 /etc/wwwad/allowed.txt
+   sudo touch /etc/wwwad/tallowwick-blocked.txt &&
+   sudo chown root:wwwad /etc/wwwad/tallowwick-blocked.txt &&
+   sudo chmod 640 /etc/wwwad/tallowwick-blocked.txt
    ```
 
 4. **The service.**
@@ -164,7 +192,8 @@ itself says.
 
    The log should say `listening on http://127.0.0.1:8769/` and should
    not carry a warning that no sign-in is set up. Expect a line saying
-   this server leaves `/static/pictures/` to nginx. Step 5 installs the rule.
+   anyone with a Google account may join except those on the blocklist.
+   This server leaves `/static/pictures/` to nginx. Step 5 installs the rule.
 
 5. **Install the site’s nginx configuration.** Test the configuration
    before reloading nginx.
@@ -230,8 +259,8 @@ Then in a browser:
    Walk through and press Back to return.
 5. On a phone: walk, look, and open the chat.
 
-If signing in fails, `docs/SIGN-IN-SETUP.md` has a section on what goes
-wrong. The server's own account of it is in:
+If signing in fails, see core's `docs/SIGN-IN-SETUP.md`. Inspect the
+server log privately.
 
 ```
 sudo journalctl -u tallowwick -n 50
@@ -249,8 +278,8 @@ sudo systemctl restart tallowwick
 
 `npm ci` empties `node_modules`, which takes the server's Python
 environment with it; that is why `uv sync` runs every time, and why the
-service is restarted. A restart drops everyone for a few seconds; pages
-reconnect by themselves.
+service is restarted. A restart drops everyone for a few seconds. Pages
+reconnect by themselves, but visitors should reload to get the new client.
 
 After a few seconds, check the log and repeat [Checking it](#checking-it).
 
@@ -266,6 +295,41 @@ sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull --ff-only && npm run bu
 ```
 
 Replacing a picture at the same path only needs a pull.
+
+### Switching an existing installation to the blocklist
+
+First run the full update above with the original allowlist in place.
+Core `55b4e5f` supports both policies. An older server may fail to start
+with the new setting. This one-time procedure assumes Tallowwick's
+original shared allowlist path. It leaves the other sites alone.
+
+```
+sudo touch /etc/wwwad/tallowwick-blocked.txt &&
+sudo chown root:wwwad /etc/wwwad/tallowwick-blocked.txt &&
+sudo chmod 640 /etc/wwwad/tallowwick-blocked.txt &&
+sudo -u wwwad test -r /etc/wwwad/tallowwick-blocked.txt &&
+sudo grep -Fxq 'WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt' /etc/wwwad/tallowwick.env &&
+sudo sed -i 's|^WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed\.txt$|WWWAD_BLOCKED_EMAILS=/etc/wwwad/tallowwick-blocked.txt|' /etc/wwwad/tallowwick.env &&
+sudo systemctl restart tallowwick
+```
+
+Wait a few seconds. Check the current run of the service.
+
+```
+systemctl is-active tallowwick
+sudo journalctl -u tallowwick "_SYSTEMD_INVOCATION_ID=$(systemctl show -p InvocationID --value tallowwick)" --no-pager -o cat |
+  grep -Eo 'Tallowwick: (anyone with a Google account may join in, but for those listed in /etc/wwwad/tallowwick-blocked\.txt|listening on http://127\.0\.0\.1:8769/)'
+```
+
+Expect `active`, the message naming the blocklist, and the listener on
+port 8769. Try joining with an account outside the former allowlist.
+To restore the previous policy, reverse the setting and restart before
+rolling back to an older server.
+
+```
+sudo sed -i 's|^WWWAD_BLOCKED_EMAILS=/etc/wwwad/tallowwick-blocked\.txt$|WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt|' /etc/wwwad/tallowwick.env &&
+sudo systemctl restart tallowwick
+```
 
 ### Moving the picture to nginx
 
@@ -329,6 +393,13 @@ can still walk with W A S D and use the mouse as before. The arrow keys
 now turn and tilt the view. The **Join in** and **You** panels matched
 apart from the button labels. The service log showed the owner signing
 in and out.
+
+After an update to the visitor code, check with two browsers. Stand two
+metres apart on flat ground facing one another with both views level.
+The taller visitor should see the other's eyes slightly below centre
+and the shorter one slightly above. In **You**, change name and robe
+colour while speaking. The camera should follow the new character's
+height and the microphone should resume without a second press.
 
 ## Voice
 

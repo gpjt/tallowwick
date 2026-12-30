@@ -8,6 +8,7 @@
 // ===========================================================================
 
 const VISITOR_MAX = 32;
+const EYES = 1.636; // All six faces pivot at the eye line, in metres above the feet at scale 1.
 let drawVisitors = () => 0;
 
 // The same six characters appear in the colour picker and in town.
@@ -110,7 +111,7 @@ function buildVisitors() {
       put(boots,joint);
     }
     const nod=clamp(v.pitch||0,-.55,.55);
-    head.multiplyMatrices(body,local.makeRotationX(-nod*.65).setPosition(0,1.636,.03));
+    head.multiplyMatrices(body,local.makeRotationX(-nod*.65).setPosition(0,EYES,.03));
     put(face,head,skin);
     put(features,head);
     put(hair[look.style],head,locks);
@@ -187,6 +188,7 @@ const net = wwwadVisitors({
   camera, view: canvas, headHeight: 2.02,                   // names go this far above a figure's feet
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
   swatches: ROBES,
+  worn: (_, drawn) => walker.setBody({ eye: EYES * drawn.s * drawn.tall }),
   dress(v,n) {
     v.look=denizenFor(v.colour);
     v.blinkOffset=n*1.41;

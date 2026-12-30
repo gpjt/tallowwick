@@ -43,6 +43,10 @@ in the visitor's chosen colour. Give the clothing just a little wear.
 Keep the six colour and character pairings in `DENIZENS` in
 `src/80-visitors.js`. The join portrait and the figure in town should
 match, whatever name the visitor chooses.
+Keep `EYES` at the head pivot in `src/80-visitors.js`. The view uses
+the same vertical scale as the drawn figure, via `worn`. Wind and gulls
+use height above street level after subtracting the current eye height.
+Keep the voice rays at the listening trial's common height in both directions.
 
 The Alchemist's Arms shares a wall with the Guild of Licensed
 Intermediaries in the full town. The pub's “No affiliation with next
@@ -164,7 +168,9 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   `textContent` to show them.
 - **Keys never go in the repository, in the page, or in a conversation
   with an agent**: Google's client secret, the session secret, bot
-  keys. Nor does the list of people allowed to join in. They live in
+  keys. Keep both allowed and blocked addresses private. Arrival logs
+  include the visitor's Google email address. Never ask for raw logs.
+  Secrets and lists live in
   files on the machine, outside the repository (`docs/DEPLOY.md`,
   `docs/PYTHONANYWHERE.md`). The same goes for a PythonAnywhere API
   token. Do
@@ -221,6 +227,7 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the Interstice door with and without its picture
 npm run test:presence    # two browsers and the real server: seeing each other, chat
+node test/eyes.cjs       # blocklist, eye contact and mic through a change in You
 npm run test:voice       # geometry, simulated microphone, walls, stereo, mixer and UI
 node test/voice-path.cjs # quick check of the built town's paths without a server
 node test/music.cjs      # the built town, spatial audio and the credits
@@ -330,6 +337,8 @@ Exclude that instance from updates, monitoring and release checks.
   work from that and from the logs the guide names.
 - **Push first.** The guide clones the owner's repository, so what is
   not pushed is not deployed.
+- Production uses `WWWAD_BLOCKED_EMAILS` for Tallowwick. Leave the
+  shared allowlist for the other sites and the separate bot list alone.
 - **Never ask to see a secret**, the API token included, and never ask
   for a command's output when that output would show one. The guides'
   commands write secrets to files without showing them; keep it so.

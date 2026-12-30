@@ -39,6 +39,7 @@ Then open `http://localhost:8780/`. You start in Market lane.
 Walk with W A S D and hold Shift to hurry. Drag or use the arrow keys
 to look around. Left and right turn, up and down tilt the view. On a
 phone, the left thumb walks and the right looks.
+When you join in, the view moves to your character's eye height.
 
 Without sign-in set up, **there is no sign-in button**. Everyone can
 walk as a watcher, but nobody can join in or chat. The presence test
@@ -47,7 +48,8 @@ when the preview has no sign-in.
 
 For development, follow Part 1 of
 `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`, then skip to “What to
-do with the keys”, “The list of allowed emails” and “Checking it works”.
+do with the keys”, “The site's list of emails” and “Checking it works”.
+You can keep a local allowlist while production uses a blocklist.
 Use port 8780 here. For `http://localhost:8780/`, register the callback
 `http://localhost:8780/auth/google/callback`. If the server runs on
 another machine, forward port 8780 over SSH and open the localhost URL
@@ -65,6 +67,17 @@ It takes several minutes: it opens the page in a headless browser as a
 desktop and as a phone, walks the routes in `test/walk.json`, and runs
 two browsers against the real server. The voice test uses a sound file
 in place of a microphone and needs no Google account.
+
+After building, check eye contact and the public sign-in policy separately.
+
+```
+node test/eyes.cjs
+```
+
+Look at `shots/eyes-tall.jpg` and `shots/eyes-short.jpg`. The two
+visitors face each other two metres apart. The test also changes a
+character while speaking and blocks a simulated account on the test
+server. It uses a temporary list.
 
 ## Editing the town
 
@@ -112,6 +125,11 @@ at [tallowwick.gpjt.dev](https://tallowwick.gpjt.dev/). It covers
 systemd, nginx and Google sign-in. Production uses port 8769 and the
 development server uses 8780.
 
+Anyone can watch. Production uses a [blocklist](docs/DEPLOY.md#who-can-join)
+so anyone with a Google account can join in unless blocked. Joining
+lets you appear in town, chat and speak. Other visitors see your chosen
+name. The server logs that name and your Google email address together.
+
 The [PythonAnywhere trial](docs/PYTHONANYWHERE.md) was a one-off
 proof of concept. That instance receives no updates or monitoring.
 
@@ -150,7 +168,9 @@ quartet, weather, birds and clock together.
 
 Sign in and join in to hear nearby people and get a separate slider
 for their voices. To speak, press the microphone and allow access in
-your browser. The microphone always starts off. Use its own button to
+your browser. The microphone starts off. If it's on when you change
+your name or colour, it stays open for up to eight seconds while you
+reconnect and resumes automatically on success. Use its own button to
 stop transmitting. Watchers can listen to the town. Bots have no voice.
 
 You hear up to four nearby speakers. In the open, voices are at full

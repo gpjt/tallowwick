@@ -29,9 +29,9 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
       view({place:5});
       const gallery=at(...camera.position.toArray(),Math.PI);
       view({walk:[.5,9],yaw:325,pitch:-9,ui:1});
-      const angle=camera.rotation.y;
-      return {gallery,near:at(.5,1.68,9,angle),reverse:at(.5,1.68,9,angle+Math.PI),
-              door:at(3.73,1.68,-11),wall:at(6,1.68,-11)};
+      const angle=camera.rotation.y, eye=camera.position.y-__dbg.P.y;
+      return {gallery,near:at(.5,eye,9,angle),reverse:at(.5,eye,9,angle+Math.PI),
+              door:at(3.73,eye,-11),wall:at(6,eye,-11)};
     });
     for(const [name,voices] of Object.entries(mixes))
       console.log(name,voices.map(v=>v.gain.toFixed(3)).join(' '));
@@ -68,9 +68,10 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     const outdoors=await page.evaluate(async()=>{
       const roof=__dbg.marketMusic.rooftops;
       const market=roof.exposure;
+      const eye=__dbg.camera.position.y-__dbg.P.y;
       // Check the actual room and bridge footprints at several heights.
       const at=(x,y,z)=>{
-        roof.listen({x,y:y+1.68,z},0);
+        roof.listen({x,y:y+eye,z},0);
         return roof.exposure;
       };
       const levels={market,under:at(13.5,0,-24),bridge:at(13.5,3,-24),
@@ -82,7 +83,7 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
       for(const effect of ['wind','gull']) {
         const c=new OfflineAudioContext(2,32000,32000);
         const sky=new roof.constructor(c,c.destination,c.createGain());
-        sky.listen({x:0,y:10.68,z:-19.35},Math.PI);
+        sky.listen({x:0,y:9+eye,z:-19.35},Math.PI);
         if(effect==='wind')sky.tick();
         else sky.cry(.1,1,730,true,1);
         const audio=await c.startRendering();
@@ -117,7 +118,8 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
           return Math.sqrt(sum/audio.length);
         });
       }
-      const rail={x:0,y:10.68,z:-19.35}, square={x:0,y:1.68,z:1};
+      const eye=__dbg.camera.position.y-__dbg.P.y;
+      const rail={x:0,y:9+eye,z:-19.35}, square={x:0,y:eye,z:1};
       return {quiet:await render(3599,rail),fiveMinutes:await render(304.5,rail),bell:await render(3604.5,rail),
         market:await render(4.5,square),late:await render(5.1,rail),
         turn:await render(4.5,rail,Math.PI/2),crash:await render(15,rail),
