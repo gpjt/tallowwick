@@ -30,7 +30,7 @@ remain untested by the template authors.
 | Service | `tallowwick`, from `deploy/tallowwick.service` |
 | Port | 8769, on `127.0.0.1` |
 | Settings | `/etc/wwwad/tallowwick.env` |
-| Who may join in | Google accounts except those in `/etc/wwwad/tallowwick-blocked.txt` |
+| Who may join in | Google accounts except those in `/etc/wwwad/blocked.txt` |
 | nginx | `/etc/nginx/wwwad/tallowwick.conf`, from `deploy/nginx.conf` |
 | Public pictures | `/opt/tallowwick/static/pictures/` served by nginx at `/static/pictures/` |
 
@@ -42,10 +42,12 @@ music source in `assets/` outside those folders.
 
 ## Who can join
 
-Anyone can watch. An empty blocklist lets anyone with a Google account
-join in, chat and use voice. Custom avatars are off. Bots still need a
-key in the [bot list](#bots). Keep the shared `/etc/wwwad/allowed.txt`
-intact for sites that still use it.
+Anyone can watch. Anyone with a Google account can join in, chat and
+use voice unless the account is on the shared `/etc/wwwad/blocked.txt`.
+Edit that file once to block or unblock an account across every site
+that uses it. Custom avatars are off. Bots still need a key in the
+[bot list](#bots). Leave `/etc/wwwad/allowed.txt` intact for sites that
+still use it.
 
 **Keep the service journal private.** Arrival lines include a visitor's
 chosen name and Google email address, even on an allowlist. Inspect the
@@ -56,12 +58,13 @@ add the exact Google address on its own line. Leave dots in place.
 
 ```
 sudo journalctl -u tallowwick --since "2 hours ago" --no-pager | grep 'arrived$'
-sudoedit /etc/wwwad/tallowwick-blocked.txt
+sudoedit /etc/wwwad/blocked.txt
 ```
 
-Edits apply on the next connection. An existing visitor can stay until
-they disconnect. To apply a block immediately, restart the service,
-which briefly disconnects everyone.
+Each site reads changes on the next connection. Existing visitors can
+stay until they disconnect. To apply a block immediately in Tallowwick,
+restart its service. This briefly disconnects everyone in Tallowwick.
+Sessions in other sites continue until they reconnect there.
 
 ```
 sudo systemctl restart tallowwick
@@ -160,19 +163,25 @@ itself says.
    echo "WWWAD_GOOGLE_CLIENT_ID=$CID" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
-   echo "WWWAD_BLOCKED_EMAILS=/etc/wwwad/tallowwick-blocked.txt" | sudo tee -a $F > /dev/null
+   echo "WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt" | sudo tee -a $F > /dev/null
    echo "WWWAD_SERVE_STATIC=no" | sudo tee -a $F > /dev/null
    unset CID CSECRET
    ```
 
-   Create the site's blocklist if missing, preserving any entries.
-   A site with Google sign-in needs exactly one of `WWWAD_BLOCKED_EMAILS`
-   and `WWWAD_ALLOWED_EMAILS`.
+   Reuse the shared blocklist. On a new machine, create it once if
+   missing. An empty list lets all Google accounts join. A site with
+   Google sign-in needs exactly one of `WWWAD_BLOCKED_EMAILS` and
+   `WWWAD_ALLOWED_EMAILS`.
 
    ```
-   sudo touch /etc/wwwad/tallowwick-blocked.txt &&
-   sudo chown root:wwwad /etc/wwwad/tallowwick-blocked.txt &&
-   sudo chmod 640 /etc/wwwad/tallowwick-blocked.txt
+   if ! sudo test -e /etc/wwwad/blocked.txt; then
+     sudo touch /etc/wwwad/blocked.txt &&
+     sudo chown root:wwwad /etc/wwwad/blocked.txt &&
+     sudo chmod 640 /etc/wwwad/blocked.txt
+   fi
+   sudo -u wwwad test -f /etc/wwwad/blocked.txt &&
+   sudo -u wwwad test -r /etc/wwwad/blocked.txt &&
+   echo "Shared blocklist is readable"
    ```
 
 4. **The service.**
@@ -296,20 +305,21 @@ sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull --ff-only && npm run bu
 
 Replacing a picture at the same path only needs a pull.
 
-### Switching an existing installation to the blocklist
+### Switching an existing installation to the shared blocklist
 
 First run the full update above with the original allowlist in place.
 Core `55b4e5f` supports both policies. An older server may fail to start
 with the new setting. This one-time procedure assumes Tallowwick's
-original shared allowlist path. It leaves the other sites alone.
+original shared allowlist path. Only Tallowwick's settings change.
+Check the shared file before switching. If it is missing, confirm the
+path with the other sites before creating an empty file as in step 3
+of [Installing](#installing).
 
 ```
-sudo touch /etc/wwwad/tallowwick-blocked.txt &&
-sudo chown root:wwwad /etc/wwwad/tallowwick-blocked.txt &&
-sudo chmod 640 /etc/wwwad/tallowwick-blocked.txt &&
-sudo -u wwwad test -r /etc/wwwad/tallowwick-blocked.txt &&
+sudo -u wwwad test -f /etc/wwwad/blocked.txt &&
+sudo -u wwwad test -r /etc/wwwad/blocked.txt &&
 sudo grep -Fxq 'WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt' /etc/wwwad/tallowwick.env &&
-sudo sed -i 's|^WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed\.txt$|WWWAD_BLOCKED_EMAILS=/etc/wwwad/tallowwick-blocked.txt|' /etc/wwwad/tallowwick.env &&
+sudo sed -i 's|^WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed\.txt$|WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt|' /etc/wwwad/tallowwick.env &&
 sudo systemctl restart tallowwick
 ```
 
@@ -318,7 +328,7 @@ Wait a few seconds. Check the current run of the service.
 ```
 systemctl is-active tallowwick
 sudo journalctl -u tallowwick "_SYSTEMD_INVOCATION_ID=$(systemctl show -p InvocationID --value tallowwick)" --no-pager -o cat |
-  grep -Eo 'Tallowwick: (anyone with a Google account may join in, but for those listed in /etc/wwwad/tallowwick-blocked\.txt|listening on http://127\.0\.0\.1:8769/)'
+  grep -Eo 'Tallowwick: (anyone with a Google account may join in, but for those listed in /etc/wwwad/blocked\.txt|listening on http://127\.0\.0\.1:8769/)'
 ```
 
 Expect `active`, the message naming the blocklist, and the listener on
@@ -327,7 +337,7 @@ To restore the previous policy, reverse the setting and restart before
 rolling back to an older server.
 
 ```
-sudo sed -i 's|^WWWAD_BLOCKED_EMAILS=/etc/wwwad/tallowwick-blocked\.txt$|WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt|' /etc/wwwad/tallowwick.env &&
+sudo sed -i 's|^WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked\.txt$|WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt|' /etc/wwwad/tallowwick.env &&
 sudo systemctl restart tallowwick
 ```
 

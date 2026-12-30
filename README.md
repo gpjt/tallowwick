@@ -125,7 +125,7 @@ at [tallowwick.gpjt.dev](https://tallowwick.gpjt.dev/). It covers
 systemd, nginx and Google sign-in. Production uses port 8769 and the
 development server uses 8780.
 
-Anyone can watch. Production uses a [blocklist](docs/DEPLOY.md#who-can-join)
+Anyone can watch. Production uses a [shared blocklist](docs/DEPLOY.md#who-can-join)
 so anyone with a Google account can join in unless blocked. Joining
 lets you appear in town, chat and speak. Other visitors see your chosen
 name. The server logs that name and your Google email address together.

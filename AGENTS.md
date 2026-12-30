@@ -337,8 +337,9 @@ Exclude that instance from updates, monitoring and release checks.
   work from that and from the logs the guide names.
 - **Push first.** The guide clones the owner's repository, so what is
   not pushed is not deployed.
-- Production uses `WWWAD_BLOCKED_EMAILS` for Tallowwick. Leave the
-  shared allowlist for the other sites and the separate bot list alone.
+- Giles wants one blocklist across the public sites on virtua. Use
+  `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt`. Preserve its entries,
+  the shared allowlist for sites still using it and the separate bot list.
 - **Never ask to see a secret**, the API token included, and never ask
   for a command's output when that output would show one. The guides'
   commands write secrets to files without showing them; keep it so.
