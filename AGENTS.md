@@ -17,10 +17,13 @@ The lead agent may use sub-agents at its discretion throughout this
 project. The lead agent retains overall creative direction and
 responsibility for the final result.
 
-See `docs/MILESTONES.md` for the next ideas. Giles has paused new
-milestones pending core's customisable avatars for visitors and bots.
-The owner has deferred
-the simulation proposal in `docs/SHARED-INTERACTIONS.md`. Discuss it
+See `docs/MILESTONES.md` for the next ideas. New milestones remain
+on hold. Core supports custom avatars, but Giles wants them off for
+visitors and bots here. Leave `avatars` out of `place.json` until he
+asks to enable them.
+
+The owner has deferred the simulation proposal in
+`docs/SHARED-INTERACTIONS.md`. Discuss it
 before building reactive hens or any service for shared interactions.
 Scheduled events can use the browser's clock independently of WWWAD.
 Use `townTime()` in `src/01-town-time.js` for the quartet, hens and

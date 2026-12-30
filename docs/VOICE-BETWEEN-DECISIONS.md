@@ -4,7 +4,7 @@
 
 **Complete on 28 December 2026.** Giles accepted the settings in
 `ad9b5e8` after a two-browser listening trial on `tallowwick.gpjt.dev`.
-The implementation uses `src/84-voice-path.js` and core `a740d69`.
+That release used `src/84-voice-path.js` and core `a740d69`.
 
 ## Live listening results
 
@@ -32,8 +32,8 @@ table, coordinates and listening checks. Keep it alongside the answers
 below. The earlier [requirements](VOICE-ACOUSTICS.md) and
 [proposal review](VOICE-BETWEEN-REVIEW.md) explain the intended experience.
 
-The dependency and lockfile use this **wwwad-core** revision, replacing
-`39b4d7e`. It supersedes both review revisions.
+The voice release pinned this **wwwad-core** revision, replacing
+`39b4d7e`. See [package.json](../package.json) for the current pin.
 
 ```text
 a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e

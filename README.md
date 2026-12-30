@@ -36,8 +36,9 @@ npm run serve
 ```
 
 Then open `http://localhost:8780/`. You start in Market lane.
-W A S D or the arrow keys walk, dragging looks around. On a phone, the
-left thumb walks and the right looks.
+Walk with W A S D and hold Shift to hurry. Drag or use the arrow keys
+to look around. Left and right turn, up and down tilt the view. On a
+phone, the left thumb walks and the right looks.
 
 Without sign-in set up, **there is no sign-in button**. Everyone can
 walk as a watcher, but nobody can join in or chat. The presence test
@@ -79,8 +80,9 @@ Keep `PLACES` in `src/90-walk.js`, `arrivals` in `place.json` and the
 test positions in `test/site.cjs` in sync. Update walking routes for
 new surfaces and obstacles.
 
-To find the coordinates of a spot, stand on it with `#position=on`
-after the address: `http://localhost:8780/#position=on`.
+To find the coordinates of a spot, tick **Show my position** when
+joining in or in the **You** panel. You can also use
+`http://localhost:8780/#position=on` without signing in.
 
 ## Portals
 

@@ -1,9 +1,10 @@
 # What might Tallowwick do next?
 
 The [design notes](DESIGN.md) describe the town as it stands.
-**New milestones are on hold** while core adds customisable avatars
-for visitors and bots. Revisit the remaining ideas once we know what
-the new avatars support. The [simulation proposal](SHARED-INTERACTIONS.md)
+**New milestones are on hold.** Core now supports custom avatars for
+visitors and bots. Giles has left them off in Tallowwick for now.
+Revisit the remaining ideas when we decide how to use them here.
+The [simulation proposal](SHARED-INTERACTIONS.md)
 is parked until we discuss how visitors should affect the same scene.
 
 ## What we learnt from one visit
