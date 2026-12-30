@@ -307,6 +307,11 @@ Replacing a picture at the same path only needs a pull.
 
 ### Switching an existing installation to the shared blocklist
 
+**Completed on virtua on 30 December 2026.** After deploying `b0fd4ce`,
+Giles confirmed that the service was using `/etc/wwwad/blocked.txt`
+and signed in with a Google account outside the former allowlist.
+Bert was behind the bar. Routine updates can skip this switch.
+
 First run the full update above with the original allowlist in place.
 Core `55b4e5f` supports both policies. An older server may fail to start
 with the new setting. This one-time procedure assumes Tallowwick's
@@ -403,6 +408,12 @@ can still walk with W A S D and use the mouse as before. The arrow keys
 now turn and tilt the view. The **Join in** and **You** panels matched
 apart from the button labels. The service log showed the owner signing
 in and out.
+
+**Eye contact and microphone continuity verified on 30 December 2026.**
+The update to `b0fd4ce` included core `55b4e5f` and walk `59b59ac`.
+In two browsers on the live site, Giles confirmed that eye contact
+felt natural and the microphone stayed on through a character change.
+Custom avatars remain disabled.
 
 After an update to the visitor code, check with two browsers. Stand two
 metres apart on flat ground facing one another with both views level.
