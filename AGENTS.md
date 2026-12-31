@@ -328,6 +328,13 @@ The maintained deployment is `tallowwick.gpjt.dev`. Read
 of concept. Keep `docs/PYTHONANYWHERE.md` as a record of the trial.
 Exclude that instance from updates, monitoring and release checks.
 
+- Keep the [shared privacy page](https://wwwad.gpjt.dev/privacy.html)
+  linked from `src/80-visitors.js`. If a change affects what Tallowwick,
+  core or a bot keeps, logs, stores in the browser or sends elsewhere,
+  flag it to the owner before deployment so the page and its date can
+  be updated in `wwwad.gpjt.dev/pages/privacy.md`. See core's
+  `docs/PRIVACY.md`. After footer changes, check the link on a phone
+  beside sign-in and again after joining with one watcher present.
 - **You will usually not be on the machine.** The commands run in the
   owner's shell on their server, typed by them.
   Give one step at a time, each command in a command block, say what

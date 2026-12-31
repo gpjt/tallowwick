@@ -185,6 +185,7 @@ function visitorPortrait(pose) {
 // Who is here, their names and what they say, the panel that asks for a name, and the chat: the shared code.
 const net = wwwadVisitors({
   url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
+  privacy: 'https://wwwad.gpjt.dev/privacy.html',
   camera, view: canvas, headHeight: 2.02,                   // names go this far above a figure's feet
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
   swatches: ROBES,

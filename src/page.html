@@ -89,6 +89,11 @@ body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
 #labels { display: none; --wwwad-bubble: rgba(244, 244, 240, 0.94); --wwwad-bubble-text: var(--ink); }
 body[data-mode="walk"] #labels { display: block; }
 body:not([data-mode="walk"]) #chat { display: none; }
+/* Leave room for the watcher count between Chat and You when Privacy is visible. */
+@media (max-width: 350px) {
+  #chat .wwwad-foot { gap: 6px; }
+  #chat .wwwad-foot .chip { padding-inline: 10px; }
+}
 /* Where a portal leads, shown as the visitor comes up to it. */
 #door { position: fixed; left: 50%; top: 62px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 7px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--accent); font-size: 13px; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
 #door.on { opacity: 1; }
