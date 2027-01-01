@@ -82,7 +82,7 @@ async function main() {
   walker.bind(); net.bind(); bindSound();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
-  const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
+  const arrival = tour ? {} : wwwadArrival();              // A tour has its own arrival and leaves the fragment alone.
   walker.startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
   net.arrive(arrival);
   window.__boot('ready'); document.body.dataset.ready = '1';
@@ -90,6 +90,7 @@ async function main() {
   // A timed preview from the gallery looks at the clock instead of the town.
   if(preview!==null && arrival.arrive==='clock-gallery')placeAt(P.x,P.z,0,32);
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
+  if (tour) tourBegin();
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame(t); });
@@ -101,15 +102,28 @@ async function main() {
 function installDebug() {
   window.__dbg = {
     get voice() { return voice; }, get sound() { return sound; },
-    townTime, incidentTime, voiceBetween, resolve,
+    townTime, incidentTime, henPositions, voiceBetween, resolve,
+    get clock() { return clock; },
+    get zoom() { return camera.zoom; },
     loaded: () => portalPicture,
     // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
     view(s) {
-      if(s.time!==undefined)TEST.clock=s.time;
+      if (s.tour) {
+        const stop = tourShot(s.tour);
+        if (!stop) throw new Error('Unknown tour stop: ' + s.tour);
+        s = { ...stop, ...s };
+      }
+      // t sets the animation clock. On a tour it also sets town time.
+      // Keep time as the independent town-time override for existing shots.
+      const step = .016;
+      const t = s.t === undefined ? undefined : s.t + (s.after ?? 0);
+      if (t !== undefined) clock = s.place !== undefined || s.walk ? t - step : t;
+      if (s.time !== undefined || s.tour) TEST.clock = s.time ?? t;
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
-      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(0.016); }
-      else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
-      else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); if (s.t !== undefined) clock = s.t; for (const fn of animated) fn(clock, 0); }
+      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(step); }
+      else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(step); }
+      else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); for (const fn of animated) fn(clock, 0); }
+      camera.zoom = s.zoom ?? 1;
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else resize();
       showRooms(); renderer.render(scene, camera);
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };

@@ -75,9 +75,49 @@ node test/eyes.cjs
 ```
 
 Look at `shots/eyes-tall.jpg` and `shots/eyes-short.jpg`. The two
-visitors face each other two metres apart. The test also changes a
+visitors face each other two metres apart. The three `shots/gaze-*.jpg`
+views show a visitor looking up, down and level in profile. The test also changes a
 character while speaking and blocks a simulated account on the test
 server. It uses a temporary list.
+
+### Looking at work as it is made
+
+Open [Market Lane](http://localhost:8780/?tour=clock.arrival) or
+[the clock gallery](http://localhost:8780/?tour=clock.gallery) on the
+development server. These are the two example views. The arrows step
+between them. You can walk and look around, then tap the name to replay
+the view. Market Lane starts with the first notes of the lutes and the
+hens back in their starting spots. The gallery starts just before the
+last big strike and the flying boot. Turn sound on to hear it.
+
+Reload to see a fresh build from the same spot. The address follows
+the selected stop. Copy it to share the view. The × takes you back to
+the ordinary site. During a tour you are alone, with town sounds
+available and no connection for sign-in, chat or voice.
+
+For review from another device on the same Tailscale network, use the
+development machine's Tailscale IPv4 address in place of localhost.
+On the development machine you can start the preview with
+
+```
+tailscale ip -4
+npm run serve -- --host "$(tailscale ip -4)"
+```
+
+Keep the server running and rebuild after each edit.
+
+```
+npm run build
+```
+
+To see both stops at desktop and phone sizes in `shots/`, run
+
+```
+npm run test:tour
+```
+
+The browser tools wait for other WWWAD tests on this machine. A line
+naming another test means it will continue when that test finishes.
 
 ## Editing the town
 

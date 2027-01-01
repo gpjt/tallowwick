@@ -1,0 +1,14 @@
+{
+  "w":390, "h":780, "touch":true, "mobile":true, "address":"?tour=clock.gallery", "tol":0.001,
+  "eval":[
+    {"js":"[tourName.textContent,tourCount.textContent,__dbg.P.z,__dbg.P.gy,__dbg.zoom,__dbg.townTime(),__dbg.net.client]","expect":["The procession","2 of 2",-19.1,9,0.56,9.8,null]},
+    {"js":"[...document.querySelectorAll('#tour button, #tour a')].every(e=>{ const r=e.getBoundingClientRect(); return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight && r.height>=40 && r.width>=44; }) && tourName.scrollWidth<=tourName.clientWidth","expect":true},
+    {"js":"tourNext.click(); [tourName.textContent,__dbg.P.z,__dbg.P.gy,__dbg.zoom,location.search]","expect":["Market Lane",18.5,0,1,"?tour=clock.arrival"]},
+    {"js":"__dbg.view({place:0,t:4,time:4}); tourHere.click(); [__dbg.clock,__dbg.townTime()]","expect":[0,0]}
+  ],
+  "shots":[
+    {"out":"shots/tour_market_phone.jpg","tour":"clock.arrival","ui":1},
+    {"out":"shots/tour_gallery_phone.jpg","tour":"clock.gallery","ui":1},
+    {"out":"shots/tour_impact_phone.jpg","tour":"clock.gallery","after":8,"ui":1}
+  ]
+}

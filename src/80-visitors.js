@@ -73,6 +73,7 @@ function buildVisitors() {
   const cloth=part(model.cloth,false,wool), trim=part(model.trim,false,wool), boots=part(model.boots,true);
   const sleeves=part(model.sleeves,true,wool), cuffs=part(model.cuffs,true,wool), hands=part(model.hands,true,porcelain);
   const face=part(model.face,false,porcelain), features=part(model.features,false,porcelain);
+  cloth.name='Visitor robes'; face.name='Visitor faces'; // test/eyes.cjs reads the head relative to the body
   const eyes=part(model.eyes,false,porcelain), cap=part(model.cap), specs=part(model.specs,false,porcelain);
   const hair=model.hair.map(g=>part(g,false,porcelain));
   const shadow=instances(new THREE.PlaneGeometry(1.35,1.04).rotateX(-PI/2),
@@ -184,7 +185,7 @@ function visitorPortrait(pose) {
 
 // Who is here, their names and what they say, the panel that asks for a name, and the chat: the shared code.
 const net = wwwadVisitors({
-  url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
+  url: tour ? null : TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),
   privacy: 'https://wwwad.gpjt.dev/privacy.html',
   camera, view: canvas, headHeight: 2.02,                   // names go this far above a figure's feet
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face

@@ -9,7 +9,10 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await serve(page,s);
-    await page.addInitScript(()=>{ window.__SITE_TEST__={manual:true,server:null}; });
+    await page.addInitScript(()=>{
+      window.__SITE_TEST__=new URLSearchParams(location.search).has('tour')
+        ? {drawInterval:1500} : {manual:true,server:null};
+    });
     await page.goto(s.origin+'index.html#arrive=clock-gallery&time=3590');
     await page.waitForFunction(()=>window.__ready);
     const preview=await page.evaluate(()=>{
@@ -214,6 +217,32 @@ const {site,launch,serve} = require('wwwad-core/test/tools/browser.cjs');
     assert.ok(await page.evaluate(()=>!__dbg.marketMusic.ctx));
     await page.keyboard.press('Shift');
     await quarterVolume();
+    await synced();
+
+    // Run the tour on a moving clock. Replaying the procession must discard
+    // the old bell queue, start the cues again and keep the quartet in time.
+    await page.goto(s.origin+'index.html?tour=clock.gallery');
+    await page.waitForFunction(()=>window.__ready);
+    assert.ok(await page.evaluate(()=>!__dbg.voice && !__dbg.net.client));
+    await page.tap('#tourHere');
+    await page.waitForFunction(()=>__dbg.marketMusic.bells?.active.size>0);
+    await synced();
+    assert.ok(await page.evaluate(()=>{
+      const m=__dbg.marketMusic, bells=m.bells;
+      document.getElementById('tourHere').click();
+      return m.bells!==bells && m.bells.active.size>0 &&
+        Math.abs(__dbg.townTime()-9.8)<.2 && Math.abs(m.offset+m.ctx.currentTime-9.8)<.2;
+    }));
+    await synced();
+    await page.tap('#tourNext');
+    // Let the first bar get under way before asking for it again.
+    await page.waitForFunction(()=>__dbg.marketMusic.position*__dbg.marketMusic.unit>1);
+    assert.ok(await page.evaluate(()=>{
+      const m=__dbg.marketMusic;
+      document.getElementById('tourHere').click();
+      return __dbg.townTime()<.2 && m.position*m.unit<.2 &&
+        Math.abs(m.offset+m.ctx.currentTime)<.2;
+    }), 'Market Lane should rewind the town and the playing lutes');
     await synced();
     assert.deepEqual(errors,[]);
     console.log('Market music, sound control and credits passed');

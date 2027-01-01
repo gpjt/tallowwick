@@ -1,12 +1,12 @@
 // From the site root: node test/audition.cjs
 // The Music Room is standalone. This exercises the page with no site server.
-const { chromium } = require('playwright');
+const { launch } = require('wwwad-core/test/tools/browser.cjs');
 const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const assert = require('node:assert/strict');
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const page = await browser.newPage();
     const errors = [];

@@ -145,6 +145,9 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   code. After any change to how the place looks, render pictures and
   look at them (`npm run shot`, below). Say what you saw, and say so if
   you could not look.
+- **Make it easy for the owner to look too.** Send links that open at
+  the views you inspected. Keep a visual change a trial until the
+  owner has seen and accepted it. See “Showing the owner” below.
 - **After any change to what is solid or what can be stood on, run the
   walking routes** (`npm run test:walk`), and add a route for anything
   new that people can walk on or bump into.
@@ -234,10 +237,15 @@ node test/music.cjs      # the built town, spatial audio and the credits
 node test/audition.cjs   # the standalone music room
 npm run shot -- incident.json  # clock procession, square and aftermath
 npm run test:portal      # this site's side of its portals
+npm run test:tour        # rebuild, open and reload tour links, desktop and phone
+node test/eyes.cjs       # eye height, head movement, microphone and blocklist
 ```
 
-Run browser tests one at a time. Several at once, drawing without a
-graphics card, make each other time out. The two-browser tests in
+Run browser tests one at a time. Use core's `launch()` from
+`test/tools/browser.cjs` so tests share the machine's browser queue.
+Allow time for another site's tests. A message naming a process and
+showing the elapsed wait means the test will resume on its own.
+The two-browser tests in
 `test/site.cjs` space WebGL draws out with `drawInterval` to keep sign-in
 responsive. Both pages still run input, sound and networking every frame.
 
@@ -263,6 +271,75 @@ same tool runs expressions in the page: see the top of
 To find the numbers for a spot, walk there in `npm run serve` with
 `#position=on` after the address (`http://localhost:8780/#position=on`).
 A line at the top gives `x, y, z yaw degrees`.
+
+## Showing the owner
+
+When Giles asks to try an idea, build the smallest finished example
+that answers the question. Decide where to stand as you design it.
+For example, to judge a change to the clock procession, show the
+mechanism from the gallery and the sightline up Market Lane. For a
+change seen on turning a corner, start just before it and say which
+way to walk. Keep the approved parts of the scene and reuse the same
+links and moments as the trial evolves.
+
+1. **Serve the working copy.** Giles chose the VM's Tailscale address
+   on port 8780 so a phone or workstation on the tailnet can reach it.
+   Bind only to that interface. Keep the address and host name out of
+   the repo. See README, “Looking at work as it is made”. Check that the
+   link serves the latest build before sending it. If the owner cannot
+   reach it, send the pictures and explain why.
+2. **Choose the stops.** Reuse an existing stop when it shows the
+   change. Otherwise add just the views needed to a list in
+   `src/70-tour.js`. These links are public on a deployed build.
+   They open alone, with no voice, chat or sign-in. Keep them out of
+   Places and `place.json`. Use `#position=on` to reproduce a reported
+   viewpoint. Check `under` wherever floors overlap and use `tall` for
+   a different upright framing. A zoom can show an unreachable detail.
+3. **Make a moment repeatable.** Give each replayable stop an explicit
+   `t` (even `t: 0`) to set both the animation clock and town time.
+   Start just before the event. Pressing the name
+   must bring back the same view, moving parts and sounds. Use
+   `seekTown` to reset the scheduled bells and lutes together. Test
+   `after` for later frames. Keep the older timed links working.
+4. **Look first.** Rebuild before taking shots. Inspect every stop
+   with its bar visible on desktop and phone. Check that the bar fits,
+   the subject is clear and the view still works when reloaded. Run
+   the tests for the change. For the two example stops use
+
+   ```
+   npm run test:tour
+   ```
+
+   For an individual phone shot use
+
+   ```
+   npm run check
+   npm run shot -- '{"w":390,"h":780,"touch":true,"mobile":true,"address":"?tour=clock.gallery","shots":[{"tour":"clock.gallery","ui":1,"out":"shots/try.jpg"}]}'
+   ```
+
+5. **Send full links with your judgement.** Say what changed, where
+   to look and what you think works. Ask one question at a time. For
+   instance, using an example address only,
+
+   > [Market Lane](http://192.0.2.10:8780/?tour=clock.arrival) shows
+   > how the tower sits between the gables.
+   >
+   > [The procession](http://192.0.2.10:8780/?tour=clock.gallery)
+   > starts just before the last big strike. Tap the title to replay.
+   > I like seeing the whole line of figures. Can you still make out
+   > the king's expression on your phone?
+
+   For a comparison, offer a temporary switch, a slider with its
+   numeric value visible or two links with different query settings.
+   The tour preserves other settings in the address. For sound use
+   the mix workflow above. For multiplayer changes give a short
+   two-device script on ordinary pages. For a deployment or test
+   fix, report what you verified.
+6. **Iterate.** Follow the owner's feedback, including new ideas.
+   When they accept a change, finish the tests, remove temporary
+   controls, and record useful links beside the feature in
+   `docs/DESIGN.md`. Remove abandoned trials and their stops.
+   Acceptance and permission to commit are separate.
 
 ## How the code is laid out
 
@@ -304,6 +381,8 @@ uses what an earlier one defines.
   adds a contact shadow. The room builder calls `finish` once.
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
+- `src/70-tour.js` defines the stops and the review bar. It must load
+  before `src/80-visitors.js` so a tour never connects to the server.
 - `src/78-townsfolk.js` the visitor models. `src/80-visitors.js` poses
   the crowd and the portrait in the join panel, and connects to the
   shared visitors code. To see all six robe colours without signing in,

@@ -136,6 +136,15 @@ works out the current notes, positions and sounds, even on a late
 arrival. This needs no WWWAD traffic. The hens' extra lap is part of
 the performance. Reactions to visitors are still [under discussion](SHARED-INTERACTIONS.md).
 
+The two review stops in `src/70-tour.js` show the tower from Market
+Lane (`?tour=clock.arrival`) and the procession from the gallery
+(`?tour=clock.gallery`). Market Lane starts at zero, on the hour and
+at the opening of the quartet. The gallery starts at 9.8 seconds,
+eight seconds before the boot hits the spindle. Press either name to
+replay. The figures, hens, clock and music follow the same local
+preview time. These solo views leave
+the Places menu, standard arrivals and hourly performance unchanged.
+
 ### Four open doors
 
 An open arch means you can walk in. The rooms fit inside the street

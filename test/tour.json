@@ -1,0 +1,26 @@
+{
+  "w":900, "h":600, "address":"?tour=clock", "tol":0.001,
+  "eval":[
+    {"js":"[getComputedStyle(tour).display, tourName.textContent, tourCount.textContent, __dbg.P.x, __dbg.P.z, location.search]","expect":["flex","Market Lane","1 of 2",0,18.5,"?tour=clock.arrival"]},
+    {"js":"[__dbg.net.client, __dbg.net.state, __dbg.voice, tourExit.getAttribute('href') === location.pathname]","expect":[null,"closed",null,true]},
+    {"js":"history.replaceState(null,'','?paint=off&tour=clock.arrival#kept'); tourNext.click(); [tourName.textContent, tourCount.textContent, __dbg.P.z, __dbg.P.gy, __dbg.clock, __dbg.townTime(), __dbg.zoom, location.search, location.hash]","expect":["The procession","2 of 2",-19.35,9,9.8,9.8,0.84,"?paint=off&tour=clock.gallery","#kept"]},
+    {"js":"__dbg.view({walk:[0,6],t:24,time:90}); tourHere.click(); [__dbg.P.z,__dbg.clock,__dbg.townTime(),__dbg.zoom]","expect":[-19.35,9.8,9.8,0.84]},
+    {"js":"__dbg.view({place:0,t:22,time:47}); [__dbg.clock,__dbg.townTime(),__dbg.zoom,location.search,location.hash]","expect":[22,47,1,"?paint=off&tour=clock.gallery","#kept"]},
+    {"reload":true},
+    {"js":"[tourName.textContent, tourCount.textContent, __dbg.P.z, __dbg.P.gy, __dbg.clock, __dbg.townTime(), __dbg.zoom, location.search, location.hash, __dbg.net.client]","expect":["The procession","2 of 2",-19.35,9,9.8,9.8,0.84,"?paint=off&tour=clock.gallery","#kept",null]},
+    {"js":"tourExit.getAttribute('href') === location.pathname+'?paint=off#kept'","expect":true},
+    {"js":"tourNext.click(); [tourName.textContent, __dbg.P.z, __dbg.zoom, __dbg.clock, __dbg.townTime()]","expect":["Market Lane",18.5,1,0,0]},
+    {"js":"__dbg.view({place:0}); window.startHens=__dbg.henPositions.map(p=>p.clone()); __dbg.view({place:0,t:7,time:7}); [__dbg.henPositions.some((p,i)=>!p.equals(startHens[i])),__dbg.marketMusic.visualBeat>0]","expect":[true,true]},
+    {"js":"tourHere.click(); __dbg.view({place:0}); [__dbg.townTime(),__dbg.henPositions.every((p,i)=>p.equals(startHens[i])),__dbg.marketMusic.visualBeat]","expect":[0,true,0]},
+    {"js":"tourPrev.click(); [tourName.textContent, __dbg.zoom, location.search]","expect":["The procession",0.84,"?paint=off&tour=clock.gallery"]},
+    {"js":"__dbg.view({tour:'clock.arrival', t:0, zoom:2}); [__dbg.clock, __dbg.townTime(), __dbg.zoom, tourCount.textContent, location.search]","expect":[0,0,2,"1 of 2","?paint=off&tour=clock.arrival"]},
+    {"js":"__dbg.view({walk:[0,6], t:2}); [__dbg.clock, __dbg.zoom]","expect":[2,1]},
+    {"js":"__dbg.view({tour:'clock.gallery',after:8}); [__dbg.clock,__dbg.incidentTime(),__dbg.marketMusic.visualBeat===__dbg.marketMusic.beatAt(17.8),__dbg.scene.getObjectByName('Clock Wynd boot').position.toArray()]","expect":[17.8,17.8,true,[0,13.37,-21.57]]},
+    {"js":"tourHere.click(); [__dbg.P.z,__dbg.clock,__dbg.townTime(),__dbg.zoom]","expect":[-19.35,9.8,9.8,0.84]}
+  ],
+  "shots":[
+    {"out":"shots/tour_market.jpg","tour":"clock.arrival","ui":1},
+    {"out":"shots/tour_gallery.jpg","tour":"clock.gallery","ui":1},
+    {"out":"shots/tour_impact.jpg","tour":"clock.gallery","after":8,"ui":1}
+  ]
+}

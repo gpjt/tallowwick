@@ -23,9 +23,15 @@ function ease(t,start,end) {
 function recoil(t,rate=20) {
   return t<0 || t>2 ? 0 : Math.sin(t*rate)*Math.exp(-4*t);
 }
+// A replay can rewind even a fraction of a second. Retire queued bells and
+// lute notes immediately, without waiting for the drift check in schedule().
+function seekTown(seconds) {
+  timeShift = seconds === null ? 0 : seconds - Date.now()/1000;
+  if (marketMusic.playing) marketMusic.change({});
+}
 addEventListener('hashchange', () => {
   const requested = previewTime(location.hash);
   if(requested === preview) return;
   preview = requested;
-  timeShift = preview === null ? 0 : preview - Date.now()/1000;
+  seekTown(preview);
 });

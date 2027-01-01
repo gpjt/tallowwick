@@ -66,6 +66,29 @@ const {site, launch, serveLibrary, GL, fakeMicrophone} = require('wwwad-core/tes
     assert.ok(Math.abs(a.eye-b.otherEye)<1e-6 && Math.abs(b.eye-a.otherEye)<1e-6);
     console.log('Eye heights from both sides', a, b);
 
+    // See the nod in profile. The observer reads the other page's pitch
+    // through the server and the actual face transform relative to the robe.
+    for (const [pitch, label, radians] of [[20,'up',.226893],[-60,'down',-.3575],[0,'level',0]]) {
+      await tall.evaluate(pitch=>__dbg.view({walk:[0,17],yaw:90,pitch}),pitch);
+      await short.waitForFunction(pitch=>[...__dbg.net.visitors.values()][0].person.pitch===pitch,pitch);
+      const pose = await short.evaluate(()=>{
+        const {net,scene,THREE,view}=__dbg;
+        net.frame(0); // settle the remote pose in a manual frame
+        view({walk:[0,19],pitch:7,zoom:2,ui:0});
+        const body=new THREE.Matrix4(), head=new THREE.Matrix4();
+        scene.getObjectByName('Visitor robes').getMatrixAt(0,body);
+        scene.getObjectByName('Visitor faces').getMatrixAt(0,head);
+        const e=body.invert().multiply(head).elements;
+        return {nod:-Math.atan2(e[6],e[5]), height:e[13], forward:e[14]};
+      });
+      assert.ok(Math.abs(pose.nod-radians)<1e-4);
+      assert.ok(Math.abs(pose.height-1.636)<1e-4 && Math.abs(pose.forward-.03)<1e-4);
+      await short.screenshot({path:s.shots+'/gaze-'+label+'.jpg'});
+    }
+    await short.evaluate(shot=>__dbg.view({...shot,ui:1}),south);
+    await tall.evaluate(shot=>__dbg.view(shot),north);
+    console.log('The visitor looked up, down to the limit and level again');
+
     // Only the simulated microphone is available in this browser.
     await tall.click('.wwwad-mic');
     await tall.waitForFunction(() => __dbg.voice.stats().sending);
