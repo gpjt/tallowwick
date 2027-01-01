@@ -1,6 +1,9 @@
 # Geometry-aware voice chat in Tallowwick
 
-Draft for the WWWAD infrastructure maintainer · 25 December 2026
+**Historical requirements · 25 December 2026.** This was the request
+to the WWWAD infrastructure maintainer before the site could muffle
+speech. The implemented callback is `between`. For the live behaviour
+and test route, see [voice decisions](VOICE-BETWEEN-DECISIONS.md).
 
 Someone in the Alchemist’s Arms is telling a story. From the open arch
 I can follow every word. Round the corner in Clock Wynd I can still

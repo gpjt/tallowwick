@@ -1,10 +1,11 @@
-# Tallowwick voice acoustics · decisions after the paper review
-
-26 December 2026 · Handover for whoever resumes work on Tallowwick
+# Tallowwick voice acoustics
 
 **Complete on 28 December 2026.** Giles accepted the settings in
 `ad9b5e8` after a two-browser listening trial on `tallowwick.gpjt.dev`.
-That release used `src/84-voice-path.js` and core `a740d69`.
+That release used core `a740d69`. For current behaviour see the
+[wall and deck calculations](../src/84-voice-path.js),
+[sound settings](../src/85-sound.js) and [test pairs](../test/site.cjs).
+For changes, repeat the [listening trial](#listening-trial).
 
 ## Live listening results
 
@@ -32,15 +33,17 @@ table, coordinates and listening checks. Keep it alongside the answers
 below. The earlier [requirements](VOICE-ACOUSTICS.md) and
 [proposal review](VOICE-BETWEEN-REVIEW.md) explain the intended experience.
 
-The voice release pinned this **wwwad-core** revision, replacing
-`39b4d7e`. See [package.json](../package.json) for the current pin.
+Use [package.json](../package.json) for the current core pin and
+`node_modules/wwwad-core/docs/VOICE.md` for its contract. The original
+voice acoustics release used the revision below.
 
 ```text
 a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e
 ```
 
-Reread [“What lies between two people” and “Not done”](https://github.com/gpjt/wwwad-core/blob/a740d69/docs/VOICE.md#what-lies-between-two-people)
-at that revision, the [site test header](https://github.com/gpjt/wwwad-core/blob/a740d69/test/tools/voice.cjs#L23)
+Sources for the historical exchange include
+[the guide at that revision](https://github.com/gpjt/wwwad-core/blob/a740d69/docs/VOICE.md#what-lies-between-two-people),
+the [site test header](https://github.com/gpjt/wwwad-core/blob/a740d69/test/tools/voice.cjs#L23)
 and [the Plain example](https://github.com/gpjt/wwwad-core/blob/a740d69/test/page/plain.js#L63).
 
 ### Accepted settings
@@ -54,10 +57,13 @@ and [the Plain example](https://github.com/gpjt/wwwad-core/blob/a740d69/test/pag
   crossings 0.06 and 500 Hz. Return only `gain` and `lowpassHz`. Both
   affect the voice and its echo send. Leave the distance curve intact.
   Core handles smoothing. The site does no caching.
+- Trace at the agreed 1.68 m above both sets of feet, independently
+  of the character's camera height. Keep the paths reciprocal. The
+  centre ray has double weight, with the others offset 20 cm to each side.
 - Keep the lutes, wind, gulls and clock independent.
-  Leave other buildings and stair flights
-  for later. Core has deferred sound appearing to come through a doorway
-  and a distinct echo for each room.
+  Leave other buildings and stair flights for later. Core has deferred
+  sound appearing to come through a doorway and a distinct echo for
+  each room.
 - **Muffling and even silence give no privacy.** Nearby speech still
   reaches the listener's page and uses a server slot. Four speakers
   behind a wall could displace a fifth in view. Keep this explicit in

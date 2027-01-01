@@ -1,5 +1,12 @@
 # Tallowwick
 
+[Visit Tallowwick](https://tallowwick.gpjt.dev/) ·
+[Town plan](docs/town-plan.svg) ·
+[Design](docs/DESIGN.md) ·
+[Milestones](docs/MILESTONES.md) ·
+[Deployment](docs/DEPLOY.md) ·
+[Privacy](https://wwwad.gpjt.dev/privacy.html)
+
 [World-wide WAD](https://github.com/gpjt/world-wide-wad) is a
 cheap-and-cheerful metaverse: you do not need to be a big company to
 build a world of your own. Each world is an ordinary web page that draws its
@@ -16,30 +23,45 @@ Mildred’s shop and the clock workshop. Look up inside the tower.
 For the guild applications office, follow the pointing hands to
 the public entrance on Guild Court.
 
-See [the design notes](docs/DESIGN.md) for the visual direction,
-[the sketch map](docs/town-plan.svg) for the two walks, and the Places
-menu for shortcuts. The project began with the
-[World-wide WAD site template](https://github.com/gpjt/wwwad-site-template).
-[AGENTS.md](AGENTS.md) describes the source files and the checks to run
-when changing the scene.
+Use **Places** for shortcuts. To see the clock misbehave without
+waiting for the hour, open [The procession](https://tallowwick.gpjt.dev/?tour=clock.gallery).
+This is a solo view. Press × to return to the shared town.
+
+Picking up development? Start with [the handover](AGENTS.md#picking-up-the-project)
+and [source map](AGENTS.md#how-the-code-is-laid-out).
 
 ## Starting
 
-You need Node 22 or later, and
-[`uv`](https://docs.astral.sh/uv/) to run the server (it fetches Python
-by itself).
+From a fresh checkout, use Git, Node 22 or later with npm, and
+[`uv`](https://docs.astral.sh/uv/) for the Python server. Run these
+commands from the repository root.
 
 ```
-npm install
+npm ci
 npx playwright install chromium
+npm run check
+```
+
+The build produces `dist/index.html`. The server and tests use the copy
+of core installed under `node_modules/`. No sibling checkout, private
+settings or original mood board is needed. A normal browser fetches
+Three.js from jsDelivr. The tests use the local copy.
+Older npm versions may warn about `allow-git`. Keep the project's
+`.npmrc` for npm 12 and the two pinned Git dependencies.
+
+Start the server in a terminal of its own.
+
+```
 npm run serve
 ```
 
-Then open `http://localhost:8780/`. You start in Market lane.
+Then open [the local site](http://localhost:8780/). You start in Market Lane.
 Walk with W A S D and hold Shift to hurry. Drag or use the arrow keys
 to look around. Left and right turn, up and down tilt the view. On a
 phone, the left thumb walks and the right looks.
 When you join in, the view moves to your character's eye height.
+
+### Optional local sign-in
 
 Without sign-in set up, **there is no sign-in button**. Everyone can
 walk as a watcher, but nobody can join in or chat. The presence test
@@ -50,35 +72,55 @@ For development, follow Part 1 of
 `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`, then skip to “What to
 do with the keys”, “The site's list of emails” and “Checking it works”.
 You can keep a local allowlist while production uses a blocklist.
-Use port 8780 here. For `http://localhost:8780/`, register the callback
-`http://localhost:8780/auth/google/callback`. If the server runs on
-another machine, forward port 8780 over SSH and open the localhost URL
-in your browser. Google won't accept the machine's LAN IP as a callback.
+Use port 8780 here. Register the callback for each address you use.
+
+```text
+http://localhost:8780/auth/google/callback
+http://127.0.0.1:8780/auth/google/callback
+```
+
+For a remote development machine, run the server on its default
+loopback address. On the workstation, forward the port and open the
+localhost URL. Enter the SSH host name when prompted. This tunnel is
+for the loopback server. A preview bound only to the Tailscale address
+won't answer on loopback.
+
+```bash
+read -r -p "Development host: " host
+ssh -N -L 8780:127.0.0.1:8780 "$host"
+```
+
 Restart the server after configuring `~/.config/wwwad/dev.env` and check
 that a fresh browser session offers “Sign in with Google”.
 
-Check that all is well before you change anything:
+### Checking a checkout
+
+Run the main suite before changing the town.
 
 ```
 npm test
 ```
 
-It takes several minutes: it opens the page in a headless browser as a
-desktop and as a phone, walks the routes in `test/walk.json`, and runs
-two browsers against the real server. The voice test uses a sound file
-in place of a microphone and needs no Google account.
+Allow several minutes. This rebuilds the page and tests desktop and
+touch controls, walking routes, portal pictures, presence, portal
+travel, voice and tours. The two-browser tests use a real server with
+simulated Google sign-in and microphone input. If another WWWAD browser
+test is running, the tools name it and wait their turn.
 
-After building, check eye contact and the public sign-in policy separately.
+These site-specific checks run separately from the main suite.
 
 ```
 node test/eyes.cjs
+node test/music.cjs
+node test/audition.cjs
 ```
 
 Look at `shots/eyes-tall.jpg` and `shots/eyes-short.jpg`. The two
 visitors face each other two metres apart. The three `shots/gaze-*.jpg`
-views show a visitor looking up, down and level in profile. The test also changes a
-character while speaking and blocks a simulated account on the test
-server. It uses a temporary list.
+views show a visitor looking up, down and level in profile. The test
+also changes a character while speaking and blocks a simulated
+account using a temporary list. The [sound checks](#checking-sound-and-animation)
+cover the town and the standalone music room.
 
 ### Looking at work as it is made
 
@@ -97,11 +139,15 @@ available and no connection for sign-in, chat or voice.
 
 For review from another device on the same Tailscale network, use the
 development machine's Tailscale IPv4 address in place of localhost.
-On the development machine you can start the preview with
+An existing preview may already be running as the transient user
+service `tallowwick-preview.service`. A fresh machine needs no such
+service. To start a preview in the foreground on the development machine,
+run
 
 ```
-tailscale ip -4
-npm run serve -- --host "$(tailscale ip -4)"
+ip=$(tailscale ip -4) && test -n "$ip" &&
+  echo "http://$ip:8780/?tour=clock.arrival" &&
+  npm run serve -- --host "$ip"
 ```
 
 Keep the server running and rebuild after each edit.
@@ -115,9 +161,6 @@ To see both stops at desktop and phone sizes in `shots/`, run
 ```
 npm run test:tour
 ```
-
-The browser tools wait for other WWWAD tests on this machine. A line
-naming another test means it will continue when that test finishes.
 
 ## Editing the town
 
@@ -167,8 +210,9 @@ development server uses 8780.
 
 Anyone can watch. Production uses a [shared blocklist](docs/DEPLOY.md#who-can-join)
 so anyone with a Google account can join in unless blocked. Joining
-lets you appear in town, chat and speak. Other visitors see your chosen
-name. The server logs that name and your Google email address together.
+lets you appear in town, chat and speak. Other people who have joined
+see your chosen name. Watchers see an anonymous name and colour.
+The server logs your chosen name and Google email address together.
 
 The [PythonAnywhere trial](docs/PYTHONANYWHERE.md) was a one-off
 proof of concept. That instance receives no updates or monitoring.
@@ -183,19 +227,32 @@ proof of concept. That instance receives no updates or monitoring.
   walking routes.
 - `deploy/` and `docs/DEPLOY.md` for running the production site.
 - `assets/` the portal music for linking sites, its score and the renderer.
+- `audition/` the standalone music room and the player shared with the town.
 - `docs/DESIGN.md` what the place is.
 - `AGENTS.md` instructions for a coding agent; `CLAUDE.md` only points
   to it.
 
-The code for presence, chat, sign-in and the server is
-[wwwad-core](https://github.com/gpjt/wwwad-core), and for walking
-[wwwad-walk](https://github.com/gpjt/wwwad-walk). Both are fetched by
-`npm install`, pinned to a commit in `package.json`. To take a newer
-version of either, install it again at the newer commit and run the
-tests:
+### Updating the shared libraries
+
+The site began as a copy of the
+[site template](https://github.com/gpjt/wwwad-site-template).
+Read its [change log](https://github.com/gpjt/wwwad-site-template/blob/main/CHANGES.md)
+from the [last review](AGENTS.md#picking-up-the-project) through the
+requested update. Apply any site-specific steps here.
+
+The [core library](https://github.com/gpjt/wwwad-core) supplies presence,
+chat, voice, sign-in and the server. [wwwad-walk](https://github.com/gpjt/wwwad-walk)
+handles movement and controls. Both are pinned to commits in
+`package.json`. For an update, replace the placeholders below with the
+full hashes from the template. Omit the install line for any unchanged
+library. Keep both `package.json` and `package-lock.json` in the change.
 
 ```
-npm install "git+https://github.com/gpjt/wwwad-core.git#<commit>"
+npm install "git+https://github.com/gpjt/wwwad-core.git#<core-commit>"
+npm install "git+https://github.com/gpjt/wwwad-walk.git#<walk-commit>"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
 ```
 
 ## Sound and voice chat
@@ -226,7 +283,7 @@ one of the four places.
 
 Use HTTPS or localhost for the microphone. The [deployment guide](docs/DEPLOY.md#voice)
 describes the two-person check. For a development VM use the localhost
-tunnel and sign-in setup under [Starting](#starting).
+tunnel and [local sign-in setup](#optional-local-sign-in).
 
 ### Tuning the site's mix
 
@@ -283,9 +340,10 @@ together, use ordinary links on both. Their clocks need to agree.
 
 ### Checking sound and animation
 
-The standalone `audition/index.html` lets you compare the mixed consort
-and four lutes. Both the audition and the town use the score, instruments
-and player in `audition/`. After building, check them with
+The standalone [audition page](audition/index.html) lets you compare
+the mixed consort and four lutes. Both the audition and the town use
+the score, instruments and player in `audition/`. After building, check
+them with
 
 ```
 node test/music.cjs
@@ -296,7 +354,8 @@ npm run shot -- incident.json
 
 ## Licence
 
-The code is licensed under Apache 2.0. See `LICENSE`.
+The code is licensed under Apache 2.0. See [LICENSE](LICENSE).
+The separate [portal loop](assets/README.md), *A Penny Short*, is CC0.
 
 **Music** — Eustache du Caurroy, *Fantasie VIII* (1610), transcribed from
 [Pierre Gouin’s edition](https://imslp.org/wiki/Fantasie_8_(Du_Caurroy,_Eustache)#IMSLP286481)

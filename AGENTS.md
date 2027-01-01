@@ -4,10 +4,39 @@ This is a World-wide WAD site: one web page that draws a small 3D place
 people can walk round, see each other in, and chat. Portals to other
 sites are plain links. It began as a copy of `gpjt/wwwad-site-template`.
 
-Read `README.md` first for what is here and how to run it, and
-`docs/DESIGN.md` for what the place is. The project this belongs to is
-described in `gpjt/world-wide-wad` (`DESIGN.md` there); you do not need
-it to work here.
+Read [README.md](README.md) first for what is here and how to run it,
+then [the design notes](docs/DESIGN.md) for what the place is.
+The [source map](#how-the-code-is-laid-out) below points to the files
+behind each part of the town.
+
+## Picking up the project
+
+- **Live site.** [Production](https://tallowwick.gpjt.dev/) runs on
+  `virtua`. See [production checks](docs/DEPLOY.md#production-checks)
+  for the last release Giles verified. A later commit may be docs only.
+  Giles runs deployment commands. Commit or push only when he asks.
+- **Next decision.** Giles has paused **all** [new milestones](docs/MILESTONES.md)
+  until the wider avatar work is finished. Core supports custom avatars.
+  Leave `avatars` out of `place.json` for visitors and bots until Giles
+  asks. Discuss [shared interactions](docs/SHARED-INTERACTIONS.md)
+  separately before making hens react or adding a simulation service.
+- **Review.** Use the [Tailscale preview and solo tours](#showing-the-owner)
+  for a visual change. Use the ordinary site for multiplayer. A fresh
+  checkout can build and run the automated tests without private settings.
+  Recreate the preview from the checkout. The development server,
+  `dist/`, `shots/` and local sign-in settings are all machine-local.
+- **Related projects.** [Bert Shortmeasure](https://github.com/gpjt/bert-shortmeasure-bot)
+  runs separately. Read that project's instructions before working on him.
+  Keep the site independent of individual bots.
+- **Template updates.** The last review reached “1 January 2027, later”
+  (one site's browser tests at a time) at
+  [`03766cb`](https://github.com/gpjt/wwwad-site-template/blob/03766cb/CHANGES.md).
+  Read every newer entry next time. Apply site changes by hand and
+  [update the library pins](README.md#updating-the-shared-libraries).
+  Record the new review point after each update.
+  Use `TEMPLATE-NOTES.md` for fresh feedback. Giles collected the
+  [previous notes](https://github.com/gpjt/tallowwick/blob/f1e802c/TEMPLATE-NOTES.md)
+  and asked us to remove the file.
 
 This file is for any coding agent. If the owner gives you a rule for
 this project, or you learn something the next agent will need, add it
@@ -17,23 +46,18 @@ The lead agent may use sub-agents at its discretion throughout this
 project. The lead agent retains overall creative direction and
 responsibility for the final result.
 
-See `docs/MILESTONES.md` for the next ideas. New milestones remain
-on hold. Core supports custom avatars, but Giles wants them off for
-visitors and bots here. Leave `avatars` out of `place.json` until he
-asks to enable them.
+## Decisions to preserve
 
-The owner has deferred the simulation proposal in
-`docs/SHARED-INTERACTIONS.md`. Discuss it
-before building reactive hens or any service for shared interactions.
 Scheduled events can use the browser's clock independently of WWWAD.
 Use `townTime()` in `src/01-town-time.js` for the quartet, hens and
 municipal clock. The frame loop's elapsed time starts afresh on each
-visit. See README.md for timed previews. The shot tool's `time` field
-freezes town animation at that second for inspection. The large faces
+visit. See [timed previews](README.md#catching-the-clock-in-the-act).
+In a shot, `time` freezes town time and `t` sets the frame loop's clock.
+A tour's `t` sets both, unless the shot overrides `time`. The large faces
 show UTC. The incident starts on the hour. Keep the throw from the
 upstairs pub window in Clock Wynd aimed at the main spindle.
 
-The owner approved Market lane's balance of timber grain and lightly
+The owner approved Market Lane's balance of timber grain and lightly
 stippled plaster. Use Mildred's shop as the reference when extending
 the town. Check new textures both close up and from across the square.
 
@@ -85,8 +109,8 @@ The town adds wind and occasional gull calls in `src/83-rooftops.js`.
 Keep the gallery level about as loud as the distant lutes. The owner
 chose the former first landing level for the square (gain 0.38116)
 and halfway to full gain for the landing at four metres.
-They use the music player's audio context,
-timer and mute control. Check their levels and shelter in `test/music.cjs`.
+They use the music player's audio context, timer and mute control.
+Check their levels and shelter in `test/music.cjs`.
 
 ## Voice and town sounds
 
@@ -169,16 +193,11 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   shader, a URL or a style without cleaning. Use `wwwadCleanName`,
   `wwwadCleanText` and `wwwadCleanColour` from wwwad-core, and
   `textContent` to show them.
-- **Keys never go in the repository, in the page, or in a conversation
-  with an agent**: Google's client secret, the session secret, bot
-  keys. Keep both allowed and blocked addresses private. Arrival logs
-  include the visitor's Google email address. Never ask for raw logs.
-  Secrets and lists live in
-  files on the machine, outside the repository (`docs/DEPLOY.md`,
-  `docs/PYTHONANYWHERE.md`). The same goes for a PythonAnywhere API
-  token. Do
-  not ask the owner to paste one to you; give them a command that
-  writes it to its file without showing it.
+- **Keep secrets and personal data private.** Keys, session secrets,
+  API tokens and lists of email addresses belong outside the repository
+  and the page. Never ask for them or for raw logs. Arrival logs contain
+  Google email addresses. Give the owner commands that write secrets
+  directly to their files without displaying them.
 - **If the places change, change them in three files together:**
   `PLACES` in `src/90-walk.js`, the `arrivals` in `place.json`, and
   `test/site.cjs`. The server lets a visitor jump only to the spots in
@@ -211,18 +230,18 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   notes and in messages, not only in a sentence.
 - Say what a claim rests on: read in the code, shown by a test, seen in
   a picture, or only likely.
-- Commit or push only when the owner asks.
 
 ## Commands
 
 ```
-npm install
+npm ci
 npx playwright install chromium     # once, for the tests' browser
-npm run serve                       # the site at http://localhost:8780/ (needs `uv`)
-npm test                            # everything; several minutes
+npm test                            # main suite, several minutes
+npm run serve                       # stays running at http://localhost:8780/ (needs uv)
 ```
 
-One part at a time:
+For individual checks, build first. The eyes, music, audition and
+incident checks below are separate from the main suite.
 
 ```
 npm run check            # build, and check the script parses
@@ -230,7 +249,7 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the Interstice door with and without its picture
 npm run test:presence    # two browsers and the real server: seeing each other, chat
-node test/eyes.cjs       # blocklist, eye contact and mic through a change in You
+node test/eyes.cjs       # gaze, eye height, mic continuity and blocklist
 npm run test:voice       # geometry, simulated microphone, walls, stereo, mixer and UI
 node test/voice-path.cjs # quick check of the built town's paths without a server
 node test/music.cjs      # the built town, spatial audio and the credits
@@ -238,16 +257,15 @@ node test/audition.cjs   # the standalone music room
 npm run shot -- incident.json  # clock procession, square and aftermath
 npm run test:portal      # this site's side of its portals
 npm run test:tour        # rebuild, open and reload tour links, desktop and phone
-node test/eyes.cjs       # eye height, head movement, microphone and blocklist
 ```
 
 Run browser tests one at a time. Use core's `launch()` from
-`test/tools/browser.cjs` so tests share the machine's browser queue.
+`wwwad-core/test/tools/browser.cjs` so tests share the machine's browser queue.
 Allow time for another site's tests. A message naming a process and
 showing the elapsed wait means the test will resume on its own.
-The two-browser tests in
-`test/site.cjs` space WebGL draws out with `drawInterval` to keep sign-in
-responsive. Both pages still run input, sound and networking every frame.
+The two-browser tests in `test/site.cjs` space WebGL draws out with
+`drawInterval` to keep sign-in responsive. Both pages still run
+input, sound and networking every frame.
 
 The shot and route tools read the last build in `dist/`. Rebuild after
 edits before using them.
@@ -343,15 +361,18 @@ links and moments as the trial evolves.
 
 ## How the code is laid out
 
-`build.mjs` joins the shared code and `src/*.js`, in name order, into
-`src/page.html`, and writes `dist/index.html`. It includes the static
-file addresses from `place.json`. The files themselves stay in `static/`.
+`build.mjs` inserts the shared libraries, static addresses, music from
+`audition/` and `src/*.js` in filename order into the `src/page.html`
+template. It writes `dist/index.html` and a script for syntax checks
+at `dist/app.mjs`. It takes static file addresses from `place.json`.
+The files themselves stay in `static/`.
 There is no bundler. The scripts share one scope, so a later file
 uses what an earlier one defines.
 
 - `src/page.html` the page: its elements, its styles, the log shown on
   a black screen while the place is made.
 - `src/00-setup.js` the renderer, the camera, the lights.
+- `src/01-town-time.js` the common clock, incident cues and preview overrides.
 - `src/20-build.js` the shapes: `block`, `post`, `stepsNorth`,
   `standOn`. Read its top: it says what makes a thing solid and what
   makes it a floor.
@@ -363,7 +384,8 @@ uses what an earlier one defines.
 - `src/29-lanes.js` the side streets, trees and enamel signs.
   `src/30-guild.js` and `src/31-dyers.js` build the hall and mill.
 - `src/32-market.js` through `src/37-pavement.js` the market, tower,
-  birds, paving, flags and street props.
+  birds, paving, flags and street props. For the incident start with
+  `src/33-pageant.js`, `src/34-clock.js` and `src/35-hens.js`.
 - `src/38-levels.js` the steps, court, gallery and bridge. A terrace
   cuts a rectangle from both the base floor and the cobbles. Keep
   the base floor under a bridge and start its rail colliders high
@@ -392,6 +414,11 @@ uses what an earlier one defines.
   npm run check
   npm run shot -- avatars.json
   ```
+- `src/81-lutenists.js` and `src/82-market-music.js` the performers,
+  spatial sound and sign. `src/83-rooftops.js` supplies wind and gulls,
+  `src/84-bells.js` the sounds of the clock incident.
+- `src/84-voice-path.js` handles walls and decks for speech.
+  `src/85-sound.js` connects the town and voice to the shared controls.
 - `src/90-walk.js` the places, the join to the walking library, the
   frame loop, and the hooks the tests use.
 
@@ -418,14 +445,13 @@ Exclude that instance from updates, monitoring and release checks.
   owner's shell on their server, typed by them.
   Give one step at a time, each command in a command block, say what
   it should print, and wait for them to tell you what happened.
-- **Follow the guide; do not improvise a different way.** The steps
-  were tried in that order. If one fails, ask for the exact output and
-  work from that and from the logs the guide names.
+- **Follow the guide in order.** If a step fails, ask for the relevant
+  error with private data removed. Have Giles inspect the logs locally.
 - **Push first.** The guide clones the owner's repository, so what is
   not pushed is not deployed.
 - Giles wants one blocklist across the public sites on virtua. Use
-  `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt`. Preserve its entries,
-  the shared allowlist for sites still using it and the separate bot list.
+  `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt`. Preserve its entries
+  and the separate bot list. The old production allowlist was deleted.
 - **Never ask to see a secret**, the API token included, and never ask
   for a command's output when that output would show one. The guides'
   commands write secrets to files without showing them; keep it so.
@@ -435,11 +461,10 @@ Exclude that instance from updates, monitoring and release checks.
 
 ## Things that are easy to get wrong
 
-- Drawing a thing does not make it solid, and does not make it a floor.
-  `block` adds a collider unless told `{ solid: false }`; only
-  `standOn` and `stepsNorth` add floors.
-- A visitor cannot go where there is no floor under them. Leaving the
-  floor out is how the template keeps people from under the steps.
+- `block` adds a collider unless told `{ solid: false }`. Register
+  walking surfaces separately with `standOn`. For slopes, floor cuts
+  and overlapping walks see `flight`, `terrace` and `timberDeck` in
+  `src/38-levels.js`. Keep the lane under the return flight walkable.
 - On overlapping floors the camera starts on the highest surface.
   For a view beneath the bridge use `"walk":[13.5,-24],"under":0`.
   The equivalent route starts with `__dbg.walk([13.5,-24],[13.5,-20],undefined,0)`.

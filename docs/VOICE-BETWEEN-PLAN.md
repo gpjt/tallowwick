@@ -1,12 +1,15 @@
 # Hearing through Tallowwick’s walls
 
-Paper review for the WWWAD core maintainer · 26 December 2026 · Core `ee5e0f0`
+Historical paper review · 26 December 2026 · Core `ee5e0f0`
 
 **Follow-up.** All twelve questions below have been answered. Read
-[the decisions and final core revision](VOICE-BETWEEN-DECISIONS.md)
+[the decisions and listening results](VOICE-BETWEEN-DECISIONS.md)
 before using this plan. The quotations and line numbers below refer to
 the original review. Giles accepted the implementation on 28 December.
-See the [live listening results](VOICE-BETWEEN-DECISIONS.md#live-listening-results).
+For current geometry and the tested positions use
+[the implementation](../src/84-voice-path.js) and [site tests](../test/site.cjs).
+The camera now follows character height. The voice paths still use
+1.68 m at both ends.
 
 **I could plan the first listening trial from the guide.** The most useful
 clarifications would be an example of a queued frame across a change of

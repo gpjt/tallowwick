@@ -9,7 +9,8 @@ questionable angles. The municipal clock is unnecessarily complicated.
 The touchstones for the humour are the early Ankh-Morpork novels and a
 little Monkey Island.
 
-See [Milestones](MILESTONES.md) for what we'd like to try next.
+See [Milestones](MILESTONES.md) for ideas on hold. To see the current
+town, start on [Market Lane](https://tallowwick.gpjt.dev/?tour=clock.arrival).
 
 ## Agreed visual direction
 
@@ -18,9 +19,11 @@ A flower cart catches the sun beside a blue plaster shopfront. The bend
 hides most of the busy market square ahead, but above the roofs you can
 already see the clock tower.
 
-The primary reference is the golden thatch and flower cart picture in
-the temporary mood board, identifiable by the filename beginning
-`0hqf2saFmNVtJ0oa`. Keep its warmth and softness as the streets get
+The original reference was a golden thatch and flower cart picture
+in a temporary mood board. For a reference available in every checkout,
+use the street view above and Mildred’s shop. Look closely at the grain
+of the timber and the quieter stipple on the plaster, then step back
+across the square. Keep that warmth and softness as the streets get
 denser and more disreputable towards the centre.
 
 - **Shape.** Give the buildings the character of a storybook illustration.
@@ -61,9 +64,8 @@ their bearings above the jumble of roofs.
 - **Mildred's Practical Alchemy** leans alarmingly. It has replacement
   windows, an assortment of luminous liquids and a reassuring sign
   reading “Under New Management (Again)”.
-- **The Municipal Clock** has several subsidiary dials, a rotating
-  celestial sphere, exposed gears and two prominent faces that disagree
-  about the time.
+- **The Municipal Clock** has a rotating celestial sphere, exposed gears
+  and four large faces that keep UTC. A little dial insists it is 4:52.
 
 Make the city feel inhabited even when only one visitor is connected.
 Hanging shop signs swing in the wind, pennants flutter, smoke drifts
@@ -79,9 +81,10 @@ reality.
 
 ![Market Square, the adjoining pub and guild, and two walks around the quarter](town-plan.svg)
 
-This is the original sketch, with north at the top. The built quarter
-fits inside walls roughly 67 metres apart. The sketch shows the intended
-connections. Follow the enamel street signs for the actual turns.
+This is a route sketch, with north at the top. The built quarter fits
+inside walls roughly 67 metres apart. Follow the enamel street signs
+for the actual turns. For exact positions use [the scene layout](../src/40-scene.js),
+[upper walks](../src/38-levels.js) and [rooms](../src/41-rooms.js).
 
 ### The two notices
 
@@ -134,16 +137,17 @@ The music loops independently of the clock's hourly cycle. Both
 use seconds since the Unix epoch on the visitor's device. Each browser
 works out the current notes, positions and sounds, even on a late
 arrival. This needs no WWWAD traffic. The hens' extra lap is part of
-the performance. Reactions to visitors are still [under discussion](SHARED-INTERACTIONS.md).
+the performance. [Reactions to visitors](SHARED-INTERACTIONS.md) are
+on hold. Wind and gull calls vary independently in each browser.
 
-The two review stops in `src/70-tour.js` show the tower from Market
-Lane (`?tour=clock.arrival`) and the procession from the gallery
-(`?tour=clock.gallery`). Market Lane starts at zero, on the hour and
-at the opening of the quartet. The gallery starts at 9.8 seconds,
+The two review stops in [the tour](../src/70-tour.js) show the tower
+from [Market Lane](https://tallowwick.gpjt.dev/?tour=clock.arrival) and
+[the procession from the gallery](https://tallowwick.gpjt.dev/?tour=clock.gallery).
+Market Lane starts at zero, on the hour and at the opening of the
+quartet. The gallery starts at 9.8 seconds,
 eight seconds before the boot hits the spindle. Press either name to
 replay. The figures, hens, clock and music follow the same local
-preview time. These solo views leave
-the Places menu, standard arrivals and hourly performance unchanged.
+preview time. Press × to return to the ordinary site.
 
 ### Four open doors
 
@@ -154,7 +158,9 @@ The Places menu still lands visitors outdoors.
 - **The Alchemist’s Arms.** The hearth faces the square. A portrait
   of the founder hangs above it. At the bar the antidote costs more
   than either beer. Someone has left a card game, two tankards and
-  a pie on the window table.
+  a pie on the window table. On the live site, join in and use text
+  chat to talk to [Bert Shortmeasure](https://github.com/gpjt/bert-shortmeasure-bot).
+  The landlord runs independently of the scene and is absent on solo tours.
 - **Mildred’s Practical Alchemy.** A pair of patched glass boilers
   prepares a single cup of tea. Check the counter for the previous
   management and the replacement windows for the safety record.
@@ -184,8 +190,11 @@ Anyone arriving through a portal with a different colour keeps that dye
 and gets the character from the closest swatch. Watchers see the
 anonymous names and colours supplied by the server.
 
-Each visitor looks up and down with their gaze and swings their arms
+Each visitor tips their head with their gaze and swings their arms
 in step with their boots. Reduced motion disables the stride and blinking.
+The camera follows the chosen character’s eye height. The face, hair,
+glasses and hat turn together around the eyes. These are the town’s
+own models. Custom avatars remain disabled for visitors and bots.
 
 ### Talking in town
 
@@ -198,15 +207,20 @@ more than timber at the pub or Mildred's. At nine metres above the
 street, someone at the gallery rail can still hear a faint voice over
 the edge. Step back and the boards muffle it, as on the guild bridge.
 
-Three paths at head height give the doorway a softer edge. They only
-affect the speaker and their contribution to the echo. Market stalls,
-furniture, sealed houses and stairs are outside this first pass. Walls
-offer no privacy. The listener's browser still receives nearby speech.
+Three paths at a common height of 1.68 m above both sets of feet give
+the doorway a softer edge. That height stays fixed as the camera moves
+between character eye heights, so swapping listeners and speakers
+gives the same obstruction. The filters affect the voice and its echo.
+Market stalls, furniture, sealed houses and stairs have no effect on
+voices. Walls offer no privacy. The listener's browser still receives
+nearby speech.
+See the [accepted settings and listening route](VOICE-BETWEEN-DECISIONS.md).
 
 The loudspeaker controls both the town and the people nearby. Each
 has a separate slider. Keep the four lutes at their usual level while
 someone speaks. People can draw closer to hear each other over the
-music or step into a quieter lane. The microphone starts off every time.
+music or step into a quieter lane. The microphone starts off on each
+visit. It can stay open briefly through a change of name or colour.
 
 ### Portals and arrivals
 
@@ -237,7 +251,7 @@ arch. The way through stays open even if the picture never arrives.
 ### Construction
 
 - The browser makes the paving, painted wood, plaster finish and
-  lettering. The temporary mood board is only a reference.
+  lettering.
 - Buildings face local +Z. Their upper floors shear independently of
   their foundations. The same parts make up the surrounding houses.
   Grouping the static geometry of each building into a single mesh
@@ -248,7 +262,8 @@ arch. The way through stays open even if the picture never arrives.
 - The sun casts a single cached shadow map. Moving parts, including
   the birds, pennants and signs, don't cast moving shadows. The hens
   have soft contact shadows and do not obstruct visitors. Reduced
-  motion freezes the street animations.
+  motion suppresses the parade and most street animations. The clock
+  hands still tell the time.
 - Steps have individual treads with a smooth walking slope. The
   street paving and walking floor share the same rectangular cuts.
   Multiple surfaces overlap at the bridge, the gallery and the arcade.
@@ -263,17 +278,17 @@ arch. The way through stays open even if the picture never arrives.
 
 ### Review and verification
 
-The shared published-page, walking, presence and portal tests passed
-in Chromium. The walking file includes both heights at the bridge,
+The [walking routes](../test/walk.json) include both heights at the bridge,
 both ways through the arcade, the full climb to the gallery, the
 lower yard and the return lanes. Interior routes enter and leave all
 four rooms and check the walls, workbenches, counter, stools, table,
 fireplace and clock cases. Another check verifies that passing the
 back of the portal on Lantern Row leaves the visitor in Tallowwick.
 
-Desktop and phone-sized renders show the tower between the gables,
-the two notices together from the pub arrival and the view to South
-Gate from the gallery. Interior reviews include the fire from the
-street, the guild's public entrance and the overhead gears. The test
-browser renders in software. Loading and frame rate on physical phones
-and desktop GPUs still need checking.
+On desktop and phone, look for the tower between the gables, both
+notices from the pub arrival and South Gate from the gallery. Check the
+fire from the street, the guild's public entrance and the overhead gears.
+See [the review workflow](../AGENTS.md#showing-the-owner) for pictures
+and [production checks](DEPLOY.md#production-checks) for live results.
+The owner has tried the town on a phone. Software-rendered tests alone
+cannot establish frame rate on other devices.

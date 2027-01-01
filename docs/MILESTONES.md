@@ -1,11 +1,23 @@
 # What might Tallowwick do next?
 
-The [design notes](DESIGN.md) describe the town as it stands.
-**New milestones are on hold.** Core now supports custom avatars for
-visitors and bots. Giles has left them off in Tallowwick for now.
-Revisit the remaining ideas when we decide how to use them here.
-The [simulation proposal](SHARED-INTERACTIONS.md)
-is parked until we discuss how visitors should affect the same scene.
+**All new milestones are on hold.** On 1 January 2027 Giles confirmed
+that we'll wait for the wider avatar work to finish. That includes
+waiting on new interiors and townsfolk. Maintenance and template
+updates can continue. See [the design notes](DESIGN.md) for what exists and
+[production checks](DEPLOY.md#production-checks) for the latest deployment.
+
+## Where to resume
+
+1. **Custom avatars.** Core supports them. Giles has kept them off here
+   for people and bots. Discuss how they fit the six existing characters,
+   the portrait and the town's style before changing anything.
+2. **Shared interactions.** Revisit the [simulation proposal](SHARED-INTERACTIONS.md)
+   with Giles before the chickens, doors or objects below. Who can
+   trigger a reaction, and how should a late arrival see it? No new
+   protocol or service has been agreed.
+
+The numbers below identify the original ideas. Only the clock incident
+has shipped. The rest are possibilities to discuss.
 
 ## What we learnt from one visit
 
@@ -27,8 +39,8 @@ achievement lists aside for now.
 
 ## 1. Chickens with opinions
 
-**Discuss with the owner before building.** Possible beats include a
-head tilt at a slow approach, a flap and a dash when rushed, panic
+The hens already forage and scatter at the hourly crash. They ignore
+visitors. Try a head tilt at a slow approach, a flap and a dash when rushed, panic
 spreading through the flock and a cautious return when the visitor
 stands still. Give the three hens different temperaments. One might
 occasionally chase the visitor.
@@ -67,7 +79,9 @@ Try a trader rearranging apples, a porter struggling with a barrel,
 a rug being beaten out of a window or a procession of Guild officials.
 Let their work draw the eye into the quieter lanes.
 
-For conversation, try Mildred first. Ask her about the landlord's
+The landlord, [Bert Shortmeasure](https://github.com/gpjt/bert-shortmeasure-bot),
+already takes part in text chat in the pub. For a second conversational
+character, try Mildred first. Ask her about the landlord's
 disclaimer, then take her account back to the pub. A second candidate
 is a Guild receptionist of impeccable manners and very little help.
 Keep conversational bots in their own repositories. Anyone should be
@@ -83,7 +97,9 @@ pub window towards the clock spindle.
 The clock and the Four Lutes use each device's clock to put visitors
 at the same point in the performance, even if they arrive halfway
 through. The [preview links](../README.md#catching-the-clock-in-the-act)
-let you catch the incident without waiting for the hour.
+let you catch the incident without waiting for the hour. The
+[solo tour](https://tallowwick.gpjt.dev/?tour=clock.gallery) replays it
+from the gallery.
 
 ## 6. The Bleeding Rainbow
 

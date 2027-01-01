@@ -1,8 +1,9 @@
 # Shared interactions in Tallowwick
 
-**Proposal, 20 December 2026. Parked for discussion.** No server, endpoint
-or change to WWWAD has been agreed. Revisit this before making the hens
-react to visitors. See the [milestones](MILESTONES.md).
+**Parked proposal from 20 December 2026.** See [where to resume](MILESTONES.md#where-to-resume)
+before acting on any of this. Tallowwick has no simulation process or
+`/world` endpoint. The diagram and message below describe one possible
+experiment. No change to WWWAD has been agreed.
 
 ## What should two visitors agree on?
 
@@ -11,6 +12,10 @@ react to visitors. See the [milestones](MILESTONES.md).
 | Chimney smoke, pennants, washing | Nothing. Each browser can animate its own. |
 | A performance, an incident at the clock | A timetable. Derive the current passage or pose from the time, including on arrival halfway through. |
 | A hen fleeing a visitor, a knock at a door, the next Guild ticket | A decision and the resulting state. A timetable alone cannot tell us what somebody did. |
+
+The [hourly incident](DESIGN.md#a-municipal-incident) already makes
+the hens scatter on cue. It uses `townTime()` and needs no server
+messages. The question below is how to react to a **visitor**.
 
 Imagine someone running at a hen. Someone else, standing by the cheese
 stall, should see it coming and hear the squawk grow louder. The runner
@@ -34,10 +39,13 @@ bots, portal links and protocol alone.
 
 The simulation connects once to the local WWWAD server as an ordinary
 anonymous watcher. The initial `watching` list and subsequent `join`,
-`move` and `leave` messages give it the positions of everyone present.
-Ignore chat and appearances. No bot key or real names needed. It would
+`move` and `leave` messages give it the positions of people and bots
+who have joined. Ignore appearances and chat. Watchers receive
+anonymised figures and an ellipsis in place of each message.
+The simulation would need no bot key or real names. It would
 add one to the watcher count and occupy one watcher slot. Rebuild the
-list on reconnect. See [the v1 protocol](https://github.com/gpjt/wwwad-core/blob/73d34c3/docs/PROTOCOL.md).
+list on reconnect. Recheck watcher behaviour against the installed
+`node_modules/wwwad-core/docs/PROTOCOL.md` before a trial.
 
 Each browser keeps its usual WWWAD connection. A separate, optional
 same-origin endpoint (working name `/world`) carries only Tallowwick's
@@ -70,6 +78,12 @@ keep the existing local foraging and the rest of the site working.
 In-memory state should suffice for this trial.
 
 ## Decisions to come back to
+
+- **Solo and offline views.** Keep [review tours](../README.md#looking-at-work-as-it-is-made)
+  disconnected and replayable. Use the existing clock-driven hens
+  when the simulation is absent.
+- **Privacy.** Before any trial, consider what the service receives,
+  retains or logs. Flag changes to Giles for the shared privacy page.
 
 - **Invisible visitors.** WWWAD doesn't publish watchers' positions.
   The simplest proposal is to react only to denizens. Watchers still

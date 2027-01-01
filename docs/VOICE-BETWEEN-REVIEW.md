@@ -1,6 +1,10 @@
 # Tallowwick’s review of the `between` option for `wwwadVoice`
 
-26 December 2026 · For the WWWAD core maintainer
+**Historical proposal review · 26 December 2026.** The text below
+addresses the original five-field proposal. Core later added
+`highpassHz` and clarified the timing rules. See the
+[accepted settings](VOICE-BETWEEN-DECISIONS.md#accepted-settings)
+and [answers from core](VOICE-BETWEEN-DECISIONS.md#answers-in-the-original-order).
 
 **Please go ahead with the [proposal at 26d8fff](https://github.com/gpjt/wwwad-core/blob/26d8fff/docs/PROPOSAL-VOICE-BETWEEN.md). No reply needed.**
 It covers [Tallowwick’s must-haves](VOICE-ACOUSTICS.md). The site can

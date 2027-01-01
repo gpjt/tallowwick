@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1110 900" width="1110" height="900" role="img" aria-labelledby="heading description">
-<title id="heading">Tallowwick — proposed neighbourhood plan</title>
+<title id="heading">Tallowwick — two walks through the market quarter</title>
 <desc id="description">North is up. Market Lane leads from South Gate into Market Square. Clock Wynd separates Mildred's shop on the west from the pub on the east. The pub and guild share a wall. Two walks visit the dye yard and raised guild court, and a figure shows the two signs at the shared boundary.</desc>
 <defs>
   <style>
@@ -68,8 +68,8 @@
 <path d="M30 90H1080M30 822H1080" stroke="#ae7550" stroke-width="1.4"/>
 <text x="30" y="65" font-size="54" font-weight="bold">Tallowwick</text>
 <text x="350" y="62" font-size="26" font-style="italic">The market quarter</text>
-<text x="1078" y="40" text-anchor="end" class="caps">TOWN PLAN  ·  DRAFT 01</text>
-<text x="1078" y="65" text-anchor="end" class="key">Proposed extent   70 × 70 m</text>
+<text x="1078" y="40" text-anchor="end" class="caps">TOWN PLAN  ·  TWO WALKS</text>
+<text x="1078" y="65" text-anchor="end" class="key">Sketch map  ·  distances approximate</text>
 <g transform="translate(30 105)">
 <g clip-path="url(#district)">
   <rect width="700" height="700" fill="#c6bc80"/>
@@ -276,5 +276,5 @@
 <path d="M80 850H128V854H80Z" fill="#fff5da"/>
 <text x="30" y="875" class="small">0</text><text x="80" y="875" text-anchor="middle" class="small">5</text><text x="130" y="875" text-anchor="middle" class="small">10 m</text>
 <text x="180" y="861" class="key">Market Square  ·  26 × 22 m</text>
-<text x="1078" y="861" text-anchor="end" class="key">Proposed interiors  ·  Mildred’s shop, The Alchemist’s Arms and the guildhall</text>
+<text x="1078" y="861" text-anchor="end" class="key">Open doors  ·  Mildred’s shop, The Alchemist’s Arms, the guild office and the clock workshop</text>
 </svg>
