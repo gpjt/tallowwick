@@ -16,8 +16,8 @@ updates can continue. See [the design notes](DESIGN.md) for what exists and
    trigger a reaction, and how should a late arrival see it? No new
    protocol or service has been agreed.
 
-The numbers below identify the original ideas. Only the clock incident
-has shipped. The rest are possibilities to discuss.
+Keep this list for open ideas. When one ships, move its description
+to [Design](DESIGN.md) and record the [production check](DEPLOY.md#production-checks).
 
 ## What we learnt from one visit
 
@@ -87,21 +87,7 @@ is a Guild receptionist of impeccable manners and very little help.
 Keep conversational bots in their own repositories. Anyone should be
 able to bring a new character to town without changing the scene.
 
-## 5. A municipal incident · complete and live
-
-Giles confirmed the deployment of `b81de29`. The [clock incident](DESIGN.md#a-municipal-incident)
-starts every hour on the UTC hour. Watch the councillors from the
-gallery or stand in Clock Wynd to see the boot fly from the upstairs
-pub window towards the clock spindle.
-
-The clock and the Four Lutes use each device's clock to put visitors
-at the same point in the performance, even if they arrive halfway
-through. The [preview links](../README.md#catching-the-clock-in-the-act)
-let you catch the incident without waiting for the hour. The
-[solo tour](https://tallowwick.gpjt.dev/?tour=clock.gallery) replays it
-from the gallery.
-
-## 6. The Bleeding Rainbow
+## 5. The Bleeding Rainbow
 
 Give the walk to Dye Yard a destination inside the mill. Follow the
 waterwheel's drive through a working dyehouse with drying racks,

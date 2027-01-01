@@ -345,6 +345,7 @@ ahead of the deployed code.
 | 28 December 2026 | `ad9b5e8` | [Wall and floor acoustics](VOICE-BETWEEN-DECISIONS.md#live-listening-results) accepted in two browsers. |
 | 22 December 2026 | `d0d03fa` | Voice passed through both proxies. Direction, distance, the mix by the lutes and the pub were checked by ear. |
 | 22 December 2026 | `793b2a4` | Drag turns the view, click leaves the pointer free, and the musicians' sign opens the credits. |
+| 21 December 2026 | `b81de29` | Giles confirmed deployment of the [hourly clock incident](DESIGN.md#a-municipal-incident) and synchronised Four Lutes. |
 
 The [earlier guide](https://github.com/gpjt/tallowwick/blob/021bb2b/docs/DEPLOY.md)
 records the one-off picture and blocklist migrations and the original
