@@ -28,128 +28,34 @@ behind each part of the town.
 - **Related projects.** [Bert Shortmeasure](https://github.com/gpjt/bert-shortmeasure-bot)
   runs separately. Read that project's instructions before working on him.
   Keep the site independent of individual bots.
-- **Template updates.** The last review reached “1 January 2027, later”
-  (one site's browser tests at a time) at
-  [`03766cb`](https://github.com/gpjt/wwwad-site-template/blob/03766cb/CHANGES.md).
+- **Template updates.** The last review reached “1 January 2027, last”
+  (AGENTS.md size check and guides) at
+  [`690319f`](https://github.com/gpjt/wwwad-site-template/blob/690319f/CHANGES.md).
   Read every newer entry next time. Apply site changes by hand and
-  [update the library pins](README.md#updating-the-shared-libraries).
+  [update the library pins](README.md#updating-the-shared-libraries)
+  when the entry calls for it.
   Record the new review point after each update.
   Use `TEMPLATE-NOTES.md` for fresh feedback. Giles collected the
   [previous notes](https://github.com/gpjt/tallowwick/blob/f1e802c/TEMPLATE-NOTES.md)
   and asked us to remove the file.
 
 This file is for any coding agent. If the owner gives you a rule for
-this project, or you learn something the next agent will need, add it
-here.
+this project, add it here briefly. Keep detailed instructions in the
+relevant guide below.
 
 The lead agent may use sub-agents at its discretion throughout this
 project. The lead agent retains overall creative direction and
 responsibility for the final result.
 
-## Decisions to preserve
+## Read the guide before you work on these
 
-Scheduled events can use the browser's clock independently of WWWAD.
-Use `townTime()` in `src/01-town-time.js` for the quartet, hens and
-municipal clock. The frame loop's elapsed time starts afresh on each
-visit. See [timed previews](README.md#catching-the-clock-in-the-act).
-In a shot, `time` freezes town time and `t` sets the frame loop's clock.
-A tour's `t` sets both, unless the shot overrides `time`. The large faces
-show UTC. The incident starts on the hour. Keep the throw from the
-upstairs pub window in Clock Wynd aimed at the main spindle.
-
-The owner approved Market Lane's balance of timber grain and lightly
-stippled plaster. Use Mildred's shop as the reference when extending
-the town. Check new textures both close up and from across the square.
-
-For visitors, the owner prefers natural adult proportions and restrained
-cartoon features with neutral expressions. Keep the robes hoodless and
-in the visitor's chosen colour. Give the clothing just a little wear.
-Keep the six colour and character pairings in `DENIZENS` in
-`src/80-visitors.js`. The join portrait and the figure in town should
-match, whatever name the visitor chooses.
-Keep `EYES` at the head pivot in `src/80-visitors.js`. The view uses
-the same vertical scale as the drawn figure, via `worn`. Wind and gulls
-use height above street level after subtracting the current eye height.
-Keep the voice rays at the listening trial's common height in both directions.
-
-The Alchemist's Arms shares a wall with the Guild of Licensed
-Intermediaries in the full town. The pub's “No affiliation with next
-door” notice refers to Mildred's across the passage. Keep the notice
-centred beneath the pub window without a pointing hand.
-See the layout in `docs/town-plan.svg` and `docs/DESIGN.md`.
-
-The pub, Mildred's, the guild office and the clock workshop are open.
-Keep the tiny applicants' door on the market side of the guild closed.
-Visitors enter from Guild Court on the floor three metres up. The
-outdoor portal behind the fruit stall leads to the Interstice. Our
-outgoing link asks for `tallowwick-door`. Keep “Interstice door”
-(`interstice-door`) as the return point here, facing west out into
-the square. It is intentionally absent from the Places menu.
-
-Each linking site supplies its own picture of the destination. Our
-view of the Interstice is `static/pictures/interstice.webp`. See
-`docs/DESIGN.md` for the camera settings. Keep the door usable with
-no picture. Only the screenshot tools wait for `__dbg.loaded()`.
-
-Everything in a folder listed under `static` in `place.json` is public.
-Use `wwwadStatic` to get file addresses. Keep `deploy/nginx.conf` in
-sync with those folders and test the preview with the check in README.
-Keep `assets/` and `audition/` out of the list. The optional portal music
-in `assets/` is CC0 and separate from the music performed in the square.
-Keep the score and renderer in `assets/a-penny-short.cjs` with the MP3.
-See `assets/README.md` for how to reproduce it.
-
-The market quartet plays the four-lute arrangement. The town build reads
-`score.js`, `instruments.js` and `player.js` from `audition/`. Keep the
-linked edition and CC BY-SA notice with the music, including the credits
-opened from the sign. Keep sound off until the visitor chooses it.
-Check both pages after changes to the shared player.
-
-The town adds wind and occasional gull calls in `src/83-rooftops.js`.
-Keep the gallery level about as loud as the distant lutes. The owner
-chose the former first landing level for the square (gain 0.38116)
-and halfway to full gain for the landing at four metres.
-They use the music player's audio context, timer and mute control.
-Check their levels and shelter in `test/music.cjs`.
-
-## Voice and town sounds
-
-Read “The page's side” in `node_modules/wwwad-core/docs/VOICE.md` before
-working on the sound controls. Core owns the buttons, menu, microphone
-and voice playback. Leave those behaviours alone. Raise any issues with
-the owner and record them in `TEMPLATE-NOTES.md`.
-
-- Only a visitor who has joined in may enable their microphone, by an
-  explicit press in this visit. Never enable it from a saved preference,
-  a link or site code. Never record, measure, log or forward microphone
-  audio. Core sends it only to nearby denizens.
-- `place.json` sets the twelve-metre radius including height.
-  `src/84-voice-path.js` traces three paths at head height through the
-  four rooms and two timber decks. Return `null` for clear paths, and
-  only `gain` and `lowpassHz` for obstructions. Leave the distance curve
-  to core and keep the town's own wall filters. Nearby speech is still
-  sent. Muffling on a listener's page offers no privacy. Giles accepted
-  the settings in `ad9b5e8`, including the fairly sharp transition at
-  the bridge edge. See the [live listening results](docs/VOICE-BETWEEN-DECISIONS.md#live-listening-results).
-- `src/85-sound.js` binds after `net.bind()`. Keep `me` at the visitor's
-  feet, `where` at each drawn position, and `right` relative to the camera.
-  The shared controls restore the visitor's listening preference on their
-  first interaction. Keep one loudspeaker. Route town sounds through
-  `MarketMusic`, applying the requested level even on the first call.
-  Keep the mix steady while people speak.
-- The owner chooses the mix by listening. When offering a listening
-  trial, recommend the workflow in README.md, including joining in,
-  opening Advanced and sending back the JSON. Watchers cannot see it.
-  Keep the owner's complete “Copy settings as JSON” result in
-  `SOUND_SETTINGS` for both `mix` and `tune`. Once the new defaults
-  are live, remind testers to use “Reset the mix” so their
-  sliders don't multiply the new defaults again, and “Reset advanced”
-  so their saved settings follow future site changes.
-- Inspect the voice test's desktop and phone screenshots, including the
-  open menu. Its simulated microphone checks transmission and stereo
-  direction. Ask for a real two-person trial over HTTPS or localhost,
-  checking distance, sides and the balance with the quartet on a phone,
-  desktop and headphones. Automated checks cannot judge how it sounds.
+- [Showing the owner](docs/SHOWING.md) covers previews, tours and feedback.
+- [Tests and pictures](docs/TESTS.md) covers shots, routes and staged visitors.
+- [Building the town](docs/BUILDING.md) covers surfaces, entrances, headings and the clock.
+- [Figures](docs/FIGURES.md) covers the six characters, portrait, eyes and gaze.
+- [Public files](docs/FILES.md) covers the portal picture and optional music.
+- [Sound](docs/SOUND.md) covers music, weather, the shared controls and voice.
+- [Publishing](docs/PUBLISHING.md) covers working with Giles through [deployment](docs/DEPLOY.md).
 
 ## What you may change freely, and what you may not
 
@@ -230,6 +136,56 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   notes and in messages, not only in a sentence.
 - Say what a claim rests on: read in the code, shown by a test, seen in
   a picture, or only likely.
+- **Only the visitor turns on their microphone.** They must have joined
+  and pressed the microphone button in this visit. Never enable it from
+  a link, saved preference or site code. Never keep, measure, log or
+  forward microphone audio. Core sends it only to nearby denizens.
+- **Never promise privacy the site cannot provide**, in the UI or the
+  story. Denizens and bots receive town-wide text chat. Muffling or
+  silencing speech on a listener's page still sends it to that browser.
+  Anyone with a custom figure's address could fetch it if enabled.
+- **Say that you cannot hear the result.** Giles sets sound levels,
+  reverb and wall effects by ear. Automated tests cannot judge the mix.
+- **Keep this file short.** Some agents load only the first 32,768
+  bytes. `npm run check` warns above 26,000 and fails above 32,768.
+  Keep rules here, move detailed procedures to `docs/` and link them
+  in the list above.
+
+## Decisions to preserve
+
+- Use Mildred's timber grain and lightly stippled plaster as the reference.
+  Check textures close up and across the square. Keep the pub notice
+  centred without a pointing hand. It refers to Mildred's across the wynd.
+  Keep all four rooms open and the tiny market-side Guild door closed.
+- Preserve the six `DENIZENS` colour pairings, adult proportions, neutral
+  faces, slightly worn hoodless robes and matching portrait. Keep the
+  eye pivot and camera height aligned with the drawn character.
+- Use `townTime()` for the quartet, hens and hourly UTC incident. Keep
+  the boot flying from the upstairs pub window towards the spindle.
+- Keep the Interstice portal usable without its picture. Bound both
+  ends of its trigger. Keep `tallowwick-door` outbound and the west-facing
+  `interstice-door` arrival here off the Places menu.
+- **Everything listed under `static` in `place.json` is public.** Keep
+  `assets/` and `audition/` out. Use `wwwadStatic`, match the nginx
+  folders and test the preview. Keep the CC0 portal score and renderer
+  with the MP3, separate from the quartet's CC BY-SA edition and credits.
+- Keep the four lutes, wind and gulls on one loudspeaker. Start quiet
+  until the visitor chooses sound. Keep the mix steady during speech.
+  Keep the linked edition and credits on the musicians' sign. Check
+  both pages after changes to the shared player.
+- Core owns the sound controls, microphone and voice playback. Keep
+  the 12 m radius, three reciprocal rays at 1.68 m, and only `gain`
+  and `lowpassHz` for obstructions. Before changing sound controls,
+  read “The page's side” in `node_modules/wwwad-core/docs/VOICE.md`.
+  Use the complete approved mix JSON for both `mix` and `tune`. Inspect
+  the phone and desktop screenshots and request a real listening trial
+  for sound changes. See [Sound](docs/SOUND.md) for the reset steps.
+- Keep the shared privacy link. Flag changes to data handling before
+  deployment. Follow the deployment guide in order after the approved
+  push. Give Giles one step at a time with expected results and wait
+  for confirmation. Flag untried steps in advance and correct any
+  errors in the guide. Preserve the shared blocklist and separate bot list.
+  Exclude the archived PythonAnywhere instance from all release work.
 
 ## Commands
 
@@ -244,7 +200,7 @@ For individual checks, build first. The eyes, music, audition and
 incident checks below are separate from the main suite.
 
 ```
-npm run check            # build, and check the script parses
+npm run check            # build, check script syntax and AGENTS.md size
 npm run test:page        # the page as published, by keyboard, mouse and touch, alone
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the Interstice door with and without its picture
@@ -259,105 +215,23 @@ npm run test:portal      # this site's side of its portals
 npm run test:tour        # rebuild, open and reload tour links, desktop and phone
 ```
 
-Run browser tests one at a time. Use core's `launch()` from
-`wwwad-core/test/tools/browser.cjs` so tests share the machine's browser queue.
-Allow time for another site's tests. A message naming a process and
-showing the elapsed wait means the test will resume on its own.
-The two-browser tests in `test/site.cjs` space WebGL draws out with
-`drawInterval` to keep sign-in responsive. Both pages still run
-input, sound and networking every frame.
-
-The shot and route tools read the last build in `dist/`. Rebuild after
-edits before using them.
-
-```
-npm run check
-```
-
-Pictures, written to `shots/` (which is not committed):
-
-```
-npm run shot -- '{"w":1000,"h":640,"shots":[{"out":"shots/a.jpg","place":0},{"out":"shots/b.jpg","walk":[5,0],"yaw":270},{"out":"shots/above.jpg","ui":0,"pos":[0,26,16],"look":[0,0,-1]}]}'
-```
-
-`place` is an index into `PLACES`; `walk` puts the visitor at `[x, z]`
-facing `yaw` degrees (0 north, 90 west, 180 south, 270 east); `pos` and
-`look` put a free camera anywhere. `"ui":0` leaves the buttons out. The
-same tool runs expressions in the page: see the top of
-`node_modules/wwwad-core/test/tools/shot.cjs`.
-
-To find the numbers for a spot, walk there in `npm run serve` with
-`#position=on` after the address (`http://localhost:8780/#position=on`).
-A line at the top gives `x, y, z yaw degrees`.
+Run browser tests one at a time using core's `launch()`. Allow time
+for the machine-wide queue. Rebuild before shots and walking routes.
+Read [Tests and pictures](docs/TESTS.md) before recording a new route.
 
 ## Showing the owner
 
-When Giles asks to try an idea, build the smallest finished example
-that answers the question. Decide where to stand as you design it.
-For example, to judge a change to the clock procession, show the
-mechanism from the gallery and the sightline up Market Lane. For a
-change seen on turning a corner, start just before it and say which
-way to walk. Keep the approved parts of the scene and reuse the same
-links and moments as the trial evolves.
-
-1. **Serve the working copy.** Giles chose the VM's Tailscale address
-   on port 8780 so a phone or workstation on the tailnet can reach it.
-   Bind only to that interface. Keep the address and host name out of
-   the repo. See README, “Looking at work as it is made”. Check that the
-   link serves the latest build before sending it. If the owner cannot
-   reach it, send the pictures and explain why.
-2. **Choose the stops.** Reuse an existing stop when it shows the
-   change. Otherwise add just the views needed to a list in
-   `src/70-tour.js`. These links are public on a deployed build.
-   They open alone, with no voice, chat or sign-in. Keep them out of
-   Places and `place.json`. Use `#position=on` to reproduce a reported
-   viewpoint. Check `under` wherever floors overlap and use `tall` for
-   a different upright framing. A zoom can show an unreachable detail.
-3. **Make a moment repeatable.** Give each replayable stop an explicit
-   `t` (even `t: 0`) to set both the animation clock and town time.
-   Start just before the event. Pressing the name
-   must bring back the same view, moving parts and sounds. Use
-   `seekTown` to reset the scheduled bells and lutes together. Test
-   `after` for later frames. Keep the older timed links working.
-4. **Look first.** Rebuild before taking shots. Inspect every stop
-   with its bar visible on desktop and phone. Check that the bar fits,
-   the subject is clear and the view still works when reloaded. Run
-   the tests for the change. For the two example stops use
-
-   ```
-   npm run test:tour
-   ```
-
-   For an individual phone shot use
-
-   ```
-   npm run check
-   npm run shot -- '{"w":390,"h":780,"touch":true,"mobile":true,"address":"?tour=clock.gallery","shots":[{"tour":"clock.gallery","ui":1,"out":"shots/try.jpg"}]}'
-   ```
-
-5. **Send full links with your judgement.** Say what changed, where
-   to look and what you think works. Ask one question at a time. For
-   instance, using an example address only,
-
-   > [Market Lane](http://192.0.2.10:8780/?tour=clock.arrival) shows
-   > how the tower sits between the gables.
-   >
-   > [The procession](http://192.0.2.10:8780/?tour=clock.gallery)
-   > starts just before the last big strike. Tap the title to replay.
-   > I like seeing the whole line of figures. Can you still make out
-   > the king's expression on your phone?
-
-   For a comparison, offer a temporary switch, a slider with its
-   numeric value visible or two links with different query settings.
-   The tour preserves other settings in the address. For sound use
-   the mix workflow above. For multiplayer changes give a short
-   two-device script on ordinary pages. For a deployment or test
-   fix, report what you verified.
-6. **Iterate.** Follow the owner's feedback, including new ideas.
-   When they accept a change, finish the tests, remove temporary
-   controls, and record useful links beside the feature in
-   `docs/DESIGN.md`. Remove abandoned trials and their stops.
-   Acceptance and permission to commit are separate.
+1. Build the smallest finished example Giles has asked to try. Decide
+   where to stand as you design it. Reuse stops when possible.
+2. Follow [the full review workflow](docs/SHOWING.md). Bind the preview
+   only to Tailscale on port 8780. Keep the host and address out of Git.
+   Set an explicit `t` for replay. Check each stop with its bar on
+   desktop and phone, including reload and replay.
+3. Send full working links with your judgement. Ask one question at a
+   time. Use ordinary pages and a two-device script for multiplayer.
+4. Iterate at the same views. After acceptance, finish the tests, remove
+   abandoned trials and record useful links in [Design](docs/DESIGN.md).
+   Acceptance does not authorise a commit or push.
 
 ## How the code is laid out
 
@@ -407,13 +281,8 @@ uses what an earlier one defines.
   before `src/80-visitors.js` so a tour never connects to the server.
 - `src/78-townsfolk.js` the visitor models. `src/80-visitors.js` poses
   the crowd and the portrait in the join panel, and connects to the
-  shared visitors code. To see all six robe colours without signing in,
-  run the following from the site folder.
-
-  ```
-  npm run check
-  npm run shot -- avatars.json
-  ```
+  shared visitors code. For the six robe colours see
+  [drawing visitors](docs/TESTS.md#drawing-visitors).
 - `src/81-lutenists.js` and `src/82-market-music.js` the performers,
   spatial sound and sign. `src/83-rooftops.js` supplies wind and gulls,
   `src/84-bells.js` the sounds of the clock incident.
@@ -421,62 +290,9 @@ uses what an earlier one defines.
   `src/85-sound.js` connects the town and voice to the shared controls.
 - `src/90-walk.js` the places, the join to the walking library, the
   frame loop, and the hooks the tests use.
+- `agents-size.mjs` checks this file's byte count during `npm run check`.
 
 The tests need the page to keep certain elements and hooks
 (`node_modules/wwwad-core/docs/TESTING.md` and
 `node_modules/wwwad-walk/docs/TESTING.md` list them). If a shared test
 fails after you renamed something in the page, look there first.
-
-## Helping the owner put the site on the web
-
-The maintained deployment is `tallowwick.gpjt.dev`. Read
-`docs/DEPLOY.md` before starting. PythonAnywhere was a throwaway proof
-of concept. Keep `docs/PYTHONANYWHERE.md` as a record of the trial.
-Exclude that instance from updates, monitoring and release checks.
-
-- Keep the [shared privacy page](https://wwwad.gpjt.dev/privacy.html)
-  linked from `src/80-visitors.js`. If a change affects what Tallowwick,
-  core or a bot keeps, logs, stores in the browser or sends elsewhere,
-  flag it to the owner before deployment so the page and its date can
-  be updated in `wwwad.gpjt.dev/pages/privacy.md`. See core's
-  `docs/PRIVACY.md`. After footer changes, check the link on a phone
-  beside sign-in and again after joining with one watcher present.
-- **You will usually not be on the machine.** The commands run in the
-  owner's shell on their server, typed by them.
-  Give one step at a time, each command in a command block, say what
-  it should print, and wait for them to tell you what happened.
-- **Follow the guide in order.** If a step fails, ask for the relevant
-  error with private data removed. Have Giles inspect the logs locally.
-- **Push first.** The guide clones the owner's repository, so what is
-  not pushed is not deployed.
-- Giles wants one blocklist across the public sites on virtua. Use
-  `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt`. Preserve its entries
-  and the separate bot list. The old production allowlist was deleted.
-- **Never ask to see a secret**, the API token included, and never ask
-  for a command's output when that output would show one. The guides'
-  commands write secrets to files without showing them; keep it so.
-- **Where a guide says something is untried or not known, say so** to
-  the owner before they rely on it, and if a step turns out wrong,
-  correct the guide in the same piece of work.
-
-## Things that are easy to get wrong
-
-- `block` adds a collider unless told `{ solid: false }`. Register
-  walking surfaces separately with `standOn`. For slopes, floor cuts
-  and overlapping walks see `flight`, `terrace` and `timberDeck` in
-  `src/38-levels.js`. Keep the lane under the return flight walkable.
-- On overlapping floors the camera starts on the highest surface.
-  For a view beneath the bridge use `"walk":[13.5,-24],"under":0`.
-  The equivalent route starts with `__dbg.walk([13.5,-24],[13.5,-20],undefined,0)`.
-- Lantern Row runs behind the Interstice doorway. Bound both ends of a
-  portal trigger even when the approach used to end at the town wall.
-- Two boxes of different colours that meet edge to edge can show a
-  hairline of sky between them. Let one lap a little into the other.
-- three.js is loaded from a CDN at the version in `src/page.html`'s
-  import map. Keep it the same as `three` in `package.json`: the tests
-  serve it from `node_modules`.
-- A heading of 0 looks north, along -Z, and positive turns left (west).
-  The page's own angles are radians; `PLACES`, `place.json` and the
-  protocol use degrees.
-- The server does not know where the walls are. Only this page keeps
-  people out of them.

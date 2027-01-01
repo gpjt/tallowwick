@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "build": "node build.mjs",
-    "check": "npm run build && node --check dist/app.mjs",
+    "check": "npm run build && node --check dist/app.mjs && node agents-size.mjs",
     "serve": "npm run build && node node_modules/wwwad-core/scripts/serve.cjs --port 8780",
     "smoke": "npm run check && node node_modules/wwwad-walk/test/tools/prod.cjs desktop",
     "test:page": "node node_modules/wwwad-walk/test/tools/prod.cjs desktop && node node_modules/wwwad-walk/test/tools/prod.cjs touch && node node_modules/wwwad-walk/test/tools/live.cjs desktop && node node_modules/wwwad-walk/test/tools/live.cjs touch && node node_modules/wwwad-core/test/tools/fail.cjs",
