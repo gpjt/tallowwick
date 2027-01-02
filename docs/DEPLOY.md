@@ -36,22 +36,29 @@ installed revision on `virtua` before choosing an update.
 sudo -u wwwad -H git -C /opt/tallowwick log -1 --oneline
 ```
 
+If `package.json` or `place.json` changed, use the **full update**.
+That includes a pin moved solely for a test tool. Keep the lockfile
+with its matching `package.json`. For page or static file changes
+alone use [Page only](#page-only).
+
 ### Full update
 
-Use this for changes to `package.json`, `package-lock.json` or
-`place.json`. Check [static folders](#static-folders) first if their
+Check [static folders](#static-folders) first if their
 mapping changed. For a changed systemd unit, install it and reload
 systemd **before** the restart. For changed nginx rules, install, test
 and reload nginx. The commands are in [steps 4 and 5](#installing-on-a-new-host).
 
 ```bash
-sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull --ff-only && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev" &&
+sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull --ff-only && npm ci --omit=dev && uv sync --project node_modules/wwwad-core/server --no-dev && npm run build && test -x node_modules/wwwad-core/server/.venv/bin/wwwad-server" &&
 sudo systemctl restart tallowwick
 ```
 
-`npm ci` replaces `node_modules`, including the Python environment.
-Always run the sync before restarting. A restart drops visitors for a
-few seconds. Pages reconnect automatically. Reload for the new client.
+**Never run `npm ci` here without the sync, build and restart.** It
+empties `node_modules`, including the server's Python environment. The
+old process may still answer requests from memory even if it cannot
+start again. If a step fails, resolve it and check the executable before
+restarting. A restart drops visitors for a few seconds. Pages reconnect
+automatically. Reload for the new client.
 
 ### Page only
 
@@ -62,10 +69,20 @@ installed dependencies and server settings unchanged, rebuild in place.
 sudo -u wwwad -H bash -c "cd /opt/tallowwick && git pull --ff-only && npm run build"
 ```
 
-For just a replacement picture at the same path, a pull is enough.
+If the installed commits differ from the pins, the build stops before
+writing anything. Use the full update above. If you see a `NOTE` about
+a missing server environment, restore it immediately, before any
+restart or reboot.
 
 ```bash
-sudo -u wwwad -H git -C /opt/tallowwick pull --ff-only
+sudo -u wwwad -H bash -c "cd /opt/tallowwick && uv sync --project node_modules/wwwad-core/server --no-dev && test -x node_modules/wwwad-core/server/.venv/bin/wwwad-server"
+```
+
+In that case finish by rebuilding and restarting the service.
+
+```bash
+sudo -u wwwad -H bash -c "cd /opt/tallowwick && npm run build" &&
+sudo systemctl restart tallowwick
 ```
 
 ## Checking it
@@ -198,6 +215,13 @@ Check direction, distance and the balance with the quartet. Swap
 roles. Use the [listening route](VOICE-BETWEEN-DECISIONS.md#listening-trial)
 to compare doorways, walls and decks.
 
+For sound menu changes, check the plain address after joining in with
+sound on. The menu should show the two volumes and their reset, with
+no tuning section. Then open [Tuning](https://tallowwick.gpjt.dev/?sound=tune).
+Check that the section opens expanded with its controls, **Reset tuning**
+and **Copy settings as JSON**. Move a tuning control and reload. Its
+original site value should return. See [setting the mix](../README.md#tuning-the-sites-mix).
+
 If voice fails, look in the browser's Network tab for a second
 WebSocket at `/voice` that stays open while listening. Keep the ticket
 in the query string private. Check both proxies and see
@@ -236,12 +260,12 @@ Node 22 or later, Git, uv and nginx. Check that port 8769 is free and
 nginx includes `/etc/nginx/wwwad/*.conf`. Preserve existing sites, shared
 configuration and lists. A standalone TLS setup was never tried here.
 
-1. **Install the code, build the page and prepare the server.**
+1. **Install the code, prepare the server and build the page.**
 
    ```
    sudo git clone https://github.com/gpjt/tallowwick.git /opt/tallowwick &&
    sudo chown -R wwwad:wwwad /opt/tallowwick &&
-   sudo -u wwwad -H bash -c "cd /opt/tallowwick && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+   sudo -u wwwad -H bash -c "cd /opt/tallowwick && npm ci --omit=dev && uv sync --project node_modules/wwwad-core/server --no-dev && npm run build"
    ```
 
 2. **Google sign-in.** Follow Part 2 of

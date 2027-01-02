@@ -1,4 +1,5 @@
-// The owner's mix from the listening trial. Both paths use the full export.
+// Join in, then open ?sound=tune. Copy the full JSON from Tuning before
+// reloading (only the mix sliders persist). Both paths use the same export.
 const SOUND_SETTINGS = {
   "backgroundPercent": 100,
   "voicesPercent": 100,

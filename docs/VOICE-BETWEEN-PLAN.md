@@ -278,6 +278,6 @@ synthetic endpoints just below and above a ceiling, then both below it.
   Listen for a clear echo leaking past a muffled voice, distortion with
   simultaneous talkers and any change to lute pan or fade on iPhone.
   The Safari concern from our review is still unconfirmed. H39–41
-  disables listener reverb for the test. Advanced and the unchanged JSON
+  disables listener reverb for the test. The controls and unchanged JSON
   export (G484–485) help tune the overall mix. Record wall values
   separately with the listening positions, since the export omits them.

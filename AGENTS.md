@@ -28,9 +28,9 @@ behind each part of the town.
 - **Related projects.** [Bert Shortmeasure](https://github.com/gpjt/bert-shortmeasure-bot)
   runs separately. Read that project's instructions before working on him.
   Keep the site independent of individual bots.
-- **Template updates.** The last review reached “1 January 2027, last”
-  (AGENTS.md size check and guides) at
-  [`690319f`](https://github.com/gpjt/wwwad-site-template/blob/690319f/CHANGES.md).
+- **Template updates.** The last review reached “2 January 2027”
+  (build checks and voice tuning) at
+  [`0912cbf`](https://github.com/gpjt/wwwad-site-template/blob/0912cbf/CHANGES.md).
   Read every newer entry next time. Apply site changes by hand and
   [update the library pins](README.md#updating-the-shared-libraries)
   when the entry calls for it.
@@ -134,6 +134,9 @@ responsibility for the final result.
     ordinary visitor and decides where to stand for itself.
 - **Every command the owner must run goes in a command block**, in
   notes and in messages, not only in a sentence.
+- **Give deployment commands and checks only after the push succeeds.**
+  Ask for commit and push approval in a separate message without
+  deployment instructions. Give the first step when reporting the push.
 - Say what a claim rests on: read in the code, shown by a test, seen in
   a picture, or only likely.
 - **Only the visitor turns on their microphone.** They must have joined
@@ -179,7 +182,8 @@ responsibility for the final result.
   read “The page's side” in `node_modules/wwwad-core/docs/VOICE.md`.
   Use the complete approved mix JSON for both `mix` and `tune`. Inspect
   the phone and desktop screenshots and request a real listening trial
-  for sound changes. See [Sound](docs/SOUND.md) for the reset steps.
+  for sound changes. See [Sound](docs/SOUND.md) for the tuning link
+  and how to get the settings back before a reload.
 - Keep the shared privacy link. Flag changes to data handling before
   deployment. Follow the deployment guide in order after the approved
   push. Give Giles one step at a time with expected results and wait

@@ -38,7 +38,7 @@ The trap becomes audible further away. At 9.9 m the normal factor is
 through the wall** than through the open door. Returning `{ gain: 0.3 }`
 gives 0.06 and preserves the fade. Neither setting extends the radius.
 
-In the Advanced panel, it would help to distinguish the distance factor,
+In the voice readout, it would help to distinguish the distance factor,
 any replacement and the final result. For the second row, for example,
 “50% for distance × 30% from the site = 15% direct” is easy to compare
 with `stats()`. Core doesn’t need to know why the site reduced the gain.

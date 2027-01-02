@@ -38,14 +38,20 @@ the owner and record them in `TEMPLATE-NOTES.md`.
   first interaction. Keep one loudspeaker. Route town sounds through
   `MarketMusic`, applying the requested level even on the first call.
   Keep the mix steady while people speak.
-- The owner chooses the mix by listening. When offering a listening
-  trial, recommend the [mix workflow](../README.md#tuning-the-sites-mix), including joining in,
-  opening Advanced and sending back the JSON. Watchers cannot see it.
-  Keep the owner's complete “Copy settings as JSON” result in
-  `SOUND_SETTINGS` for both `mix` and `tune`. Once the new defaults
-  are live, remind testers to use “Reset the mix” so their
-  sliders don't multiply the new defaults again, and “Reset advanced”
-  so their saved settings follow future site changes.
+- Giles chooses the mix by listening. In the trial invitation, include
+  the [mix workflow](../README.md#tuning-the-sites-mix) and the full link
+  for the host being tested. Both people sign in and join in first.
+  Signing in drops the query. The listener then opens
+  [Tallowwick with tuning](https://tallowwick.gpjt.dev/?sound=tune),
+  turns on sound and uses the arrow beside the loudspeaker. Balance
+  Town sounds and Voices while the other person talks. Adjust reverb
+  under Tuning. Watchers have neither Voices nor Tuning.
+- In the same invitation, ask Giles to press “Copy settings as JSON”
+  and send the whole result before leaving or reloading. Tuning changes
+  last only for that page. Give the full export to both `mix` and
+  `tune` via `SOUND_SETTINGS`. Once new defaults are live, ask everyone
+  who moved a volume slider during the trial to reload and press
+  “Reset the mix”. Their stored sliders otherwise multiply the new mix.
 - Inspect the voice test's desktop and phone screenshots, including the
   open menu. Its simulated microphone checks transmission and stereo
   direction. Ask for a real two-person trial over HTTPS or localhost,

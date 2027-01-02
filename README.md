@@ -48,6 +48,9 @@ settings or original mood board is needed. A normal browser fetches
 Three.js from jsDelivr. The tests use the local copy.
 Older npm versions may warn about `allow-git`. Keep the project's
 `.npmrc` for npm 12 and the two pinned Git dependencies.
+On a fresh development checkout the build may print a `NOTE` about
+the missing server environment. Starting the local server creates it.
+On production always follow [Updating](docs/DEPLOY.md#updating).
 
 Start the server in a terminal of its own.
 
@@ -287,21 +290,29 @@ tunnel and [local sign-in setup](#optional-local-sign-in).
 
 ### Tuning the site's mix
 
-Sign in and join in with someone who can talk to you. Turn on sound and
-open the arrow beside the loudspeaker. **Voices** and **Advanced** only
-appear once you've joined in. Try listening beside the lutes and inside
-the pub. Balance **Voices** against **Town sounds**, then open **Advanced**
-to adjust the reverb. Press **Copy settings as JSON** at the bottom and
-send the full result to the person updating the site's defaults.
+Sign in and join in with someone who can talk to you. **Then** open
+[Tallowwick with tuning](https://tallowwick.gpjt.dev/?sound=tune) or
+[the local equivalent](http://localhost:8780/?sound=tune). Signing in
+returns you to the plain address. Watchers see neither **Voices** nor
+**Tuning**.
 
-Advanced also shows how much the town muffles the nearest speaker.
+Turn on sound and open the arrow beside the loudspeaker. Listen beside
+the lutes and inside the pub. Balance **Voices** against **Town sounds**,
+then adjust the reverb under **Tuning**. **Reset tuning** restores the
+site's values without touching the two volume sliders. Press **Copy
+settings as JSON** and send the full result to the person updating the
+site's defaults **before leaving or reloading**. Tuning lasts only
+until the page closes or reloads. Older saved overrides are discarded.
+
+**Tuning** also shows how much the town muffles the nearest speaker.
 The JSON covers the overall mix. To tune the walls, report the two
 positions separately and how clear the voice was in each case.
 See the [listening trial](docs/VOICE-BETWEEN-DECISIONS.md#listening-trial).
 
-Once the new defaults are live, reload and use **Reset the mix** and
-**Reset advanced** in each browser you used for tuning. Otherwise your
-saved adjustments will still apply on top of the new mix.
+The browser still remembers the loudspeaker and the volume sliders.
+Once new defaults are live, anyone who adjusted those sliders during
+the trial should reload and use **Reset the mix** to avoid applying
+the same adjustments twice.
 
 ### Music in the square
 

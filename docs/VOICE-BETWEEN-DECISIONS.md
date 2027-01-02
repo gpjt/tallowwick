@@ -19,7 +19,7 @@ For changes, repeat the [listening trial](#listening-trial).
   paths vertically too. The current horizontal offsets can all clear
   the edge together. This is a possible refinement, with no plans to
   simulate sound reflecting off the surrounding buildings.
-- **Clock gallery.** Advanced showed 10% from distance alone at the
+- **Clock gallery.** The voice readout showed 10% from distance alone at the
   spots tried. Speech was too faint to judge the deck transition by
   ear. The automated checks below distinguish the two paths. Giles
   accepted the existing twelve-metre fade and gallery settings.
@@ -159,7 +159,7 @@ These are the maintainer's explanations and the revised guide's contract.
     with either value takes its default. NaN is a fault. A high-pass
     above a low-pass is allowed and leaves little audible. Faults can
     restore clear playback and give a console warning.
-12. **Level and mix.** Advanced distinguishes a replacement `level`
+12. **Level and mix.** The voice readout distinguishes a replacement `level`
     from distance. A constant replacement removes the fade. Gain still
     multiplies the result. The upper bound applies per voice. Several
     loud voices together can distort. The JSON export still covers the
@@ -181,11 +181,13 @@ observations above cover the comparisons Giles made by ear.
 
 To repeat the checks after future changes, use the following route.
 
-Sign in and join in on two browsers over localhost or HTTPS. Use
+Sign in and join in on two browsers over localhost or HTTPS. Then open
+[Tuning with positions](https://tallowwick.gpjt.dev/?sound=tune#position=on)
+on the listener's browser, or use the same suffix locally. Use
 headphones to avoid feedback. Turn on both loudspeakers and one mic.
 The [mix controls](../README.md#tuning-the-sites-mix) include the
-nearest voice's distance, gain and cutoff under Advanced. Add
-`#position=on` to see foot coordinates. Approximate positions are fine.
+nearest voice's distance, gain and cutoff under Tuning. Add
+`#position=on` on the speaker's side too. Approximate positions are fine.
 
 1. Put the speaker just inside the pub at `[3.73, 0, -12.1]`, facing
    the arch. Listen outside at `[3.73, 0, -9.1]`, then round the corner

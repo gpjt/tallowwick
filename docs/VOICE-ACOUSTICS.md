@@ -59,7 +59,7 @@ Core already plays each voice separately.
   with a single shared reverb.
 - **A way to tune by ear.** A development view showing the current
   distance, obstruction gain and filter cutoff per speaker would help us
-  tell why someone sounds quiet. Keep the existing Advanced settings and
+  tell why someone sounds quiet. Keep the existing voice settings and
   JSON export useful. Site-specific wall materials can stay in site code.
 
 ## Anything else
