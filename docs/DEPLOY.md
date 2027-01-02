@@ -362,6 +362,7 @@ ahead of the deployed code.
 
 | Date | Site commit | Verified |
 |---|---|---|
+| 2 January 2027 | `36984cd` | Full update with core `c8f8e23`. Both public addresses matched the build. Google redirect and portal picture checks passed. Giles confirmed startup, the ordinary menu without tuning, the expanded controls at `?sound=tune` and reverb returning to 0.15 on reload. |
 | 1 January 2027 | `f1e802c` | Full update with core `47b8c79` and walk `6ef3ccb`. The public page matched the build, the Google redirect and picture checks passed, and Giles confirmed startup, both replayable tours and the return to ordinary play, including on a phone. |
 | 31 December 2026 | `bb6d88c` | Giles checked the shared privacy link on desktop and mobile. |
 | 30 December 2026 | `b0fd4ce` | Shared blocklist, sign-in outside the former allowlist, Bert present, eye contact and mic continuity through a character change. |
